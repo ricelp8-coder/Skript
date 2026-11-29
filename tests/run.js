@@ -217,6 +217,20 @@ async function main() {
     ok(at(39, -59, 0) === 'stone', 'сломан блок позади — выбрана не та плоскость (XY)')
   })
 
+  await test('Стихия: 195 уровней, лава под ногами становится камнем и потом возвращается', async () => {
+    cmd('experience set Alpha 300 levels'); await sleep(400); await heldItem(A, 4, 'netherite_boots')
+    const m = mark('Alpha'); await enchant(A, 12, 16)
+    ok(await waitChat('Alpha', /нанесено/, 3000, m), 'чар не нанесён')
+    ok(await waitChat('Alpha', /Списано 195/, 500, m), 'списано не 195 уровней')
+    cmd('item replace entity Alpha armor.feet from entity Alpha weapon.mainhand'); await sleep(300)
+    cmd('fill 77 -61 80 82 -61 83 lava'); cmd('tp Alpha 76.5 -60 81.5'); await sleep(1500)
+    const at = (x, y, z) => A.blockAt(new Vec3(x, y, z)).name
+    ok(at(78, -61, 81) === 'stone', 'лава рядом не стала камнем: ' + at(78, -61, 81))
+    ok(at(82, -61, 81) === 'lava', 'далёкая лава изменилась: ' + at(80, -61, 81))
+    cmd('tp Alpha 60.5 -60 40.5'); await sleep(7000)
+    ok(at(78, -61, 81) === 'lava', 'камень не вернулся в лаву: ' + at(78, -61, 81))
+  })
+
   console.log('\n== Детонатор')
   const arrowsLeft = () => A.inventory.items().filter(i => i.name === 'arrow').reduce((n, i) => n + i.count, 0)
     + (A.inventory.slots[45] && A.inventory.slots[45].name === 'arrow' ? A.inventory.slots[45].count : 0)

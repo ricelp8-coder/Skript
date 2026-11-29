@@ -29,13 +29,13 @@
     "customenchants",
     "ce_list"
    ],
-   "community": 1,
+   "community": 2,
    "doc": "Единственная команда открытия GUI. /custom_enchant намеренно удалена.",
    "file_type": "code",
    "kind": "command",
    "norm_label": "/custom_enchants",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L455"
+   "source_location": "L457"
   },
   {
    "id": "cmd:help",
@@ -55,7 +55,7 @@
   {
    "id": "cmd:jobs",
    "label": "/jobs",
-   "community": 5,
+   "community": 6,
    "doc": "GUI И КОМАНДА",
    "file_type": "code",
    "kind": "command",
@@ -66,7 +66,7 @@
   {
    "id": "cmd:rg",
    "label": "/rg [<text>] [<text>]",
-   "community": 0,
+   "community": 8,
    "doc": "УПРАВЛЕНИЕ РЕГИОНАМИ",
    "file_type": "code",
    "kind": "command",
@@ -118,7 +118,7 @@
   {
    "id": "event:boots change",
    "label": "event: boots change",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: boots change",
@@ -128,7 +128,7 @@
   {
    "id": "event:break",
    "label": "event: break",
-   "community": 9,
+   "community": 0,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: break",
@@ -138,7 +138,7 @@
   {
    "id": "event:break of item frame",
    "label": "event: break of item frame",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: break of item frame",
@@ -148,7 +148,7 @@
   {
    "id": "event:break of painting",
    "label": "event: break of painting",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: break of painting",
@@ -158,7 +158,7 @@
   {
    "id": "event:bucket empty",
    "label": "event: bucket empty",
-   "community": 9,
+   "community": 0,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: bucket empty",
@@ -168,7 +168,7 @@
   {
    "id": "event:bucket fill",
    "label": "event: bucket fill",
-   "community": 9,
+   "community": 0,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: bucket fill",
@@ -188,7 +188,7 @@
   {
    "id": "event:chat",
    "label": "event: chat",
-   "community": 8,
+   "community": 4,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: chat",
@@ -198,7 +198,7 @@
   {
    "id": "event:command",
    "label": "event: command",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: command",
@@ -208,7 +208,7 @@
   {
    "id": "event:consume of chorus fruit",
    "label": "event: consume of chorus fruit",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: consume of chorus fruit",
@@ -218,7 +218,7 @@
   {
    "id": "event:damage",
    "label": "event: damage",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: damage",
@@ -228,7 +228,7 @@
   {
    "id": "event:death",
    "label": "event: death",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: death",
@@ -258,7 +258,7 @@
   {
    "id": "event:entity hooked",
    "label": "event: entity hooked",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: entity hooked",
@@ -268,7 +268,7 @@
   {
    "id": "event:entity potion effect added",
    "label": "event: entity potion effect added",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: entity potion effect added",
@@ -278,7 +278,7 @@
   {
    "id": "event:entity potion effect changed",
    "label": "event: entity potion effect changed",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: entity potion effect changed",
@@ -288,7 +288,7 @@
   {
    "id": "event:entity potion effect of blindness added",
    "label": "event: entity potion effect of blindness added",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: entity potion effect of blindness added",
@@ -298,7 +298,7 @@
   {
    "id": "event:entity potion effect of invisibility added",
    "label": "event: entity potion effect of invisibility added",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: entity potion effect of invisibility added",
@@ -308,7 +308,7 @@
   {
    "id": "event:entity potion effect of invisibility changed",
    "label": "event: entity potion effect of invisibility changed",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: entity potion effect of invisibility changed",
@@ -318,7 +318,7 @@
   {
    "id": "event:entity potion effect of nausea added",
    "label": "event: entity potion effect of nausea added",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: entity potion effect of nausea added",
@@ -328,7 +328,7 @@
   {
    "id": "event:every 1 minute",
    "label": "timer: every 1 minute",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "event",
    "norm_label": "timer: every 1 minute",
@@ -338,7 +338,7 @@
   {
    "id": "event:every 1 second",
    "label": "timer: every 1 second",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "event",
    "norm_label": "timer: every 1 second",
@@ -348,10 +348,20 @@
   {
    "id": "event:every 10 ticks",
    "label": "timer: every 10 ticks",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "timer: every 10 ticks",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": null
+  },
+  {
+   "id": "event:every 5 ticks",
+   "label": "timer: every 5 ticks",
+   "community": 1,
+   "file_type": "code",
+   "kind": "event",
+   "norm_label": "timer: every 5 ticks",
    "source_file": "scripts/custom_enchants.sk",
    "source_location": null
   },
@@ -378,7 +388,7 @@
   {
    "id": "event:heal",
    "label": "event: heal",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: heal",
@@ -388,7 +398,7 @@
   {
    "id": "event:helmet change",
    "label": "event: helmet change",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: helmet change",
@@ -418,7 +428,7 @@
   {
    "id": "event:item damage",
    "label": "event: item damage",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: item damage",
@@ -448,7 +458,7 @@
   {
    "id": "event:leggings change",
    "label": "event: leggings change",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: leggings change",
@@ -478,7 +488,7 @@
   {
    "id": "event:place",
    "label": "event: place",
-   "community": 9,
+   "community": 0,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: place",
@@ -488,7 +498,7 @@
   {
    "id": "event:place of item frame",
    "label": "event: place of item frame",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: place of item frame",
@@ -498,7 +508,7 @@
   {
    "id": "event:place of painting",
    "label": "event: place of painting",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: place of painting",
@@ -508,7 +518,7 @@
   {
    "id": "event:player shoot bow",
    "label": "event: player shoot bow",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: player shoot bow",
@@ -518,7 +528,7 @@
   {
    "id": "event:projectile hit",
    "label": "event: projectile hit",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: projectile hit",
@@ -528,7 +538,7 @@
   {
    "id": "event:quit",
    "label": "event: quit",
-   "community": 2,
+   "community": 4,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: quit",
@@ -548,7 +558,7 @@
   {
    "id": "event:right click on entity",
    "label": "event: right click on entity",
-   "community": 6,
+   "community": 3,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: right click on entity",
@@ -558,7 +568,7 @@
   {
    "id": "event:right click using bow",
    "label": "event: right click using bow",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: right click using bow",
@@ -568,7 +578,7 @@
   {
    "id": "event:sign change",
    "label": "event: sign change",
-   "community": 9,
+   "community": 0,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: sign change",
@@ -588,7 +598,7 @@
   {
    "id": "event:toggling gliding",
    "label": "event: toggling gliding",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "event",
    "norm_label": "event: toggling gliding",
@@ -598,7 +608,7 @@
   {
    "id": "every:anti_spam.sk:138",
    "label": "every 1 minute [anti_spam.sk:138]",
-   "community": 8,
+   "community": 9,
    "doc": "Тепло постепенно остывает: редкие нормальные сообщения не приводят к муту.",
    "file_type": "code",
    "kind": "handler",
@@ -607,64 +617,86 @@
    "source_location": "L138"
   },
   {
-   "id": "every:custom_enchants.sk:689",
-   "label": "every 10 ticks [custom_enchants.sk:689]",
-   "community": 2,
+   "id": "every:custom_enchants.sk:691",
+   "label": "every 10 ticks [custom_enchants.sk:691]",
+   "community": 1,
    "doc": "Натяжение отменили или передумали: служебная стрела не должна остаться у игрока.",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:689]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:691]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L689"
+   "source_location": "L691"
   },
   {
-   "id": "every:custom_enchants.sk:779",
-   "label": "every 10 ticks [custom_enchants.sk:779]",
-   "community": 2,
+   "id": "every:custom_enchants.sk:781",
+   "label": "every 10 ticks [custom_enchants.sk:781]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:779]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:781]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L779"
+   "source_location": "L781"
   },
   {
-   "id": "every:custom_enchants.sk:788",
-   "label": "every 10 ticks [custom_enchants.sk:788]",
-   "community": 2,
+   "id": "every:custom_enchants.sk:790",
+   "label": "every 10 ticks [custom_enchants.sk:790]",
+   "community": 1,
    "doc": "ТЕПЛОВИДЕНЬЕ — ночное зрение и иммунитет к Слепоте/Тошноте. Ночные эффекты обновляются коротким интервалом, а при снятии шлема удаляются.",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:788]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:790]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L788"
+   "source_location": "L790"
   },
   {
-   "id": "every:custom_enchants.sk:814",
-   "label": "every 10 ticks [custom_enchants.sk:814]",
-   "community": 2,
+   "id": "every:custom_enchants.sk:816",
+   "label": "every 10 ticks [custom_enchants.sk:816]",
+   "community": 1,
    "doc": "АДРЕНАЛИН — эффект силы активен только пока поножи надеты. 1 единица Skript здоровья = одно целое сердце.",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:814]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:816]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L814"
+   "source_location": "L816"
   },
   {
-   "id": "every:custom_enchants.sk:833",
-   "label": "every 10 ticks [custom_enchants.sk:833]",
-   "community": 2,
-   "doc": "СТИХИЯ — мифические ботинки с бесконечной Огнестойкостью и Подводным дыханием. Эффекты существуют только пока ботинки надеты и сразу снимаются при их смене.",
+   "id": "every:custom_enchants.sk:856",
+   "label": "every 5 ticks [custom_enchants.sk:856]",
+   "community": 1,
+   "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:833]",
+   "norm_label": "every 5 ticks [custom_enchants.sk:856]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L833"
+   "source_location": "L856"
+  },
+  {
+   "id": "every:custom_enchants.sk:862",
+   "label": "every 10 ticks [custom_enchants.sk:862]",
+   "community": 1,
+   "doc": "",
+   "file_type": "code",
+   "kind": "handler",
+   "norm_label": "every 10 ticks [custom_enchants.sk:862]",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L862"
+  },
+  {
+   "id": "every:custom_enchants.sk:875",
+   "label": "every 10 ticks [custom_enchants.sk:875]",
+   "community": 1,
+   "doc": "",
+   "file_type": "code",
+   "kind": "handler",
+   "norm_label": "every 10 ticks [custom_enchants.sk:875]",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L875"
   },
   {
    "id": "every:pvp_mode.sk:151",
    "label": "every 1 second [pvp_mode.sk:151]",
-   "community": 3,
+   "community": 5,
    "doc": "Каждую секунду оба участника получают обратный отсчёт в Action Bar, а также принудительно остаются видимыми и не в полёте.",
    "file_type": "code",
    "kind": "handler",
@@ -675,7 +707,7 @@
   {
    "id": "every:pvp_mode.sk:160",
    "label": "every 1 minute [pvp_mode.sk:160]",
-   "community": 3,
+   "community": 5,
    "doc": "Убирает старые таймеры игроков, которые вышли с сервера до конца боя.",
    "file_type": "code",
    "kind": "handler",
@@ -686,7 +718,7 @@
   {
    "id": "every:regions.sk:486",
    "label": "every 10 ticks [regions.sk:486]",
-   "community": 6,
+   "community": 1,
    "doc": "Очистка уже активных эффектов после входа в регион; одновременно не позволяет эффектам от кастомных предметов сохраниться между короткими интервалами проверки.",
    "file_type": "code",
    "kind": "handler",
@@ -697,7 +729,7 @@
   {
    "id": "file:anti_spam.sk",
    "label": "anti_spam.sk",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "file",
    "norm_label": "anti_spam.sk",
@@ -717,7 +749,7 @@
   {
    "id": "file:custom_enchants.sk",
    "label": "custom_enchants.sk",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "file",
    "norm_label": "custom_enchants.sk",
@@ -737,7 +769,7 @@
   {
    "id": "file:jobs.sk",
    "label": "jobs.sk",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "file",
    "norm_label": "jobs.sk",
@@ -747,7 +779,7 @@
   {
    "id": "file:pvp_mode.sk",
    "label": "pvp_mode.sk",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "file",
    "norm_label": "pvp_mode.sk",
@@ -767,7 +799,7 @@
   {
    "id": "fn:antiSpamAddHeat",
    "label": "antiSpamAddHeat(p: player, amount: number)",
-   "community": 8,
+   "community": 9,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -779,7 +811,7 @@
   {
    "id": "fn:antiSpamFingerprint",
    "label": "antiSpamFingerprint(input: text)",
-   "community": 8,
+   "community": 9,
    "doc": "Превращает «Куплю алмазы!!!», «куплю-алмазы» и «КУПЛЮ АЛМАЗЫ 123» в близкий отпечаток. Это ловит обход повторов через знаки, регистр и цифры.",
    "file_type": "code",
    "kind": "function",
@@ -791,7 +823,7 @@
   {
    "id": "fn:antiSpamMute",
    "label": "antiSpamMute(p: player)",
-   "community": 8,
+   "community": 9,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -803,7 +835,7 @@
   {
    "id": "fn:applyCustomEnchant",
    "label": "applyCustomEnchant(p: player, enchantId: text)",
-   "community": 1,
+   "community": 2,
    "doc": "НАЛОЖЕНИЕ ЗАЧАРОВАНИЯ Эта функция вызывается только по клику в меню. Она полностью проверяет предмет, уровни и наличие другого кастомного зачарования.",
    "file_type": "code",
    "kind": "function",
@@ -815,55 +847,67 @@
   {
    "id": "fn:applyInfinityAura",
    "label": "applyInfinityAura(wearer: player)",
-   "community": 4,
+   "community": 3,
    "doc": "БЕСКОНЕЧНОСТЬ — замедляет мобов и игроков вокруг владельца нагрудника. Для работы нужен только сам надетый нагрудник, полный сет больше не требуется.",
    "file_type": "code",
    "kind": "function",
    "norm_label": "applyinfinityaura(wearer: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L758"
+   "source_location": "L760"
   },
   {
    "id": "fn:breakBoreTarget",
    "label": "breakBoreTarget(p: player, target: block, origin: block)",
-   "community": 9,
+   "community": 0,
    "doc": "БУР — надёжный 3×3 без вложенных Skript-циклов. Сначала определяется плоскость, затем ломаются ровно восемь соседних блоков. Это исключает ситуацию, в которой из-за вложенных циклов ломалось лишь 3 блока.",
    "file_type": "code",
    "kind": "function",
    "norm_label": "breakboretarget(p: player, target: block, origin: block)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L851"
+   "source_location": "L893"
   },
   {
    "id": "fn:ceClearTempArrows",
    "label": "ceClearTempArrows(p: player)",
-   "community": 2,
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "function",
    "norm_label": "cecleartemparrows(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L645"
+   "source_location": "L647"
+  },
+  {
+   "id": "fn:ceLavaWalk",
+   "label": "ceLavaWalk(p: player)",
+   "community": 1,
+   "doc": "",
+   "file_type": "code",
+   "kind": "function",
+   "norm_label": "celavawalk(p: player)",
+   "returns": "",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L839"
   },
   {
    "id": "fn:ceTempArrow",
    "label": "ceTempArrow()",
-   "community": 2,
+   "community": 1,
    "doc": "ДЕТОНАТОР — помечаем стрелу при выстреле из зачарованного лука. При попадании создаётся визуальный взрыв без разрушения блоков и одинаковый урон 1.5 сердца всем живым существам в радиусе 3 блоков. Детонатор стреляет по-ванильному: тетива натягивается (с анимацией), скорость и сила выстрела зависят от натяжения, мгновенных «пулемётных» выстрелов нет. Чтобы стрелы в инвентаре не требовались, на врем",
    "file_type": "code",
    "kind": "function",
    "norm_label": "cetemparrow()",
    "returns": "itemtype",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L640"
+   "source_location": "L642"
   },
   {
    "id": "fn:clanAreTeammates",
    "label": "clanAreTeammates(first: player, second: player)",
-   "community": 4,
+   "community": 3,
    "doc": "Проверка нужна не только для PvP, но и для кастомных зачарований. Функция глобальная: custom_enchants.sk может безопасно вызывать её.",
    "file_type": "code",
    "kind": "function",
@@ -887,7 +931,7 @@
   {
    "id": "fn:decorateEnchantMenu",
    "label": "decorateEnchantMenu(inv: inventory)",
-   "community": 1,
+   "community": 2,
    "doc": "GUI — КАТЕГОРИИ И ДЕКОР Пустые ячейки во всех меню заполнены чёрными стеклянными панелями. Они и все остальные предметы GUI защищены от кликов и перетаскивания ниже.",
    "file_type": "code",
    "kind": "function",
@@ -911,19 +955,19 @@
   {
    "id": "fn:handleCategoryMenuClick",
    "label": "handleCategoryMenuClick(p: player, clicked: item type)",
-   "community": 1,
+   "community": 2,
    "doc": "Обработчик нажатий в GUI.",
    "file_type": "code",
    "kind": "function",
    "norm_label": "handlecategorymenuclick(p: player, clicked: item type)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L462"
+   "source_location": "L464"
   },
   {
    "id": "fn:jobsGiveXP",
    "label": "jobsGiveXP(p: player, amount: number, label: text)",
-   "community": 5,
+   "community": 6,
    "doc": "XP — это именно обычные очки опыта Minecraft, а не уровни.",
    "file_type": "code",
    "kind": "function",
@@ -935,7 +979,7 @@
   {
    "id": "fn:jobsIsUnlocked",
    "label": "jobsIsUnlocked(p: player, job: text)",
-   "community": 5,
+   "community": 6,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -947,7 +991,7 @@
   {
    "id": "fn:jobsName",
    "label": "jobsName(job: text)",
-   "community": 5,
+   "community": 6,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -959,7 +1003,7 @@
   {
    "id": "fn:jobsOpenMenu",
    "label": "jobsOpenMenu(p: player)",
-   "community": 5,
+   "community": 6,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -971,7 +1015,7 @@
   {
    "id": "fn:jobsProgress",
    "label": "jobsProgress(p: player, job: text)",
-   "community": 5,
+   "community": 6,
    "doc": "ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ",
    "file_type": "code",
    "kind": "function",
@@ -983,7 +1027,7 @@
   {
    "id": "fn:jobsSelect",
    "label": "jobsSelect(p: player, job: text)",
-   "community": 5,
+   "community": 6,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -995,19 +1039,19 @@
   {
    "id": "fn:mineBoreArea",
    "label": "mineBoreArea(p: player, origin: block)",
-   "community": 9,
+   "community": 0,
    "doc": "",
    "file_type": "code",
    "kind": "function",
    "norm_label": "mineborearea(p: player, origin: block)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L860"
+   "source_location": "L902"
   },
   {
    "id": "fn:openArmorEnchantMenu",
    "label": "openArmorEnchantMenu(p: player)",
-   "community": 1,
+   "community": 2,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1019,31 +1063,31 @@
   {
    "id": "fn:openBowEnchantMenu",
    "label": "openBowEnchantMenu(p: player)",
-   "community": 1,
+   "community": 2,
    "doc": "",
    "file_type": "code",
    "kind": "function",
    "norm_label": "openbowenchantmenu(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L339"
+   "source_location": "L341"
   },
   {
    "id": "fn:openEnchantTutorial",
    "label": "openEnchantTutorial(p: player)",
-   "community": 1,
+   "community": 2,
    "doc": "",
    "file_type": "code",
    "kind": "function",
    "norm_label": "openenchanttutorial(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L418"
+   "source_location": "L420"
   },
   {
    "id": "fn:openMainEnchantMenu",
    "label": "openMainEnchantMenu(p: player)",
-   "community": 1,
+   "community": 2,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1055,19 +1099,19 @@
   {
    "id": "fn:openShieldEnchantMenu",
    "label": "openShieldEnchantMenu(p: player)",
-   "community": 1,
+   "community": 2,
    "doc": "",
    "file_type": "code",
    "kind": "function",
    "norm_label": "openshieldenchantmenu(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L371"
+   "source_location": "L373"
   },
   {
    "id": "fn:openSwordEnchantMenu",
    "label": "openSwordEnchantMenu(p: player)",
-   "community": 1,
+   "community": 2,
    "doc": "Редкости обозначены материалом предмета прямо в меню: железо — редкое, золото — эпическое, алмаз — мифическое, незерит — легендарное.",
    "file_type": "code",
    "kind": "function",
@@ -1079,19 +1123,19 @@
   {
    "id": "fn:openToolsEnchantMenu",
    "label": "openToolsEnchantMenu(p: player)",
-   "community": 1,
+   "community": 2,
    "doc": "",
    "file_type": "code",
    "kind": "function",
    "norm_label": "opentoolsenchantmenu(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L390"
+   "source_location": "L392"
   },
   {
    "id": "fn:pvpClearLinks",
    "label": "pvpClearLinks(uuid: text)",
-   "community": 3,
+   "community": 5,
    "doc": "Связи противников нужны, чтобы смерть любого из участников сразу завершала бой у обоих, а не оставляла старый PvP-таймер висеть до конца 10 секунд.",
    "file_type": "code",
    "kind": "function",
@@ -1103,7 +1147,7 @@
   {
    "id": "fn:pvpEndAfterDeath",
    "label": "pvpEndAfterDeath(p: player)",
-   "community": 3,
+   "community": 5,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1115,7 +1159,7 @@
   {
    "id": "fn:pvpIsActive",
    "label": "pvpIsActive(p: player)",
-   "community": 3,
+   "community": 5,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1127,7 +1171,7 @@
   {
    "id": "fn:pvpIsPrivateMessageCommand",
    "label": "pvpIsPrivateMessageCommand(commandText: text)",
-   "community": 3,
+   "community": 5,
    "doc": "Личные сообщения намеренно разрешены во время PvP. Поддерживаются vanilla/Essentials-совместимые алиасы и варианты с namespace.",
    "file_type": "code",
    "kind": "function",
@@ -1139,7 +1183,7 @@
   {
    "id": "fn:pvpRemoveOpponentLinks",
    "label": "pvpRemoveOpponentLinks(p: player)",
-   "community": 3,
+   "community": 5,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1151,7 +1195,7 @@
   {
    "id": "fn:pvpShowBar",
    "label": "pvpShowBar(p: player)",
-   "community": 3,
+   "community": 5,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1163,7 +1207,7 @@
   {
    "id": "fn:pvpStart",
    "label": "pvpStart(first: player, second: player)",
-   "community": 3,
+   "community": 5,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1175,7 +1219,7 @@
   {
    "id": "fn:pvpStopGliding",
    "label": "pvpStopGliding(p: player)",
-   "community": 3,
+   "community": 5,
    "doc": "Отключает уже начатый полёт. Переменная-защёлка не даёт событию отменить собственное принудительное выключение глайдинга.",
    "file_type": "code",
    "kind": "function",
@@ -1187,7 +1231,7 @@
   {
    "id": "fn:rgCanModifyBlock",
    "label": "rgCanModifyBlock(p: player, block: block)",
-   "community": 9,
+   "community": 0,
    "doc": "Операторы сознательно обходят защиту. Эта функция также используется custom_enchants.sk, чтобы Бур не ломал блоки региона от имени игрока.",
    "file_type": "code",
    "kind": "function",
@@ -1199,7 +1243,7 @@
   {
    "id": "fn:rgContainsBlock",
    "label": "rgContainsBlock(block: block, id: text)",
-   "community": 0,
+   "community": 8,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1211,7 +1255,7 @@
   {
    "id": "fn:rgFindId",
    "label": "rgFindId(name: text)",
-   "community": 0,
+   "community": 8,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1223,7 +1267,7 @@
   {
    "id": "fn:rgIdAtBlock",
    "label": "rgIdAtBlock(block: block)",
-   "community": 0,
+   "community": 8,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1247,7 +1291,7 @@
   {
    "id": "fn:rgIsProtectedLocation",
    "label": "rgIsProtectedLocation(location: location)",
-   "community": 6,
+   "community": 3,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1259,7 +1303,7 @@
   {
    "id": "fn:rgIsProtectedPlayer",
    "label": "rgIsProtectedPlayer(p: player)",
-   "community": 6,
+   "community": 3,
    "doc": "Защищённым считается только обычный игрок внутри региона; оператор не ограничен.",
    "file_type": "code",
    "kind": "function",
@@ -1271,7 +1315,7 @@
   {
    "id": "fn:rgNameAtBlock",
    "label": "rgNameAtBlock(block: block)",
-   "community": 0,
+   "community": 8,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1283,7 +1327,7 @@
   {
    "id": "fn:rgSelectionsOverlap",
    "label": "rgSelectionsOverlap(world: world, minX: number, maxX: number, minY: number, maxY: number, minZ: number, maxZ: number)",
-   "community": 0,
+   "community": 8,
    "doc": "",
    "file_type": "code",
    "kind": "function",
@@ -1391,7 +1435,7 @@
   {
    "id": "on:anti_spam.sk:70",
    "label": "on chat [anti_spam.sk:70]",
-   "community": 8,
+   "community": 9,
    "doc": "Проверка выполняется после обычного форматирования сообщений, но до отправки.",
    "file_type": "code",
    "kind": "handler",
@@ -1449,220 +1493,220 @@
    "source_location": "L962"
   },
   {
-   "id": "on:custom_enchants.sk:472",
-   "label": "on inventory click [custom_enchants.sk:472]",
-   "community": 1,
+   "id": "on:custom_enchants.sk:474",
+   "label": "on inventory click [custom_enchants.sk:474]",
+   "community": 2,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on inventory click [custom_enchants.sk:472]",
+   "norm_label": "on inventory click [custom_enchants.sk:474]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L472"
+   "source_location": "L474"
   },
   {
-   "id": "on:custom_enchants.sk:529",
-   "label": "on inventory drag [custom_enchants.sk:529]",
-   "community": 1,
+   "id": "on:custom_enchants.sk:531",
+   "label": "on inventory drag [custom_enchants.sk:531]",
+   "community": 2,
    "doc": "Не даёт перенести декоративные стёкла или другие предметы меню через drag.",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on inventory drag [custom_enchants.sk:529]",
+   "norm_label": "on inventory drag [custom_enchants.sk:531]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L529"
+   "source_location": "L531"
   },
   {
-   "id": "on:custom_enchants.sk:548",
-   "label": "on damage [custom_enchants.sk:548]",
-   "community": 6,
+   "id": "on:custom_enchants.sk:550",
+   "label": "on damage [custom_enchants.sk:550]",
+   "community": 3,
    "doc": "СПИРАЛЬ — отражает урон и слегка отталкивает источник атаки.",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on damage [custom_enchants.sk:548]",
+   "norm_label": "on damage [custom_enchants.sk:550]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L548"
+   "source_location": "L550"
   },
   {
-   "id": "on:custom_enchants.sk:580",
-   "label": "on damage [custom_enchants.sk:580]",
-   "community": 6,
+   "id": "on:custom_enchants.sk:582",
+   "label": "on damage [custom_enchants.sk:582]",
+   "community": 3,
    "doc": "МЕЧИ: ВАМПИРИЗМ, СОКРУШИМОСТЬ, ИССУШИМОСТЬ И ОТРАВЛЕНИЕ",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on damage [custom_enchants.sk:580]",
+   "norm_label": "on damage [custom_enchants.sk:582]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L580"
+   "source_location": "L582"
   },
   {
-   "id": "on:custom_enchants.sk:625",
-   "label": "on item damage [custom_enchants.sk:625]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:627",
+   "label": "on item damage [custom_enchants.sk:627]",
+   "community": 1,
    "doc": "Сокрушимость: меч не теряет прочность.",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on item damage [custom_enchants.sk:625]",
+   "norm_label": "on item damage [custom_enchants.sk:627]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L625"
+   "source_location": "L627"
   },
   {
-   "id": "on:custom_enchants.sk:651",
-   "label": "on right click using bow [custom_enchants.sk:651]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:653",
+   "label": "on right click using bow [custom_enchants.sk:653]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on right click using bow [custom_enchants.sk:651]",
+   "norm_label": "on right click using bow [custom_enchants.sk:653]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L651"
+   "source_location": "L653"
   },
   {
-   "id": "on:custom_enchants.sk:662",
-   "label": "on player shoot bow [custom_enchants.sk:662]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:664",
+   "label": "on player shoot bow [custom_enchants.sk:664]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on player shoot bow [custom_enchants.sk:662]",
+   "norm_label": "on player shoot bow [custom_enchants.sk:664]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L662"
+   "source_location": "L664"
   },
   {
-   "id": "on:custom_enchants.sk:698",
-   "label": "on quit [custom_enchants.sk:698]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:700",
+   "label": "on quit [custom_enchants.sk:700]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on quit [custom_enchants.sk:698]",
+   "norm_label": "on quit [custom_enchants.sk:700]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L698"
+   "source_location": "L700"
   },
   {
-   "id": "on:custom_enchants.sk:702",
-   "label": "on death [custom_enchants.sk:702]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:704",
+   "label": "on death [custom_enchants.sk:704]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on death [custom_enchants.sk:702]",
+   "norm_label": "on death [custom_enchants.sk:704]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L702"
+   "source_location": "L704"
   },
   {
-   "id": "on:custom_enchants.sk:709",
-   "label": "on damage [custom_enchants.sk:709]",
-   "community": 6,
+   "id": "on:custom_enchants.sk:711",
+   "label": "on damage [custom_enchants.sk:711]",
+   "community": 3,
    "doc": "Сама стрела Детонатора урона не наносит — весь урон даёт взрыв (1.5 сердца).",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on damage [custom_enchants.sk:709]",
+   "norm_label": "on damage [custom_enchants.sk:711]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L709"
+   "source_location": "L711"
   },
   {
-   "id": "on:custom_enchants.sk:715",
-   "label": "on projectile hit [custom_enchants.sk:715]",
-   "community": 6,
+   "id": "on:custom_enchants.sk:717",
+   "label": "on projectile hit [custom_enchants.sk:717]",
+   "community": 3,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on projectile hit [custom_enchants.sk:715]",
+   "norm_label": "on projectile hit [custom_enchants.sk:717]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L715"
+   "source_location": "L717"
   },
   {
-   "id": "on:custom_enchants.sk:796",
-   "label": "on entity potion effect of blindness added [custom_enchants.sk:796]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:798",
+   "label": "on entity potion effect of blindness added [custom_enchants.sk:798]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on entity potion effect of blindness added [custom_enchants.sk:796]",
+   "norm_label": "on entity potion effect of blindness added [custom_enchants.sk:798]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L796"
+   "source_location": "L798"
   },
   {
-   "id": "on:custom_enchants.sk:801",
-   "label": "on entity potion effect of nausea added [custom_enchants.sk:801]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:803",
+   "label": "on entity potion effect of nausea added [custom_enchants.sk:803]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on entity potion effect of nausea added [custom_enchants.sk:801]",
+   "norm_label": "on entity potion effect of nausea added [custom_enchants.sk:803]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L801"
+   "source_location": "L803"
   },
   {
-   "id": "on:custom_enchants.sk:806",
-   "label": "on helmet change [custom_enchants.sk:806]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:808",
+   "label": "on helmet change [custom_enchants.sk:808]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on helmet change [custom_enchants.sk:806]",
+   "norm_label": "on helmet change [custom_enchants.sk:808]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L806"
+   "source_location": "L808"
   },
   {
-   "id": "on:custom_enchants.sk:825",
-   "label": "on leggings change [custom_enchants.sk:825]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:827",
+   "label": "on leggings change [custom_enchants.sk:827]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on leggings change [custom_enchants.sk:825]",
+   "norm_label": "on leggings change [custom_enchants.sk:827]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L825"
+   "source_location": "L827"
   },
   {
-   "id": "on:custom_enchants.sk:841",
-   "label": "on boots change [custom_enchants.sk:841]",
-   "community": 2,
+   "id": "on:custom_enchants.sk:883",
+   "label": "on boots change [custom_enchants.sk:883]",
+   "community": 1,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on boots change [custom_enchants.sk:841]",
+   "norm_label": "on boots change [custom_enchants.sk:883]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L841"
+   "source_location": "L883"
   },
   {
-   "id": "on:custom_enchants.sk:919",
-   "label": "on break [custom_enchants.sk:919]",
-   "community": 9,
+   "id": "on:custom_enchants.sk:961",
+   "label": "on break [custom_enchants.sk:961]",
+   "community": 0,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on break [custom_enchants.sk:919]",
+   "norm_label": "on break [custom_enchants.sk:961]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L919"
+   "source_location": "L961"
   },
   {
-   "id": "on:custom_enchants.sk:937",
-   "label": "on break [custom_enchants.sk:937]",
-   "community": 9,
+   "id": "on:custom_enchants.sk:979",
+   "label": "on break [custom_enchants.sk:979]",
+   "community": 0,
    "doc": "АВТОПЛАВИЛЬНЯ — заменяет обычный дроп готовым результатом плавки. Опыт добычи сохраняется: отменяются только предметы-дропы блока.",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on break [custom_enchants.sk:937]",
+   "norm_label": "on break [custom_enchants.sk:979]",
    "priority": "normal",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L937"
+   "source_location": "L979"
   },
   {
    "id": "on:help_rules.sk:236",
@@ -1691,7 +1735,7 @@
   {
    "id": "on:jobs.sk:186",
    "label": "on inventory click [jobs.sk:186]",
-   "community": 5,
+   "community": 6,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -1703,7 +1747,7 @@
   {
    "id": "on:jobs.sk:195",
    "label": "on inventory drag [jobs.sk:195]",
-   "community": 5,
+   "community": 6,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -1715,7 +1759,7 @@
   {
    "id": "on:jobs.sk:202",
    "label": "on break [jobs.sk:202]",
-   "community": 5,
+   "community": 6,
    "doc": "ПРОГРЕСС РАЗБЛОКИРОВКИ И РАБОТА ШАХТЁРА/ДРОВОСЕКА",
    "file_type": "code",
    "kind": "handler",
@@ -1727,7 +1771,7 @@
   {
    "id": "on:jobs.sk:254",
    "label": "on damage [jobs.sk:254]",
-   "community": 5,
+   "community": 3,
    "doc": "УБИЙЦА — засчитывает реальное PvP, а не смерть от мобов/падения. Один и тот же игрок даёт награду тому же убийце не чаще раза в 10 минут.",
    "file_type": "code",
    "kind": "handler",
@@ -1739,7 +1783,7 @@
   {
    "id": "on:jobs.sk:275",
    "label": "on death [jobs.sk:275]",
-   "community": 5,
+   "community": 6,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -1751,7 +1795,7 @@
   {
    "id": "on:pvp_mode.sk:102",
    "label": "on entity potion effect of invisibility changed [pvp_mode.sk:102]",
-   "community": 3,
+   "community": 5,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -1763,7 +1807,7 @@
   {
    "id": "on:pvp_mode.sk:108",
    "label": "on consume of chorus fruit [pvp_mode.sk:108]",
-   "community": 3,
+   "community": 5,
    "doc": "Хорус отменяется до телепортации и не расходуется.",
    "file_type": "code",
    "kind": "handler",
@@ -1775,7 +1819,7 @@
   {
    "id": "on:pvp_mode.sk:115",
    "label": "on toggling gliding [pvp_mode.sk:115]",
-   "community": 3,
+   "community": 5,
    "doc": "Запрещаем начать полёт на элитрах; уже начатый полёт принудительно выключается в pvpStart и при каждом обновлении Action Bar.",
    "file_type": "code",
    "kind": "handler",
@@ -1799,7 +1843,7 @@
   {
    "id": "on:pvp_mode.sk:170",
    "label": "on death [pvp_mode.sk:170]",
-   "community": 3,
+   "community": 5,
    "doc": "Смерть завершает PvP сразу у погибшего и у его противника: неважно, кто нанёс последний удар — игрок, моб, лава или падение.",
    "file_type": "code",
    "kind": "handler",
@@ -1811,7 +1855,7 @@
   {
    "id": "on:pvp_mode.sk:176",
    "label": "on command [pvp_mode.sk:176]",
-   "community": 3,
+   "community": 5,
    "doc": "Пока таймер активен, блокируются все команды, кроме личных сообщений.",
    "file_type": "code",
    "kind": "handler",
@@ -1823,7 +1867,7 @@
   {
    "id": "on:pvp_mode.sk:97",
    "label": "on entity potion effect of invisibility added [pvp_mode.sk:97]",
-   "community": 3,
+   "community": 5,
    "doc": "Невидимость нельзя получить повторно зельем, стрелой или иной механикой.",
    "file_type": "code",
    "kind": "handler",
@@ -1859,7 +1903,7 @@
   {
    "id": "on:regions.sk:309",
    "label": "on break [regions.sk:309]",
-   "community": 9,
+   "community": 0,
    "doc": "ЗАЩИТА БЛОКОВ И ТАБЛИЧЕК",
    "file_type": "code",
    "kind": "handler",
@@ -1871,7 +1915,7 @@
   {
    "id": "on:regions.sk:315",
    "label": "on place [regions.sk:315]",
-   "community": 9,
+   "community": 0,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -1883,7 +1927,7 @@
   {
    "id": "on:regions.sk:321",
    "label": "on bucket empty [regions.sk:321]",
-   "community": 9,
+   "community": 0,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -1895,7 +1939,7 @@
   {
    "id": "on:regions.sk:325",
    "label": "on bucket fill [regions.sk:325]",
-   "community": 9,
+   "community": 0,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -1907,7 +1951,7 @@
   {
    "id": "on:regions.sk:329",
    "label": "on sign change [regions.sk:329]",
-   "community": 9,
+   "community": 0,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -2051,7 +2095,7 @@
   {
    "id": "on:regions.sk:406",
    "label": "on damage [regions.sk:406]",
-   "community": 6,
+   "community": 3,
    "doc": "ЗАЩИТА ИГРОКОВ И СУЩНОСТЕЙ Неоператор в регионе не получает никакой урон: обычные атаки, мобы, падение, огонь, лава, утопление, молнии, визер, TNT и кристаллы Кра приходят через damage. Также такой игрок не может нанести урон цели изнутри региона.",
    "file_type": "code",
    "kind": "handler",
@@ -2063,7 +2107,7 @@
   {
    "id": "on:regions.sk:430",
    "label": "on entity potion effect added [regions.sk:430]",
-   "community": 6,
+   "community": 3,
    "doc": "Не допускаем наложение эффектов (включая эффекты кастомных зачарований) на неоператора, находящегося в регионе. Эффекты, полученные до входа, регулярно очищаются ниже.",
    "file_type": "code",
    "kind": "handler",
@@ -2075,7 +2119,7 @@
   {
    "id": "on:regions.sk:435",
    "label": "on entity potion effect changed [regions.sk:435]",
-   "community": 6,
+   "community": 3,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -2087,7 +2131,7 @@
   {
    "id": "on:regions.sk:440",
    "label": "on heal [regions.sk:440]",
-   "community": 6,
+   "community": 3,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -2099,7 +2143,7 @@
   {
    "id": "on:regions.sk:446",
    "label": "on entity hooked [regions.sk:446]",
-   "community": 6,
+   "community": 3,
    "doc": "Удочка не сможет зацепить и потянуть игрока в регионе.",
    "file_type": "code",
    "kind": "handler",
@@ -2111,7 +2155,7 @@
   {
    "id": "on:regions.sk:454",
    "label": "on right click on entity [regions.sk:454]",
-   "community": 6,
+   "community": 3,
    "doc": "Предметные рамки, картины, стойки для брони, жители и прочие сущности региона защищены от неоператоров, а доступ к обычным блокам остаётся разрешённым.",
    "file_type": "code",
    "kind": "handler",
@@ -2123,7 +2167,7 @@
   {
    "id": "on:regions.sk:460",
    "label": "on break of item frame [regions.sk:460]",
-   "community": 6,
+   "community": 3,
    "doc": "У Skript hanging-сущности проходят через события break/place соответствующего типа.",
    "file_type": "code",
    "kind": "handler",
@@ -2135,7 +2179,7 @@
   {
    "id": "on:regions.sk:467",
    "label": "on break of painting [regions.sk:467]",
-   "community": 6,
+   "community": 3,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -2147,7 +2191,7 @@
   {
    "id": "on:regions.sk:474",
    "label": "on place of item frame [regions.sk:474]",
-   "community": 6,
+   "community": 3,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -2159,7 +2203,7 @@
   {
    "id": "on:regions.sk:479",
    "label": "on place of painting [regions.sk:479]",
-   "community": 6,
+   "community": 3,
    "doc": "",
    "file_type": "code",
    "kind": "handler",
@@ -2171,7 +2215,7 @@
   {
    "id": "opt:anti_spam.sk:antispam-prefix",
    "label": "{@antispam-prefix}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@antispam-prefix}",
@@ -2182,7 +2226,7 @@
   {
    "id": "opt:anti_spam.sk:burst-window",
    "label": "{@burst-window}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@burst-window}",
@@ -2193,7 +2237,7 @@
   {
    "id": "opt:anti_spam.sk:duplicate-window",
    "label": "{@duplicate-window}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@duplicate-window}",
@@ -2204,7 +2248,7 @@
   {
    "id": "opt:anti_spam.sk:strike-memory",
    "label": "{@strike-memory}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@strike-memory}",
@@ -2281,7 +2325,7 @@
   {
    "id": "opt:custom_enchants.sk:adrenaline-cost",
    "label": "{@adrenaline-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@adrenaline-cost}",
@@ -2292,7 +2336,7 @@
   {
    "id": "opt:custom_enchants.sk:armor-title",
    "label": "{@armor-title}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@armor-title}",
@@ -2303,7 +2347,7 @@
   {
    "id": "opt:custom_enchants.sk:autosmelt-cost",
    "label": "{@autosmelt-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@autosmelt-cost}",
@@ -2314,7 +2358,7 @@
   {
    "id": "opt:custom_enchants.sk:bore-cost",
    "label": "{@bore-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@bore-cost}",
@@ -2325,7 +2369,7 @@
   {
    "id": "opt:custom_enchants.sk:bow-title",
    "label": "{@bow-title}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@bow-title}",
@@ -2336,7 +2380,7 @@
   {
    "id": "opt:custom_enchants.sk:crushing-cost",
    "label": "{@crushing-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@crushing-cost}",
@@ -2347,18 +2391,18 @@
   {
    "id": "opt:custom_enchants.sk:elemental-cost",
    "label": "{@elemental-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@elemental-cost}",
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L28",
-   "value": "170"
+   "value": "195"
   },
   {
    "id": "opt:custom_enchants.sk:enchant-tag",
    "label": "{@enchant-tag}",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@enchant-tag}",
@@ -2369,7 +2413,7 @@
   {
    "id": "opt:custom_enchants.sk:explosive-arrow-cost",
    "label": "{@explosive-arrow-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@explosive-arrow-cost}",
@@ -2380,7 +2424,7 @@
   {
    "id": "opt:custom_enchants.sk:infinity-cost",
    "label": "{@infinity-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@infinity-cost}",
@@ -2389,9 +2433,20 @@
    "value": "200"
   },
   {
+   "id": "opt:custom_enchants.sk:lava-walk-seconds",
+   "label": "{@lava-walk-seconds}",
+   "community": 1,
+   "file_type": "code",
+   "kind": "option",
+   "norm_label": "{@lava-walk-seconds}",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L837",
+   "value": "4"
+  },
+  {
    "id": "opt:custom_enchants.sk:main-title",
    "label": "{@main-title}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@main-title}",
@@ -2402,7 +2457,7 @@
   {
    "id": "opt:custom_enchants.sk:menu-action-tag",
    "label": "{@menu-action-tag}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@menu-action-tag}",
@@ -2413,7 +2468,7 @@
   {
    "id": "opt:custom_enchants.sk:menu-enchant-tag",
    "label": "{@menu-enchant-tag}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@menu-enchant-tag}",
@@ -2424,7 +2479,7 @@
   {
    "id": "opt:custom_enchants.sk:poisoning-cost",
    "label": "{@poisoning-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@poisoning-cost}",
@@ -2435,7 +2490,7 @@
   {
    "id": "opt:custom_enchants.sk:prefix",
    "label": "{@prefix}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@prefix}",
@@ -2446,7 +2501,7 @@
   {
    "id": "opt:custom_enchants.sk:shield-title",
    "label": "{@shield-title}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@shield-title}",
@@ -2457,7 +2512,7 @@
   {
    "id": "opt:custom_enchants.sk:spiral-cost",
    "label": "{@spiral-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@spiral-cost}",
@@ -2468,7 +2523,7 @@
   {
    "id": "opt:custom_enchants.sk:sword-title",
    "label": "{@sword-title}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@sword-title}",
@@ -2479,7 +2534,7 @@
   {
    "id": "opt:custom_enchants.sk:thermalvision-cost",
    "label": "{@thermalvision-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@thermalvision-cost}",
@@ -2490,7 +2545,7 @@
   {
    "id": "opt:custom_enchants.sk:tools-title",
    "label": "{@tools-title}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@tools-title}",
@@ -2501,7 +2556,7 @@
   {
    "id": "opt:custom_enchants.sk:tutorial-title",
    "label": "{@tutorial-title}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@tutorial-title}",
@@ -2512,7 +2567,7 @@
   {
    "id": "opt:custom_enchants.sk:vampirism-cost",
    "label": "{@vampirism-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@vampirism-cost}",
@@ -2523,7 +2578,7 @@
   {
    "id": "opt:custom_enchants.sk:withering-cost",
    "label": "{@withering-cost}",
-   "community": 1,
+   "community": 2,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@withering-cost}",
@@ -2600,7 +2655,7 @@
   {
    "id": "opt:jobs.sk:job-switch-cooldown",
    "label": "{@job-switch-cooldown}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@job-switch-cooldown}",
@@ -2611,7 +2666,7 @@
   {
    "id": "opt:jobs.sk:job-switch-cooldown-text",
    "label": "{@job-switch-cooldown-text}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@job-switch-cooldown-text}",
@@ -2622,7 +2677,7 @@
   {
    "id": "opt:jobs.sk:jobs-menu-tag",
    "label": "{@jobs-menu-tag}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@jobs-menu-tag}",
@@ -2633,7 +2688,7 @@
   {
    "id": "opt:jobs.sk:jobs-prefix",
    "label": "{@jobs-prefix}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@jobs-prefix}",
@@ -2644,7 +2699,7 @@
   {
    "id": "opt:jobs.sk:jobs-title",
    "label": "{@jobs-title}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@jobs-title}",
@@ -2655,7 +2710,7 @@
   {
    "id": "opt:jobs.sk:killer-repeat-cooldown",
    "label": "{@killer-repeat-cooldown}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@killer-repeat-cooldown}",
@@ -2666,7 +2721,7 @@
   {
    "id": "opt:jobs.sk:killer-repeat-cooldown-text",
    "label": "{@killer-repeat-cooldown-text}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@killer-repeat-cooldown-text}",
@@ -2677,7 +2732,7 @@
   {
    "id": "opt:jobs.sk:killer-unlock-kills",
    "label": "{@killer-unlock-kills}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@killer-unlock-kills}",
@@ -2688,7 +2743,7 @@
   {
    "id": "opt:jobs.sk:lumberjack-unlock-logs",
    "label": "{@lumberjack-unlock-logs}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@lumberjack-unlock-logs}",
@@ -2699,7 +2754,7 @@
   {
    "id": "opt:jobs.sk:miner-unlock-stone",
    "label": "{@miner-unlock-stone}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@miner-unlock-stone}",
@@ -2710,7 +2765,7 @@
   {
    "id": "opt:pvp_mode.sk:pvp-bar-prefix",
    "label": "{@pvp-bar-prefix}",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@pvp-bar-prefix}",
@@ -2721,7 +2776,7 @@
   {
    "id": "opt:pvp_mode.sk:pvp-duration",
    "label": "{@pvp-duration}",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@pvp-duration}",
@@ -2732,7 +2787,7 @@
   {
    "id": "opt:pvp_mode.sk:pvp-duration-text",
    "label": "{@pvp-duration-text}",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "option",
    "norm_label": "{@pvp-duration-text}",
@@ -2754,7 +2809,7 @@
   {
    "id": "var:antispam.heat",
    "label": "{antispam.heat}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{antispam.heat}",
@@ -2764,7 +2819,7 @@
   {
    "id": "var:antispam.history",
    "label": "{antispam.history}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{antispam.history}",
@@ -2774,7 +2829,7 @@
   {
    "id": "var:antispam.last-fingerprint",
    "label": "{antispam.last-fingerprint}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{antispam.last-fingerprint}",
@@ -2784,7 +2839,7 @@
   {
    "id": "var:antispam.last-message-at",
    "label": "{antispam.last-message-at}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{antispam.last-message-at}",
@@ -2794,7 +2849,7 @@
   {
    "id": "var:antispam.last-mute-at",
    "label": "{antispam.last-mute-at}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{antispam.last-mute-at}",
@@ -2804,7 +2859,7 @@
   {
    "id": "var:antispam.muted-until",
    "label": "{antispam.muted-until}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{antispam.muted-until}",
@@ -2814,7 +2869,7 @@
   {
    "id": "var:antispam.strikes",
    "label": "{antispam.strikes}",
-   "community": 8,
+   "community": 9,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{antispam.strikes}",
@@ -2824,7 +2879,7 @@
   {
    "id": "var:ce.bore-running",
    "label": "{ce.bore-running}",
-   "community": 9,
+   "community": 0,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{ce.bore-running}",
@@ -2834,10 +2889,30 @@
   {
    "id": "var:ce.det-draw",
    "label": "{ce.det-draw}",
-   "community": 2,
+   "community": 1,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{ce.det-draw}",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": null
+  },
+  {
+   "id": "var:ce.lava",
+   "label": "{ce.lava}",
+   "community": 1,
+   "file_type": "code",
+   "kind": "variable",
+   "norm_label": "{ce.lava}",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": null
+  },
+  {
+   "id": "var:ce.lava-exp",
+   "label": "{ce.lava-exp}",
+   "community": 1,
+   "file_type": "code",
+   "kind": "variable",
+   "norm_label": "{ce.lava-exp}",
    "source_file": "scripts/custom_enchants.sk",
    "source_location": null
   },
@@ -2954,7 +3029,7 @@
   {
    "id": "var:jobs.current",
    "label": "{jobs.current}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{jobs.current}",
@@ -2964,7 +3039,7 @@
   {
    "id": "var:jobs.killer-pair",
    "label": "{jobs.killer-pair}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{jobs.killer-pair}",
@@ -2974,7 +3049,7 @@
   {
    "id": "var:jobs.last-change",
    "label": "{jobs.last-change}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{jobs.last-change}",
@@ -2984,7 +3059,7 @@
   {
    "id": "var:jobs.last-damage-at",
    "label": "{jobs.last-damage-at}",
-   "community": 5,
+   "community": 3,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{jobs.last-damage-at}",
@@ -2994,7 +3069,7 @@
   {
    "id": "var:jobs.last-damager",
    "label": "{jobs.last-damager}",
-   "community": 5,
+   "community": 3,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{jobs.last-damager}",
@@ -3004,7 +3079,7 @@
   {
    "id": "var:jobs.progress",
    "label": "{jobs.progress}",
-   "community": 5,
+   "community": 6,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{jobs.progress}",
@@ -3024,7 +3099,7 @@
   {
    "id": "var:pvp.glide-reset",
    "label": "{pvp.glide-reset}",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{pvp.glide-reset}",
@@ -3034,7 +3109,7 @@
   {
    "id": "var:pvp.opponents",
    "label": "{pvp.opponents}",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{pvp.opponents}",
@@ -3044,7 +3119,7 @@
   {
    "id": "var:pvp.until",
    "label": "{pvp.until}",
-   "community": 3,
+   "community": 5,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{pvp.until}",
@@ -3054,7 +3129,7 @@
   {
    "id": "var:rg.ids",
    "label": "{rg.ids}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.ids}",
@@ -3064,7 +3139,7 @@
   {
    "id": "var:rg.key",
    "label": "{rg.key}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.key}",
@@ -3074,7 +3149,7 @@
   {
    "id": "var:rg.max-x",
    "label": "{rg.max-x}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.max-x}",
@@ -3084,7 +3159,7 @@
   {
    "id": "var:rg.max-y",
    "label": "{rg.max-y}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.max-y}",
@@ -3094,7 +3169,7 @@
   {
    "id": "var:rg.max-z",
    "label": "{rg.max-z}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.max-z}",
@@ -3104,7 +3179,7 @@
   {
    "id": "var:rg.min-x",
    "label": "{rg.min-x}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.min-x}",
@@ -3114,7 +3189,7 @@
   {
    "id": "var:rg.min-y",
    "label": "{rg.min-y}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.min-y}",
@@ -3124,7 +3199,7 @@
   {
    "id": "var:rg.min-z",
    "label": "{rg.min-z}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.min-z}",
@@ -3134,7 +3209,7 @@
   {
    "id": "var:rg.name",
    "label": "{rg.name}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.name}",
@@ -3144,7 +3219,7 @@
   {
    "id": "var:rg.next-id",
    "label": "{rg.next-id}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.next-id}",
@@ -3154,7 +3229,7 @@
   {
    "id": "var:rg.select.pos1",
    "label": "{rg.select.pos1}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.select.pos1}",
@@ -3164,7 +3239,7 @@
   {
    "id": "var:rg.select.pos2",
    "label": "{rg.select.pos2}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.select.pos2}",
@@ -3174,7 +3249,7 @@
   {
    "id": "var:rg.world",
    "label": "{rg.world}",
-   "community": 0,
+   "community": 8,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{rg.world}",
@@ -3370,7 +3445,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L459"
+   "source_location": "L461"
   },
   {
    "source": "cmd:help",
@@ -3562,112 +3637,166 @@
    "source_location": "L140"
   },
   {
-   "source": "every:custom_enchants.sk:689",
+   "source": "every:custom_enchants.sk:691",
    "target": "event:every 10 ticks",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L689"
+   "source_location": "L691"
   },
   {
-   "source": "every:custom_enchants.sk:689",
+   "source": "every:custom_enchants.sk:691",
    "target": "fn:ceClearTempArrows",
    "relation": "calls",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L694"
-  },
-  {
-   "source": "every:custom_enchants.sk:689",
-   "target": "var:ce.det-draw",
-   "relation": "writes_var",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L696"
   },
   {
-   "source": "every:custom_enchants.sk:779",
+   "source": "every:custom_enchants.sk:691",
+   "target": "var:ce.det-draw",
+   "relation": "writes_var",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L698"
+  },
+  {
+   "source": "every:custom_enchants.sk:781",
    "target": "event:every 10 ticks",
    "relation": "handles",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L779"
-  },
-  {
-   "source": "every:custom_enchants.sk:779",
-   "target": "fn:applyInfinityAura",
-   "relation": "calls",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L782"
-  },
-  {
-   "source": "every:custom_enchants.sk:779",
-   "target": "opt:custom_enchants.sk:enchant-tag",
-   "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L781"
   },
   {
-   "source": "every:custom_enchants.sk:788",
-   "target": "event:every 10 ticks",
-   "relation": "handles",
+   "source": "every:custom_enchants.sk:781",
+   "target": "fn:applyInfinityAura",
+   "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L788"
+   "source_location": "L784"
   },
   {
-   "source": "every:custom_enchants.sk:788",
+   "source": "every:custom_enchants.sk:781",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L783"
+  },
+  {
+   "source": "every:custom_enchants.sk:790",
+   "target": "event:every 10 ticks",
+   "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L790"
   },
   {
-   "source": "every:custom_enchants.sk:814",
-   "target": "event:every 10 ticks",
-   "relation": "handles",
+   "source": "every:custom_enchants.sk:790",
+   "target": "opt:custom_enchants.sk:enchant-tag",
+   "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L814"
+   "source_location": "L792"
   },
   {
-   "source": "every:custom_enchants.sk:814",
-   "target": "opt:custom_enchants.sk:enchant-tag",
-   "relation": "uses_option",
+   "source": "every:custom_enchants.sk:816",
+   "target": "event:every 10 ticks",
+   "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L816"
   },
   {
-   "source": "every:custom_enchants.sk:833",
-   "target": "event:every 10 ticks",
-   "relation": "handles",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L833"
-  },
-  {
-   "source": "every:custom_enchants.sk:833",
+   "source": "every:custom_enchants.sk:816",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L835"
+   "source_location": "L818"
+  },
+  {
+   "source": "every:custom_enchants.sk:856",
+   "target": "event:every 5 ticks",
+   "relation": "handles",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L856"
+  },
+  {
+   "source": "every:custom_enchants.sk:856",
+   "target": "fn:ceLavaWalk",
+   "relation": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L860"
+  },
+  {
+   "source": "every:custom_enchants.sk:856",
+   "target": "opt:custom_enchants.sk:enchant-tag",
+   "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L858"
+  },
+  {
+   "source": "every:custom_enchants.sk:862",
+   "target": "event:every 10 ticks",
+   "relation": "handles",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L862"
+  },
+  {
+   "source": "every:custom_enchants.sk:862",
+   "target": "var:ce.lava",
+   "relation": "writes_var",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L867"
+  },
+  {
+   "source": "every:custom_enchants.sk:862",
+   "target": "var:ce.lava-exp",
+   "relation": "writes_var",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L873"
+  },
+  {
+   "source": "every:custom_enchants.sk:875",
+   "target": "event:every 10 ticks",
+   "relation": "handles",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L875"
+  },
+  {
+   "source": "every:custom_enchants.sk:875",
+   "target": "opt:custom_enchants.sk:enchant-tag",
+   "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L877"
   },
   {
    "source": "every:pvp_mode.sk:151",
@@ -3973,52 +4102,70 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L455"
+   "source_location": "L457"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:689",
+   "target": "every:custom_enchants.sk:691",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L689"
+   "source_location": "L691"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:779",
+   "target": "every:custom_enchants.sk:781",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L779"
+   "source_location": "L781"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:788",
+   "target": "every:custom_enchants.sk:790",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L788"
+   "source_location": "L790"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:814",
+   "target": "every:custom_enchants.sk:816",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L814"
+   "source_location": "L816"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:833",
+   "target": "every:custom_enchants.sk:856",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L833"
+   "source_location": "L856"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "every:custom_enchants.sk:862",
+   "relation": "contains",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L862"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "every:custom_enchants.sk:875",
+   "relation": "contains",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L875"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4036,7 +4183,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L758"
+   "source_location": "L760"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4045,7 +4192,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L851"
+   "source_location": "L893"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4054,7 +4201,16 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L645"
+   "source_location": "L647"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "fn:ceLavaWalk",
+   "relation": "contains",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L839"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4063,7 +4219,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L640"
+   "source_location": "L642"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4081,7 +4237,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L462"
+   "source_location": "L464"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4090,7 +4246,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L860"
+   "source_location": "L902"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4108,7 +4264,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L339"
+   "source_location": "L341"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4117,7 +4273,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L418"
+   "source_location": "L420"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4135,7 +4291,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L371"
+   "source_location": "L373"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4153,169 +4309,169 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L390"
+   "source_location": "L392"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:472",
+   "target": "on:custom_enchants.sk:474",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L472"
+   "source_location": "L474"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:529",
+   "target": "on:custom_enchants.sk:531",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L529"
+   "source_location": "L531"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:548",
+   "target": "on:custom_enchants.sk:550",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L548"
+   "source_location": "L550"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:580",
+   "target": "on:custom_enchants.sk:582",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L580"
+   "source_location": "L582"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:625",
+   "target": "on:custom_enchants.sk:627",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L625"
+   "source_location": "L627"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:651",
+   "target": "on:custom_enchants.sk:653",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L651"
+   "source_location": "L653"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:662",
+   "target": "on:custom_enchants.sk:664",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L662"
+   "source_location": "L664"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:698",
+   "target": "on:custom_enchants.sk:700",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L698"
+   "source_location": "L700"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:702",
+   "target": "on:custom_enchants.sk:704",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L702"
+   "source_location": "L704"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:709",
+   "target": "on:custom_enchants.sk:711",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L709"
+   "source_location": "L711"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:715",
+   "target": "on:custom_enchants.sk:717",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L715"
+   "source_location": "L717"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:796",
+   "target": "on:custom_enchants.sk:798",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L796"
+   "source_location": "L798"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:801",
+   "target": "on:custom_enchants.sk:803",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L801"
+   "source_location": "L803"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:806",
+   "target": "on:custom_enchants.sk:808",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L806"
+   "source_location": "L808"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:825",
+   "target": "on:custom_enchants.sk:827",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L825"
+   "source_location": "L827"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:841",
+   "target": "on:custom_enchants.sk:883",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L841"
+   "source_location": "L883"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:919",
+   "target": "on:custom_enchants.sk:961",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L919"
+   "source_location": "L961"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:937",
+   "target": "on:custom_enchants.sk:979",
    "relation": "contains",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L937"
+   "source_location": "L979"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -4406,6 +4562,15 @@
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L23"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "opt:custom_enchants.sk:lava-walk-seconds",
+   "relation": "contains",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L837"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -5620,7 +5785,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L766"
+   "source_location": "L768"
   },
   {
    "source": "fn:applyInfinityAura",
@@ -5629,7 +5794,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L760"
+   "source_location": "L762"
   },
   {
    "source": "fn:breakBoreTarget",
@@ -5638,7 +5803,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L853"
+   "source_location": "L895"
   },
   {
    "source": "fn:ceClearTempArrows",
@@ -5647,7 +5812,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L646"
+   "source_location": "L648"
   },
   {
    "source": "fn:ceClearTempArrows",
@@ -5656,7 +5821,43 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L649"
+   "source_location": "L651"
+  },
+  {
+   "source": "fn:ceLavaWalk",
+   "target": "fn:rgCanModifyBlock",
+   "relation": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L851"
+  },
+  {
+   "source": "fn:ceLavaWalk",
+   "target": "opt:custom_enchants.sk:lava-walk-seconds",
+   "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L854"
+  },
+  {
+   "source": "fn:ceLavaWalk",
+   "target": "var:ce.lava",
+   "relation": "writes_var",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L853"
+  },
+  {
+   "source": "fn:ceLavaWalk",
+   "target": "var:ce.lava-exp",
+   "relation": "writes_var",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L847"
   },
   {
    "source": "fn:clanAreTeammates",
@@ -5719,7 +5920,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L470"
+   "source_location": "L472"
   },
   {
    "source": "fn:handleCategoryMenuClick",
@@ -5728,7 +5929,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L465"
+   "source_location": "L467"
   },
   {
    "source": "fn:handleCategoryMenuClick",
@@ -5737,7 +5938,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L463"
+   "source_location": "L465"
   },
   {
    "source": "fn:handleCategoryMenuClick",
@@ -5746,7 +5947,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L468"
+   "source_location": "L470"
   },
   {
    "source": "fn:jobsIsUnlocked",
@@ -5971,7 +6172,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L890"
+   "source_location": "L932"
   },
   {
    "source": "fn:openArmorEnchantMenu",
@@ -6007,7 +6208,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L330"
+   "source_location": "L332"
   },
   {
    "source": "fn:openArmorEnchantMenu",
@@ -6025,7 +6226,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L335"
+   "source_location": "L337"
   },
   {
    "source": "fn:openArmorEnchantMenu",
@@ -6052,7 +6253,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L341"
+   "source_location": "L343"
   },
   {
    "source": "fn:openBowEnchantMenu",
@@ -6061,7 +6262,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L340"
+   "source_location": "L342"
   },
   {
    "source": "fn:openBowEnchantMenu",
@@ -6070,7 +6271,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L353"
+   "source_location": "L355"
   },
   {
    "source": "fn:openBowEnchantMenu",
@@ -6079,7 +6280,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L367"
+   "source_location": "L369"
   },
   {
    "source": "fn:openBowEnchantMenu",
@@ -6088,7 +6289,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L345"
+   "source_location": "L347"
   },
   {
    "source": "fn:openBowEnchantMenu",
@@ -6097,7 +6298,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L362"
+   "source_location": "L364"
   },
   {
    "source": "fn:openEnchantTutorial",
@@ -6106,7 +6307,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L420"
+   "source_location": "L422"
   },
   {
    "source": "fn:openEnchantTutorial",
@@ -6115,7 +6316,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L450"
+   "source_location": "L452"
   },
   {
    "source": "fn:openEnchantTutorial",
@@ -6124,7 +6325,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L419"
+   "source_location": "L421"
   },
   {
    "source": "fn:openMainEnchantMenu",
@@ -6160,7 +6361,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L373"
+   "source_location": "L375"
   },
   {
    "source": "fn:openShieldEnchantMenu",
@@ -6169,7 +6370,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L386"
+   "source_location": "L388"
   },
   {
    "source": "fn:openShieldEnchantMenu",
@@ -6178,7 +6379,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L377"
+   "source_location": "L379"
   },
   {
    "source": "fn:openShieldEnchantMenu",
@@ -6187,7 +6388,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L372"
+   "source_location": "L374"
   },
   {
    "source": "fn:openShieldEnchantMenu",
@@ -6196,7 +6397,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L381"
+   "source_location": "L383"
   },
   {
    "source": "fn:openSwordEnchantMenu",
@@ -6277,7 +6478,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L392"
+   "source_location": "L394"
   },
   {
    "source": "fn:openToolsEnchantMenu",
@@ -6286,7 +6487,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L400"
+   "source_location": "L402"
   },
   {
    "source": "fn:openToolsEnchantMenu",
@@ -6295,7 +6496,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L409"
+   "source_location": "L411"
   },
   {
    "source": "fn:openToolsEnchantMenu",
@@ -6304,7 +6505,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L414"
+   "source_location": "L416"
   },
   {
    "source": "fn:openToolsEnchantMenu",
@@ -6313,7 +6514,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L395"
+   "source_location": "L397"
   },
   {
    "source": "fn:openToolsEnchantMenu",
@@ -6322,7 +6523,7 @@
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L391"
+   "source_location": "L393"
   },
   {
    "source": "fn:pvpClearLinks",
@@ -7153,35 +7354,26 @@
    "source_location": "L963"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "event:inventory click",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L472"
+   "source_location": "L474"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "fn:handleCategoryMenuClick",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L496"
+   "source_location": "L498"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "fn:openArmorEnchantMenu",
-   "relation": "calls",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L482"
-  },
-  {
-   "source": "on:custom_enchants.sk:472",
-   "target": "fn:openBowEnchantMenu",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7189,17 +7381,8 @@
    "source_location": "L484"
   },
   {
-   "source": "on:custom_enchants.sk:472",
-   "target": "fn:openEnchantTutorial",
-   "relation": "calls",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L490"
-  },
-  {
-   "source": "on:custom_enchants.sk:472",
-   "target": "fn:openShieldEnchantMenu",
+   "source": "on:custom_enchants.sk:474",
+   "target": "fn:openBowEnchantMenu",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7207,17 +7390,17 @@
    "source_location": "L486"
   },
   {
-   "source": "on:custom_enchants.sk:472",
-   "target": "fn:openSwordEnchantMenu",
+   "source": "on:custom_enchants.sk:474",
+   "target": "fn:openEnchantTutorial",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L480"
+   "source_location": "L492"
   },
   {
-   "source": "on:custom_enchants.sk:472",
-   "target": "fn:openToolsEnchantMenu",
+   "source": "on:custom_enchants.sk:474",
+   "target": "fn:openShieldEnchantMenu",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7225,98 +7408,107 @@
    "source_location": "L488"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
+   "target": "fn:openSwordEnchantMenu",
+   "relation": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L482"
+  },
+  {
+   "source": "on:custom_enchants.sk:474",
+   "target": "fn:openToolsEnchantMenu",
+   "relation": "calls",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L490"
+  },
+  {
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:armor-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L499"
+   "source_location": "L501"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:bow-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L505"
+   "source_location": "L507"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:main-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L473"
+   "source_location": "L475"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:menu-action-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L478"
+   "source_location": "L480"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:shield-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L511"
+   "source_location": "L513"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:sword-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L493"
+   "source_location": "L495"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:tools-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L517"
+   "source_location": "L519"
   },
   {
-   "source": "on:custom_enchants.sk:472",
+   "source": "on:custom_enchants.sk:474",
    "target": "opt:custom_enchants.sk:tutorial-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L523"
+   "source_location": "L525"
   },
   {
-   "source": "on:custom_enchants.sk:529",
+   "source": "on:custom_enchants.sk:531",
    "target": "event:inventory drag",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L529"
+   "source_location": "L531"
   },
   {
-   "source": "on:custom_enchants.sk:529",
+   "source": "on:custom_enchants.sk:531",
    "target": "opt:custom_enchants.sk:armor-title",
-   "relation": "uses_option",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L534"
-  },
-  {
-   "source": "on:custom_enchants.sk:529",
-   "target": "opt:custom_enchants.sk:bow-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7324,17 +7516,8 @@
    "source_location": "L536"
   },
   {
-   "source": "on:custom_enchants.sk:529",
-   "target": "opt:custom_enchants.sk:main-title",
-   "relation": "uses_option",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L530"
-  },
-  {
-   "source": "on:custom_enchants.sk:529",
-   "target": "opt:custom_enchants.sk:shield-title",
+   "source": "on:custom_enchants.sk:531",
+   "target": "opt:custom_enchants.sk:bow-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7342,8 +7525,8 @@
    "source_location": "L538"
   },
   {
-   "source": "on:custom_enchants.sk:529",
-   "target": "opt:custom_enchants.sk:sword-title",
+   "source": "on:custom_enchants.sk:531",
+   "target": "opt:custom_enchants.sk:main-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7351,8 +7534,8 @@
    "source_location": "L532"
   },
   {
-   "source": "on:custom_enchants.sk:529",
-   "target": "opt:custom_enchants.sk:tools-title",
+   "source": "on:custom_enchants.sk:531",
+   "target": "opt:custom_enchants.sk:shield-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7360,8 +7543,17 @@
    "source_location": "L540"
   },
   {
-   "source": "on:custom_enchants.sk:529",
-   "target": "opt:custom_enchants.sk:tutorial-title",
+   "source": "on:custom_enchants.sk:531",
+   "target": "opt:custom_enchants.sk:sword-title",
+   "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L534"
+  },
+  {
+   "source": "on:custom_enchants.sk:531",
+   "target": "opt:custom_enchants.sk:tools-title",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
@@ -7369,436 +7561,445 @@
    "source_location": "L542"
   },
   {
-   "source": "on:custom_enchants.sk:548",
+   "source": "on:custom_enchants.sk:531",
+   "target": "opt:custom_enchants.sk:tutorial-title",
+   "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L544"
+  },
+  {
+   "source": "on:custom_enchants.sk:550",
    "target": "event:damage",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L548"
+   "source_location": "L550"
   },
   {
-   "source": "on:custom_enchants.sk:548",
+   "source": "on:custom_enchants.sk:550",
    "target": "fn:clanAreTeammates",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L556"
+   "source_location": "L558"
   },
   {
-   "source": "on:custom_enchants.sk:548",
+   "source": "on:custom_enchants.sk:550",
    "target": "fn:pvpStart",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L575"
+   "source_location": "L577"
   },
   {
-   "source": "on:custom_enchants.sk:548",
+   "source": "on:custom_enchants.sk:550",
    "target": "fn:rgIsProtectedPlayer",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L561"
+   "source_location": "L563"
   },
   {
-   "source": "on:custom_enchants.sk:548",
+   "source": "on:custom_enchants.sk:550",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L551"
+   "source_location": "L553"
   },
   {
-   "source": "on:custom_enchants.sk:580",
+   "source": "on:custom_enchants.sk:582",
    "target": "event:damage",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L580"
+   "source_location": "L582"
   },
   {
-   "source": "on:custom_enchants.sk:580",
+   "source": "on:custom_enchants.sk:582",
    "target": "fn:clanAreTeammates",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L589"
+   "source_location": "L591"
   },
   {
-   "source": "on:custom_enchants.sk:580",
+   "source": "on:custom_enchants.sk:582",
    "target": "fn:rgIsProtectedPlayer",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L583"
+   "source_location": "L585"
   },
   {
-   "source": "on:custom_enchants.sk:580",
+   "source": "on:custom_enchants.sk:582",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L595"
+   "source_location": "L597"
   },
   {
-   "source": "on:custom_enchants.sk:625",
+   "source": "on:custom_enchants.sk:627",
    "target": "event:item damage",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L625"
+   "source_location": "L627"
   },
   {
-   "source": "on:custom_enchants.sk:625",
+   "source": "on:custom_enchants.sk:627",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L626"
+   "source_location": "L628"
   },
   {
-   "source": "on:custom_enchants.sk:651",
+   "source": "on:custom_enchants.sk:653",
    "target": "event:right click using bow",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L651"
+   "source_location": "L653"
   },
   {
-   "source": "on:custom_enchants.sk:651",
+   "source": "on:custom_enchants.sk:653",
    "target": "fn:ceTempArrow",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L657"
+   "source_location": "L659"
   },
   {
-   "source": "on:custom_enchants.sk:651",
+   "source": "on:custom_enchants.sk:653",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L652"
+   "source_location": "L654"
   },
   {
-   "source": "on:custom_enchants.sk:651",
+   "source": "on:custom_enchants.sk:653",
    "target": "var:ce.det-draw",
    "relation": "writes_var",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L660"
-  },
-  {
-   "source": "on:custom_enchants.sk:662",
-   "target": "event:player shoot bow",
-   "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L662"
   },
   {
-   "source": "on:custom_enchants.sk:662",
-   "target": "fn:ceClearTempArrows",
-   "relation": "calls",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L686"
-  },
-  {
-   "source": "on:custom_enchants.sk:662",
-   "target": "opt:custom_enchants.sk:enchant-tag",
-   "relation": "uses_option",
+   "source": "on:custom_enchants.sk:664",
+   "target": "event:player shoot bow",
+   "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L664"
   },
   {
-   "source": "on:custom_enchants.sk:698",
-   "target": "event:quit",
-   "relation": "handles",
+   "source": "on:custom_enchants.sk:664",
+   "target": "fn:ceClearTempArrows",
+   "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L698"
+   "source_location": "L688"
   },
   {
-   "source": "on:custom_enchants.sk:698",
-   "target": "fn:ceClearTempArrows",
-   "relation": "calls",
+   "source": "on:custom_enchants.sk:664",
+   "target": "opt:custom_enchants.sk:enchant-tag",
+   "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L666"
+  },
+  {
+   "source": "on:custom_enchants.sk:700",
+   "target": "event:quit",
+   "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L700"
   },
   {
-   "source": "on:custom_enchants.sk:698",
-   "target": "var:ce.det-draw",
-   "relation": "reads_var",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L699"
-  },
-  {
-   "source": "on:custom_enchants.sk:702",
-   "target": "event:death",
-   "relation": "handles",
+   "source": "on:custom_enchants.sk:700",
+   "target": "fn:ceClearTempArrows",
+   "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L702"
   },
   {
-   "source": "on:custom_enchants.sk:702",
+   "source": "on:custom_enchants.sk:700",
+   "target": "var:ce.det-draw",
+   "relation": "reads_var",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L701"
+  },
+  {
+   "source": "on:custom_enchants.sk:704",
+   "target": "event:death",
+   "relation": "handles",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L704"
+  },
+  {
+   "source": "on:custom_enchants.sk:704",
    "target": "fn:ceTempArrow",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L705"
+   "source_location": "L707"
   },
   {
-   "source": "on:custom_enchants.sk:702",
+   "source": "on:custom_enchants.sk:704",
    "target": "var:ce.det-draw",
    "relation": "writes_var",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L706"
+   "source_location": "L708"
   },
   {
-   "source": "on:custom_enchants.sk:709",
+   "source": "on:custom_enchants.sk:711",
    "target": "event:damage",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L709"
+   "source_location": "L711"
   },
   {
-   "source": "on:custom_enchants.sk:715",
+   "source": "on:custom_enchants.sk:717",
    "target": "event:projectile hit",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L715"
+   "source_location": "L717"
   },
   {
-   "source": "on:custom_enchants.sk:715",
+   "source": "on:custom_enchants.sk:717",
    "target": "fn:clanAreTeammates",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L741"
+   "source_location": "L743"
   },
   {
-   "source": "on:custom_enchants.sk:715",
+   "source": "on:custom_enchants.sk:717",
    "target": "fn:pvpStart",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L750"
+   "source_location": "L752"
   },
   {
-   "source": "on:custom_enchants.sk:715",
+   "source": "on:custom_enchants.sk:717",
    "target": "fn:rgIsProtectedLocation",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L736"
+   "source_location": "L738"
   },
   {
-   "source": "on:custom_enchants.sk:715",
+   "source": "on:custom_enchants.sk:717",
    "target": "fn:rgIsProtectedPlayer",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L725"
+   "source_location": "L727"
   },
   {
-   "source": "on:custom_enchants.sk:796",
+   "source": "on:custom_enchants.sk:798",
    "target": "event:entity potion effect of blindness added",
    "relation": "handles",
-   "confidence": "EXTRACTED",
-   "confidence_score": 1.0,
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L796"
-  },
-  {
-   "source": "on:custom_enchants.sk:796",
-   "target": "opt:custom_enchants.sk:enchant-tag",
-   "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L798"
   },
   {
-   "source": "on:custom_enchants.sk:801",
-   "target": "event:entity potion effect of nausea added",
-   "relation": "handles",
+   "source": "on:custom_enchants.sk:798",
+   "target": "opt:custom_enchants.sk:enchant-tag",
+   "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L801"
+   "source_location": "L800"
   },
   {
-   "source": "on:custom_enchants.sk:801",
-   "target": "opt:custom_enchants.sk:enchant-tag",
-   "relation": "uses_option",
+   "source": "on:custom_enchants.sk:803",
+   "target": "event:entity potion effect of nausea added",
+   "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
    "source_location": "L803"
   },
   {
-   "source": "on:custom_enchants.sk:806",
+   "source": "on:custom_enchants.sk:803",
+   "target": "opt:custom_enchants.sk:enchant-tag",
+   "relation": "uses_option",
+   "confidence": "EXTRACTED",
+   "confidence_score": 1.0,
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L805"
+  },
+  {
+   "source": "on:custom_enchants.sk:808",
    "target": "event:helmet change",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L806"
+   "source_location": "L808"
   },
   {
-   "source": "on:custom_enchants.sk:806",
+   "source": "on:custom_enchants.sk:808",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L807"
+   "source_location": "L809"
   },
   {
-   "source": "on:custom_enchants.sk:825",
+   "source": "on:custom_enchants.sk:827",
    "target": "event:leggings change",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L825"
+   "source_location": "L827"
   },
   {
-   "source": "on:custom_enchants.sk:825",
+   "source": "on:custom_enchants.sk:827",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L826"
+   "source_location": "L828"
   },
   {
-   "source": "on:custom_enchants.sk:841",
+   "source": "on:custom_enchants.sk:883",
    "target": "event:boots change",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L841"
+   "source_location": "L883"
   },
   {
-   "source": "on:custom_enchants.sk:841",
+   "source": "on:custom_enchants.sk:883",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L842"
+   "source_location": "L884"
   },
   {
-   "source": "on:custom_enchants.sk:919",
+   "source": "on:custom_enchants.sk:961",
    "target": "event:break",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L919"
+   "source_location": "L961"
   },
   {
-   "source": "on:custom_enchants.sk:919",
+   "source": "on:custom_enchants.sk:961",
    "target": "fn:mineBoreArea",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L930"
+   "source_location": "L972"
   },
   {
-   "source": "on:custom_enchants.sk:919",
+   "source": "on:custom_enchants.sk:961",
    "target": "fn:rgCanModifyBlock",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L926"
+   "source_location": "L968"
   },
   {
-   "source": "on:custom_enchants.sk:919",
+   "source": "on:custom_enchants.sk:961",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L928"
+   "source_location": "L970"
   },
   {
-   "source": "on:custom_enchants.sk:919",
+   "source": "on:custom_enchants.sk:961",
    "target": "var:ce.bore-running",
    "relation": "writes_var",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L929"
+   "source_location": "L971"
   },
   {
-   "source": "on:custom_enchants.sk:937",
+   "source": "on:custom_enchants.sk:979",
    "target": "event:break",
    "relation": "handles",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L937"
+   "source_location": "L979"
   },
   {
-   "source": "on:custom_enchants.sk:937",
+   "source": "on:custom_enchants.sk:979",
    "target": "fn:rgCanModifyBlock",
    "relation": "calls",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L942"
+   "source_location": "L984"
   },
   {
-   "source": "on:custom_enchants.sk:937",
+   "source": "on:custom_enchants.sk:979",
    "target": "opt:custom_enchants.sk:enchant-tag",
    "relation": "uses_option",
    "confidence": "EXTRACTED",
    "confidence_score": 1.0,
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L944"
+   "source_location": "L986"
   },
   {
    "source": "on:help_rules.sk:236",
