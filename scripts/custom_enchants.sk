@@ -407,8 +407,9 @@ function openToolsEnchantMenu(p: player):
     set {_bore} to golden pickaxe named "<light_purple><bold>✦ Бур"
     set text data tag "{@menu-enchant-tag}" of {_bore} to "bore"
     add "<dark_gray>Эпическая редкость — золотой предмет." to lore of {_bore}
-    add "<gray>Ломает подходящие блоки в области <white>3×3<gray>." to lore of {_bore}
-    add "<gray>Плоскость выбирается по направлению взгляда." to lore of {_bore}
+    add "<gray>Ломает подходящие блоки квадратом <white>3×3<gray>" to lore of {_bore}
+    add "<gray>вокруг сломанного: по грани, в которую бьёшь." to lore of {_bore}
+    add "<gray>Не трогает бедрок, жидкости и плиту Стихии." to lore of {_bore}
     add "<dark_gray>Цена: <aqua>{@bore-cost} уровней" to lore of {_bore}
     add "<green>Нажми, держа кирку в основной руке." to lore of {_bore}
     set slot 15 of {_menu} to {_bore}
@@ -837,8 +838,15 @@ on leggings change:
 options:
     lava-walk-ticks: 12
 
-function ceLavaKey(b: block) :: text:
+function ceBlockKey(b: block) :: text:
     return "%location of {_b}%"
+
+# Блок — плита Стихии (камень, который временно стоит вместо лавы)?
+function ceLavaPlate(b: block) :: boolean:
+    set {_k} to ceBlockKey({_b})
+    if {ce.lava::%{_k}%} is set:
+        return true
+    return false
 
 function ceLavaSource(b: block) :: boolean:
     if "%type of {_b}%" is "lava":
@@ -848,18 +856,18 @@ function ceLavaSource(b: block) :: boolean:
 
 # Камень нельзя ставить в блок, где стоит чьё-то тело (ноги или голова).
 function ceLavaBlocked(b: block, p: player) :: boolean:
-    set {_k} to ceLavaKey({_b})
+    set {_k} to ceBlockKey({_b})
     loop all living entities in radius 2 around {_b}:
         if loop-entity is not {_p}:
             set {_f} to block at location of loop-entity
-            if ceLavaKey({_f}) is {_k}:
+            if ceBlockKey({_f}) is {_k}:
                 return true
-            if ceLavaKey(block above {_f}) is {_k}:
+            if ceBlockKey(block above {_f}) is {_k}:
                 return true
     return false
 
 function ceLavaPlace(b: block):
-    set {_k} to ceLavaKey({_b})
+    set {_k} to ceBlockKey({_b})
     set {_loc} to location of {_b}
     set block at {_loc} to stone
     set {ce.lava::%{_k}%} to {_loc}
@@ -895,7 +903,7 @@ function ceLavaWalk(p: player):
         if y-coordinate of loop-block is {_sy}:
             if loop-block is stone:
                 # свой камень — продлеваем
-                set {_k} to ceLavaKey(loop-block)
+                set {_k} to ceBlockKey(loop-block)
                 if {ce.lava::%{_k}%} is set:
                     set {ce.lava-exp::%{_k}%} to {@lava-walk-ticks} ticks from now
             else if ceLavaSource(loop-block) is true:
@@ -914,27 +922,51 @@ every 4 ticks:
     loop {ce.lava::*}:
         set {_k} to loop-index
         set {_exp} to {ce.lava-exp::%{_k}%}
+        set {_b} to block at loop-value
         if {_exp} is not set:
             delete {ce.lava::%{_k}%}
         else if {_exp} is in the past:
-            set {_b} to block at loop-value
+            # Срок вышел: на месте плиты камень (или дыра, если её убрали обходным путём) —
+            # возвращаем лаву. Если там теперь что-то другое, не трогаем.
             if {_b} is stone:
+                set block at loop-value to ("lava" parsed as itemtype)
+            else if {_b} is air:
                 set block at loop-value to ("lava" parsed as itemtype)
             delete {ce.lava::%{_k}%}
             delete {ce.lava-exp::%{_k}%}
+        else if {_b} is air:
+            # Плиту убрали до срока (взрыв, поршень, чужой скрипт) — ставим обратно.
+            set block at loop-value to stone
 
-# Платформу нельзя ломать (иначе из неё можно было бы фармить булыжник).
-on break:
-    set {_k} to ceLavaKey(event-block)
-    if {ce.lava::%{_k}%} is set:
-        cancel event
+# Плиту нельзя сломать ничем: ни рукой, ни киркой (в т.ч. Буром и Автоплавильней),
+# ни взрывом, ни поршнем. Иначе в платформе остаётся дыра, а из плиты можно было бы
+# фармить булыжник. Priority lowest — этот обработчик идёт раньше всех остальных.
+on break with priority lowest:
+    if event-block is set:
+        if ceLavaPlate(event-block) is true:
+            cancel event
+
+on explode:
+    loop exploded blocks:
+        if ceLavaPlate(loop-block) is true:
+            remove loop-block from exploded blocks
+
+on piston extend:
+    loop moved blocks:
+        if ceLavaPlate(loop-block) is true:
+            cancel event
+
+on piston retract:
+    loop moved blocks:
+        if ceLavaPlate(loop-block) is true:
+            cancel event
 
 # Владелец Стихии не получает урон от падения на лаву и на свою плиту.
 on damage of player:
     if damage cause is fall:
         if text data tag "{@enchant-tag}" of boots of victim is "firewalker":
             set {_b} to block at location(x-coordinate of victim, (y-coordinate of victim) - 0.5, z-coordinate of victim, world of victim)
-            set {_k} to ceLavaKey({_b})
+            set {_k} to ceBlockKey({_b})
             if {ce.lava::%{_k}%} is set:
                 cancel event
             else if ceLavaSource({_b}) is true:
@@ -956,91 +988,97 @@ on boots change:
         remove water breathing from player
 
 # -----------------------------------------------------------------------------
-# БУР — надёжный 3×3 без вложенных Skript-циклов.
-# Сначала определяется плоскость, затем ломаются ровно восемь соседних блоков.
-# Это исключает ситуацию, в которой из-за вложенных циклов ломалось лишь 3 блока.
+# БУР — всегда плоский квадрат 3×3 вокруг сломанного блока.
+# Плоскость перпендикулярна грани, по которой игрок бьёт (как у молотов из модов):
+# бьёшь пол или потолок — ломается горизонтальный слой, бьёшь стену — вертикальный квадрат.
+# Грань берём из самого клика (event-direction в on left click), поэтому результат
+# не зависит от yaw/pitch. Если клик не запомнился, грань считается по положению
+# игрока относительно блока.
+# Бур не трогает: плиту Стихии, бедрок/барьеры и прочее неразрушаемое, жидкости,
+# защищённые регионы и блоки, которые эта кирка в ванили не добыла бы.
 # -----------------------------------------------------------------------------
 function breakBoreTarget(p: player, target: block, origin: block):
+    if {_target} is {_origin}:
+        stop
+    if {_target} is air:
+        stop
+    if ceLavaPlate({_target}) is true:
+        stop
+    if {_target} is tagged with minecraft tag "wither_immune":
+        stop
+    set {_type} to "%type of {_target}%"
+    if {_type} is "water":
+        stop
+    if {_type} is "lava":
+        stop
     # Бур ломает блоки напрямую, поэтому отдельно спрашиваем защиту региона.
     if rgCanModifyBlock({_p}, {_target}) is false:
         stop
-    if {_target} is not {_origin}:
-        if {_target} is not air:
-            if tool of {_p} is the preferred tool for {_target}:
-                break {_target} naturally using tool of {_p}
+    if tool of {_p} is the preferred tool for {_target}:
+        break {_target} naturally using tool of {_p}
+
+# Ось, вдоль которой игрок смотрит на блок (нормаль грани): "x", "y" или "z".
+function ceBoreAxis(p: player, origin: block) :: text:
+    set {_u} to "%uuid of {_p}%"
+    if {-bore-block::%{_u}%} is ceBlockKey({_origin}):
+        set {_f} to {-bore-face::%{_u}%}
+        if {_f} is "up" or "down":
+            return "y"
+        if {_f} is "east" or "west":
+            return "x"
+        if {_f} is "north" or "south":
+            return "z"
+    # Запасной вариант: с какой стороны от блока стоит игрок (глаза = +1.62 над ногами).
+    set {_dx} to abs((x-coordinate of {_p}) - (x-coordinate of {_origin}))
+    set {_dy} to abs((y-coordinate of {_p}) + 1.62 - (y-coordinate of {_origin}))
+    set {_dz} to abs((z-coordinate of {_p}) - (z-coordinate of {_origin}))
+    if {_dy} is greater than or equal to {_dx}:
+        if {_dy} is greater than or equal to {_dz}:
+            return "y"
+    if {_dx} is greater than or equal to {_dz}:
+        return "x"
+    return "z"
 
 function mineBoreArea(p: player, origin: block):
-    set {_origin-location} to location of {_origin}
-    set {_x} to x-coordinate of {_origin-location}
-    set {_y} to y-coordinate of {_origin-location}
-    set {_z} to z-coordinate of {_origin-location}
-    set {_plane} to "yz"
+    set {_axis} to ceBoreAxis({_p}, {_origin})
+    set {_x} to x-coordinate of {_origin}
+    set {_y} to y-coordinate of {_origin}
+    set {_z} to z-coordinate of {_origin}
+    # Девять клеток квадрата без вложенных циклов: i = 0..8 -> смещения a, b = -1..1.
+    loop 9 times:
+        set {_i} to loop-number - 1
+        set {_a} to mod({_i}, 3) - 1
+        set {_b} to floor({_i} / 3) - 1
+        if {_axis} is "x":
+            set {_t} to block at location({_x}, {_y} + {_a}, {_z} + {_b}, world of {_p})
+        else if {_axis} is "y":
+            set {_t} to block at location({_x} + {_a}, {_y}, {_z} + {_b}, world of {_p})
+        else:
+            set {_t} to block at location({_x} + {_a}, {_y} + {_b}, {_z}, world of {_p})
+        breakBoreTarget({_p}, {_t}, {_origin})
 
-    # Взгляд вверх/вниз: горизонтальная плоскость XZ.
-    if pitch of {_p} is greater than 55:
-        set {_plane} to "xz"
-    else if pitch of {_p} is less than -55:
-        set {_plane} to "xz"
-    else:
-        # Yaw приводим к диапазону 0–360 (Skript может отдавать и отрицательные
-        # значения). Юг ≈ 0/360, север ≈ 180 — смотрим вдоль оси Z, плоскость XY.
-        # Восток ≈ 270 и запад ≈ 90 — смотрим вдоль оси X, плоскость YZ.
-        set {_yaw} to yaw of {_p}
-        while {_yaw} is less than 0:
-            add 360 to {_yaw}
-        while {_yaw} is greater than or equal to 360:
-            subtract 360 from {_yaw}
-        if {_yaw} is less than 45:
-            set {_plane} to "xy"
-        else if {_yaw} is greater than or equal to 315:
-            set {_plane} to "xy"
-        else if {_yaw} is greater than or equal to 135:
-            if {_yaw} is less than 225:
-                set {_plane} to "xy"
-
-    if {_plane} is "xz":
-        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z} - 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} - 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z} - 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z} + 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} + 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z} + 1, world of {_p}), {_origin})
-
-    else if {_plane} is "xy":
-        breakBoreTarget({_p}, block at location({_x} - 1, {_y} - 1, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} + 1, {_y} - 1, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} - 1, {_y} + 1, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x} + 1, {_y} + 1, {_z}, world of {_p}), {_origin})
-
-    else:
-        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z} - 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z} + 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} - 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} + 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z} - 1, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z}, world of {_p}), {_origin})
-        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z} + 1, world of {_p}), {_origin})
+# Запоминаем блок и грань в момент начала копания.
+on left click:
+    if clicked block is set:
+        if text data tag "{@enchant-tag}" of player's tool is "bore":
+            set {-bore-block::%uuid of player%} to ceBlockKey(clicked block)
+            set {-bore-face::%uuid of player%} to "%event-direction%"
 
 on break:
     # У hanging-сущностей нет блока и они не относятся к механике Бура.
     if event-block is not set:
         stop
-    if {ce.bore-running::%uuid of player%} is set:
+    if ceLavaPlate(event-block) is true:
+        stop
+    if {-bore-running::%uuid of player%} is set:
         stop
     # Не запускаем 3×3-ломание в защищённом регионе.
     if rgCanModifyBlock(player, event-block) is false:
         stop
     if text data tag "{@enchant-tag}" of player's tool is "bore":
-        set {ce.bore-running::%uuid of player%} to true
+        set {-bore-running::%uuid of player%} to true
         mineBoreArea(player, event-block)
-        delete {ce.bore-running::%uuid of player%}
+        delete {-bore-running::%uuid of player%}
 
 # -----------------------------------------------------------------------------
 # АВТОПЛАВИЛЬНЯ — заменяет обычный дроп готовым результатом плавки.

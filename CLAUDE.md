@@ -21,3 +21,11 @@ Graphify сам не читает `.sk`, поэтому карту строит 
 - Функции со `text`-параметром не принимают число: передавай `"%var%"`.
 - `give {n} xp` не парсится — используй `add {n} to total experience of player`.
 - Скрипты грузятся по алфавиту файлов: так упорядочены обработчики одного события (см. аудит).
+- `break ... naturally`, `set block ... to ...` и т.п. НЕ вызывают BlockBreakEvent: защита в `on break` их не видит.
+  Любая массовая ломалка (Бур) обязана сама проверять `ceLavaPlate()`, регионы, бедрок (`wither_immune`) и жидкости.
+- `set {_param} to stone` меняет переменную, а не блок. Блок ставят через `set block at {_loc} to ...`.
+- Грань, по которой бьют блок: `on left click:` + `event-direction` (`up/down/north/south/east/west`).
+  В `on break` грани нет. `clicked blockface` и `event-blockface` в 2.17 не существуют.
+- Защитные обработчики, которые должны идти раньше остальных, ставь с `with priority lowest`.
+- Тесты Бура и Стихии берут грань у mineflayer (`blockAtCursor`) и шлют её в пакете копания — как настоящий клиент.
+  `tests/support.sk` копируется на тестовый сервер как `zz_support.sk` и в `scripts/` не попадает.

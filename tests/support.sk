@@ -1,0 +1,7 @@
+# Только для тестов (копируется на тестовый сервер, в scripts/ не попадает).
+# Сбрасывает запомненную грань Бура — проверяем запасной расчёт плоскости.
+command /testclearbore:
+    executable by: players
+    trigger:
+        delete {-bore-block::*}
+        delete {-bore-face::*}

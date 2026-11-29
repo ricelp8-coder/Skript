@@ -1,7 +1,7 @@
 # Graph Report - Skript  (2026-11-29)
 
 ## Summary
-- 193 nodes · 402 edges · 12 communities
+- 198 nodes · 416 edges · 12 communities
 
 ## Community Hubs (Navigation)
 - regions #0
@@ -11,8 +11,8 @@
 - custom_enchants #4
 - regions #5
 - anti_spam #6
-- help_rules #7
-- custom_enchants #8
+- custom_enchants #7
+- help_rules #8
 - custom_enchants #9
 - custom_enchants #10
 - custom_enchants #11
@@ -32,13 +32,13 @@
 ## Surprising Connections (you probably didn't know these)
 - `/clan [<text>] [<text>] [<text>]` --calls--> `rgIsProtectedLocation(location: location)`  [EXTRACTED]
   scripts/clans.sk → scripts/regions.sk
-- `on damage [custom_enchants.sk:551]` --calls--> `pvpStart(first: player, second: player)`  [EXTRACTED]
+- `on damage [custom_enchants.sk:552]` --calls--> `pvpStart(first: player, second: player)`  [EXTRACTED]
   scripts/custom_enchants.sk → scripts/pvp_mode.sk
-- `on damage [custom_enchants.sk:551]` --calls--> `rgIsProtectedPlayer(p: player)`  [EXTRACTED]
+- `on damage [custom_enchants.sk:552]` --calls--> `rgIsProtectedPlayer(p: player)`  [EXTRACTED]
   scripts/custom_enchants.sk → scripts/regions.sk
-- `on damage [custom_enchants.sk:583]` --calls--> `rgIsProtectedPlayer(p: player)`  [EXTRACTED]
+- `on damage [custom_enchants.sk:584]` --calls--> `rgIsProtectedPlayer(p: player)`  [EXTRACTED]
   scripts/custom_enchants.sk → scripts/regions.sk
-- `on projectile hit [custom_enchants.sk:718]` --calls--> `pvpStart(first: player, second: player)`  [EXTRACTED]
+- `on projectile hit [custom_enchants.sk:719]` --calls--> `pvpStart(first: player, second: player)`  [EXTRACTED]
   scripts/custom_enchants.sk → scripts/pvp_mode.sk
 
 ## Communities (12 total, 0 thin omitted)
@@ -61,7 +61,7 @@ Nodes (18): /jobs, jobsGiveXP(p: player, amount: number, label: text), jobsIsUnl
 
 ### Community 4 - "custom_enchants #4"
 Cohesion: 0.14
-Nodes (17): /custom_enchants, every 10 ticks [custom_enchants.sk:782], every 10 ticks [custom_enchants.sk:791], every 10 ticks [custom_enchants.sk:817], every 10 ticks [custom_enchants.sk:945], applyCustomEnchant(p: player, enchantId: text), applyInfinityAura(wearer: player), handleCategoryMenuClick(p: player, clicked: item type) (+9 more)
+Nodes (17): /custom_enchants, every 10 ticks [custom_enchants.sk:783], every 10 ticks [custom_enchants.sk:792], every 10 ticks [custom_enchants.sk:818], every 10 ticks [custom_enchants.sk:977], applyCustomEnchant(p: player, enchantId: text), applyInfinityAura(wearer: player), handleCategoryMenuClick(p: player, clicked: item type) (+9 more)
 
 ### Community 5 - "regions #5"
 Cohesion: 0.24
@@ -71,37 +71,37 @@ Nodes (17): /rg [<text>] [<text>], rgContainsBlock(block: block, id: text), rgFi
 Cohesion: 0.26
 Nodes (12): every 1 minute [anti_spam.sk:138], antiSpamAddHeat(p: player, amount: number), antiSpamFingerprint(input: text), antiSpamMute(p: player), on chat [anti_spam.sk:70], {antispam.heat}, {antispam.history}, {antispam.last-fingerprint} (+4 more)
 
-### Community 7 - "help_rules #7"
+### Community 7 - "custom_enchants #7"
+Cohesion: 0.27
+Nodes (12): every tick [custom_enchants.sk:915], every 4 ticks [custom_enchants.sk:921], ceBlockKey(b: block), ceBoreAxis(p: player, origin: block), ceLavaBlocked(b: block, p: player), ceLavaPlace(b: block), ceLavaSource(b: block), ceLavaWalk(p: player) (+4 more)
+
+### Community 8 - "help_rules #8"
 Cohesion: 0.42
 Nodes (10): /help [<text>], /rules, ssHelpDecorate(inv: inventory), ssHelpOpenClans(p: player), ssHelpOpenEnchants(p: player), ssHelpOpenJobs(p: player), ssHelpOpenMain(p: player), ssHelpOpenRegions(p: player) (+2 more)
 
-### Community 8 - "custom_enchants #8"
-Cohesion: 0.33
-Nodes (11): every tick [custom_enchants.sk:907], every 4 ticks [custom_enchants.sk:913], ceLavaBlocked(b: block, p: player), ceLavaKey(b: block), ceLavaPlace(b: block), ceLavaSource(b: block), ceLavaWalk(p: player), on break [custom_enchants.sk:927] (+3 more)
-
 ### Community 9 - "custom_enchants #9"
 Cohesion: 0.39
-Nodes (8): every 10 ticks [custom_enchants.sk:692], ceClearTempArrows(p: player), ceTempArrow(), on right click using bow [custom_enchants.sk:654], on player shoot bow [custom_enchants.sk:665], on quit [custom_enchants.sk:701], on death [custom_enchants.sk:705], {ce.det-draw}
+Nodes (8): every 10 ticks [custom_enchants.sk:693], ceClearTempArrows(p: player), ceTempArrow(), on right click using bow [custom_enchants.sk:655], on player shoot bow [custom_enchants.sk:666], on quit [custom_enchants.sk:702], on death [custom_enchants.sk:706], {ce.det-draw}
 
 ### Community 10 - "custom_enchants #10"
-Cohesion: 0.43
-Nodes (8): decorateEnchantMenu(inv: inventory), openArmorEnchantMenu(p: player), openBowEnchantMenu(p: player), openEnchantTutorial(p: player), openShieldEnchantMenu(p: player), openSwordEnchantMenu(p: player), openToolsEnchantMenu(p: player), on inventory click [custom_enchants.sk:475]
+Cohesion: 0.29
+Nodes (8): breakBoreTarget(p: player, target: block, origin: block), ceLavaPlate(b: block), mineBoreArea(p: player, origin: block), on break [custom_enchants.sk:1067], on break [custom_enchants.sk:944], on explode [custom_enchants.sk:949], on piston extend [custom_enchants.sk:954], on piston retract [custom_enchants.sk:959]
 
 ### Community 11 - "custom_enchants #11"
-Cohesion: 0.50
-Nodes (4): breakBoreTarget(p: player, target: block, origin: block), mineBoreArea(p: player, origin: block), on break [custom_enchants.sk:1031], {ce.bore-running}
+Cohesion: 0.43
+Nodes (8): decorateEnchantMenu(inv: inventory), openArmorEnchantMenu(p: player), openBowEnchantMenu(p: player), openEnchantTutorial(p: player), openShieldEnchantMenu(p: player), openSwordEnchantMenu(p: player), openToolsEnchantMenu(p: player), on inventory click [custom_enchants.sk:476]
 
 ## Knowledge Gaps
-- **24 isolated node(s):** `{antispam.last-mute-at}`, `{antispam.strikes}`, `{antispam.last-fingerprint}`, `{antispam.last-message-at}`, `{clan_leader}` (+19 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 24 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **23 isolated node(s):** `{antispam.last-mute-at}`, `{antispam.strikes}`, `{antispam.last-fingerprint}`, `{antispam.last-message-at}`, `{clan_leader}` (+18 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 23 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `rgIdAtBlock(block: block)` connect `regions #0` to `regions #5`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
 - **What connects `{antispam.last-mute-at}`, `{antispam.strikes}`, `{antispam.last-fingerprint}` to the rest of the system?**
-  _24 weakly-connected nodes found - possible missing edges._
+  _23 weakly-connected nodes found - possible missing edges._
 - **Should `regions #0` be split into smaller, more focused modules?**
   _Cohesion score 0.10661268556005399 - nodes in this community are weakly interconnected._
 - **Should `custom_enchants #4` be split into smaller, more focused modules?**

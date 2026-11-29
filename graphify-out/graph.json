@@ -34,7 +34,7 @@
    "kind": "command",
    "norm_label": "/custom_enchants",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L458"
+   "source_location": "L459"
   },
   {
    "id": "cmd:help",
@@ -43,7 +43,7 @@
     "sshelp",
     "ss"
    ],
-   "community": 7,
+   "community": 8,
    "doc": "КОМАНДА /help ss",
    "file_type": "code",
    "kind": "command",
@@ -76,7 +76,7 @@
   {
    "id": "cmd:rules",
    "label": "/rules",
-   "community": 7,
+   "community": 8,
    "doc": "КОМАНДА /rules",
    "file_type": "code",
    "kind": "command",
@@ -97,84 +97,84 @@
    "source_location": "L138"
   },
   {
-   "id": "every:custom_enchants.sk:692",
-   "label": "every 10 ticks [custom_enchants.sk:692]",
+   "id": "every:custom_enchants.sk:693",
+   "label": "every 10 ticks [custom_enchants.sk:693]",
    "community": 9,
    "doc": "Натяжение отменили или передумали: служебная стрела не должна остаться у игрока.",
    "event": "every 10 ticks",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:692]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:693]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L692"
+   "source_location": "L693"
   },
   {
-   "id": "every:custom_enchants.sk:782",
-   "label": "every 10 ticks [custom_enchants.sk:782]",
+   "id": "every:custom_enchants.sk:783",
+   "label": "every 10 ticks [custom_enchants.sk:783]",
    "community": 4,
    "event": "every 10 ticks",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:782]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:783]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L782"
+   "source_location": "L783"
   },
   {
-   "id": "every:custom_enchants.sk:791",
-   "label": "every 10 ticks [custom_enchants.sk:791]",
+   "id": "every:custom_enchants.sk:792",
+   "label": "every 10 ticks [custom_enchants.sk:792]",
    "community": 4,
    "doc": "ТЕПЛОВИДЕНЬЕ — ночное зрение и иммунитет к Слепоте/Тошноте. Ночные эффекты обновляются коротким интервалом, а при снятии шлема удаляются.",
    "event": "every 10 ticks",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:791]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:792]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L791"
+   "source_location": "L792"
   },
   {
-   "id": "every:custom_enchants.sk:817",
-   "label": "every 10 ticks [custom_enchants.sk:817]",
+   "id": "every:custom_enchants.sk:818",
+   "label": "every 10 ticks [custom_enchants.sk:818]",
    "community": 4,
    "doc": "АДРЕНАЛИН — эффект силы активен только пока поножи надеты. 1 единица Skript здоровья = одно целое сердце.",
    "event": "every 10 ticks",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:817]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:818]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L817"
+   "source_location": "L818"
   },
   {
-   "id": "every:custom_enchants.sk:907",
-   "label": "every tick [custom_enchants.sk:907]",
-   "community": 8,
+   "id": "every:custom_enchants.sk:915",
+   "label": "every tick [custom_enchants.sk:915]",
+   "community": 7,
    "event": "every tick",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every tick [custom_enchants.sk:907]",
+   "norm_label": "every tick [custom_enchants.sk:915]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L907"
+   "source_location": "L915"
   },
   {
-   "id": "every:custom_enchants.sk:913",
-   "label": "every 4 ticks [custom_enchants.sk:913]",
-   "community": 8,
+   "id": "every:custom_enchants.sk:921",
+   "label": "every 4 ticks [custom_enchants.sk:921]",
+   "community": 7,
    "event": "every 4 ticks",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 4 ticks [custom_enchants.sk:913]",
+   "norm_label": "every 4 ticks [custom_enchants.sk:921]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L913"
+   "source_location": "L921"
   },
   {
-   "id": "every:custom_enchants.sk:945",
-   "label": "every 10 ticks [custom_enchants.sk:945]",
+   "id": "every:custom_enchants.sk:977",
+   "label": "every 10 ticks [custom_enchants.sk:977]",
    "community": 4,
    "event": "every 10 ticks",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "every 10 ticks [custom_enchants.sk:945]",
+   "norm_label": "every 10 ticks [custom_enchants.sk:977]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L945"
+   "source_location": "L977"
   },
   {
    "id": "every:pvp_mode.sk:151",
@@ -245,7 +245,7 @@
   {
    "id": "file:help_rules.sk",
    "label": "help_rules.sk",
-   "community": 7,
+   "community": 8,
    "file_type": "code",
    "kind": "file",
    "norm_label": "help_rules.sk",
@@ -338,19 +338,42 @@
    "norm_label": "applyinfinityaura(wearer: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L761"
+   "source_location": "L762"
   },
   {
    "id": "fn:breakBoreTarget",
    "label": "breakBoreTarget(p: player, target: block, origin: block)",
-   "community": 11,
-   "doc": "БУР — надёжный 3×3 без вложенных Skript-циклов. Сначала определяется плоскость, затем ломаются ровно восемь соседних блоков. Это исключает ситуацию, в которой из-за вложенных циклов ломалось лишь 3 блока.",
+   "community": 10,
+   "doc": "БУР — всегда плоский квадрат 3×3 вокруг сломанного блока. Плоскость перпендикулярна грани, по которой игрок бьёт (как у молотов из модов): бьёшь пол или потолок — ломается горизонтальный слой, бьёшь стену — вертикальный квадрат. Грань берём из самого клика (event-direction в on left click), поэтому результат не зависит от yaw/pitch. Если клик не запомнился, грань считается по положению игрока отно",
    "file_type": "code",
    "kind": "function",
    "norm_label": "breakboretarget(p: player, target: block, origin: block)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L963"
+   "source_location": "L1000"
+  },
+  {
+   "id": "fn:ceBlockKey",
+   "label": "ceBlockKey(b: block)",
+   "community": 7,
+   "file_type": "code",
+   "kind": "function",
+   "norm_label": "ceblockkey(b: block)",
+   "returns": "text",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L841"
+  },
+  {
+   "id": "fn:ceBoreAxis",
+   "label": "ceBoreAxis(p: player, origin: block)",
+   "community": 7,
+   "doc": "Ось, вдоль которой игрок смотрит на блок (нормаль грани): \"x\", \"y\" или \"z\".",
+   "file_type": "code",
+   "kind": "function",
+   "norm_label": "ceboreaxis(p: player, origin: block)",
+   "returns": "text",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L1021"
   },
   {
    "id": "fn:ceClearTempArrows",
@@ -361,64 +384,65 @@
    "norm_label": "cecleartemparrows(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L648"
+   "source_location": "L649"
   },
   {
    "id": "fn:ceLavaBlocked",
    "label": "ceLavaBlocked(b: block, p: player)",
-   "community": 8,
+   "community": 7,
    "doc": "Камень нельзя ставить в блок, где стоит чьё-то тело (ноги или голова).",
    "file_type": "code",
    "kind": "function",
    "norm_label": "celavablocked(b: block, p: player)",
    "returns": "boolean",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L850"
-  },
-  {
-   "id": "fn:ceLavaKey",
-   "label": "ceLavaKey(b: block)",
-   "community": 8,
-   "file_type": "code",
-   "kind": "function",
-   "norm_label": "celavakey(b: block)",
-   "returns": "text",
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L840"
+   "source_location": "L858"
   },
   {
    "id": "fn:ceLavaPlace",
    "label": "ceLavaPlace(b: block)",
-   "community": 8,
+   "community": 7,
    "file_type": "code",
    "kind": "function",
    "norm_label": "celavaplace(b: block)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L861"
+   "source_location": "L869"
+  },
+  {
+   "id": "fn:ceLavaPlate",
+   "label": "ceLavaPlate(b: block)",
+   "community": 10,
+   "doc": "Блок — плита Стихии (камень, который временно стоит вместо лавы)?",
+   "file_type": "code",
+   "kind": "function",
+   "norm_label": "celavaplate(b: block)",
+   "returns": "boolean",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L845"
   },
   {
    "id": "fn:ceLavaSource",
    "label": "ceLavaSource(b: block)",
-   "community": 8,
+   "community": 7,
    "file_type": "code",
    "kind": "function",
    "norm_label": "celavasource(b: block)",
    "returns": "boolean",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L843"
+   "source_location": "L851"
   },
   {
    "id": "fn:ceLavaWalk",
    "label": "ceLavaWalk(p: player)",
-   "community": 8,
+   "community": 7,
    "doc": "Плита едет за игроком: она строится на поверхности лавы под ногами (до 8 блоков вниз, чтобы прыжки и падения тоже работали), а позади быстро тает.",
    "file_type": "code",
    "kind": "function",
    "norm_label": "celavawalk(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L870"
+   "source_location": "L878"
   },
   {
    "id": "fn:ceTempArrow",
@@ -430,7 +454,7 @@
    "norm_label": "cetemparrow()",
    "returns": "itemtype",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L643"
+   "source_location": "L644"
   },
   {
    "id": "fn:clanAreTeammates",
@@ -459,7 +483,7 @@
   {
    "id": "fn:decorateEnchantMenu",
    "label": "decorateEnchantMenu(inv: inventory)",
-   "community": 10,
+   "community": 11,
    "doc": "GUI — КАТЕГОРИИ И ДЕКОР Пустые ячейки во всех меню заполнены чёрными стеклянными панелями. Они и все остальные предметы GUI защищены от кликов и перетаскивания ниже.",
    "file_type": "code",
    "kind": "function",
@@ -489,7 +513,7 @@
    "norm_label": "handlecategorymenuclick(p: player, clicked: item type)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L465"
+   "source_location": "L466"
   },
   {
    "id": "fn:jobsGiveXP",
@@ -562,18 +586,18 @@
   {
    "id": "fn:mineBoreArea",
    "label": "mineBoreArea(p: player, origin: block)",
-   "community": 11,
+   "community": 10,
    "file_type": "code",
    "kind": "function",
    "norm_label": "mineborearea(p: player, origin: block)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L972"
+   "source_location": "L1042"
   },
   {
    "id": "fn:openArmorEnchantMenu",
    "label": "openArmorEnchantMenu(p: player)",
-   "community": 10,
+   "community": 11,
    "file_type": "code",
    "kind": "function",
    "norm_label": "openarmorenchantmenu(p: player)",
@@ -584,7 +608,7 @@
   {
    "id": "fn:openBowEnchantMenu",
    "label": "openBowEnchantMenu(p: player)",
-   "community": 10,
+   "community": 11,
    "file_type": "code",
    "kind": "function",
    "norm_label": "openbowenchantmenu(p: player)",
@@ -595,13 +619,13 @@
   {
    "id": "fn:openEnchantTutorial",
    "label": "openEnchantTutorial(p: player)",
-   "community": 10,
+   "community": 11,
    "file_type": "code",
    "kind": "function",
    "norm_label": "openenchanttutorial(p: player)",
    "returns": "",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L421"
+   "source_location": "L422"
   },
   {
    "id": "fn:openMainEnchantMenu",
@@ -617,7 +641,7 @@
   {
    "id": "fn:openShieldEnchantMenu",
    "label": "openShieldEnchantMenu(p: player)",
-   "community": 10,
+   "community": 11,
    "file_type": "code",
    "kind": "function",
    "norm_label": "openshieldenchantmenu(p: player)",
@@ -628,7 +652,7 @@
   {
    "id": "fn:openSwordEnchantMenu",
    "label": "openSwordEnchantMenu(p: player)",
-   "community": 10,
+   "community": 11,
    "doc": "Редкости обозначены материалом предмета прямо в меню: железо — редкое, золото — эпическое, алмаз — мифическое, незерит — легендарное.",
    "file_type": "code",
    "kind": "function",
@@ -640,7 +664,7 @@
   {
    "id": "fn:openToolsEnchantMenu",
    "label": "openToolsEnchantMenu(p: player)",
-   "community": 10,
+   "community": 11,
    "file_type": "code",
    "kind": "function",
    "norm_label": "opentoolsenchantmenu(p: player)",
@@ -866,7 +890,7 @@
   {
    "id": "fn:ssHelpDecorate",
    "label": "ssHelpDecorate(inv: inventory)",
-   "community": 7,
+   "community": 8,
    "doc": "ЗАПОЛНЕНИЕ ПУСТЫХ СЛОТОВ ЧЕРНЫМ СТЕКЛОМ",
    "file_type": "code",
    "kind": "function",
@@ -878,7 +902,7 @@
   {
    "id": "fn:ssHelpOpenClans",
    "label": "ssHelpOpenClans(p: player)",
-   "community": 7,
+   "community": 8,
    "doc": "МЕНЮ: КЛАНЫ",
    "file_type": "code",
    "kind": "function",
@@ -890,7 +914,7 @@
   {
    "id": "fn:ssHelpOpenEnchants",
    "label": "ssHelpOpenEnchants(p: player)",
-   "community": 7,
+   "community": 8,
    "doc": "МЕНЮ: КАСТОМНЫЕ ЗАЧАРОВАНИЯ",
    "file_type": "code",
    "kind": "function",
@@ -902,7 +926,7 @@
   {
    "id": "fn:ssHelpOpenJobs",
    "label": "ssHelpOpenJobs(p: player)",
-   "community": 7,
+   "community": 8,
    "doc": "МЕНЮ: РАБОТЫ",
    "file_type": "code",
    "kind": "function",
@@ -914,7 +938,7 @@
   {
    "id": "fn:ssHelpOpenMain",
    "label": "ssHelpOpenMain(p: player)",
-   "community": 7,
+   "community": 8,
    "doc": "ГЛАВНОЕ МЕНЮ ПОМОЩИ",
    "file_type": "code",
    "kind": "function",
@@ -926,7 +950,7 @@
   {
    "id": "fn:ssHelpOpenRegions",
    "label": "ssHelpOpenRegions(p: player)",
-   "community": 7,
+   "community": 8,
    "doc": "МЕНЮ: РЕГИОНЫ И PVP",
    "file_type": "code",
    "kind": "function",
@@ -995,237 +1019,283 @@
    "source_location": "L962"
   },
   {
-   "id": "on:custom_enchants.sk:1031",
-   "label": "on break [custom_enchants.sk:1031]",
-   "community": 11,
+   "id": "on:custom_enchants.sk:1061",
+   "label": "on left click [custom_enchants.sk:1061]",
+   "community": 7,
+   "doc": "Запоминаем блок и грань в момент начала копания.",
+   "event": "left click",
+   "file_type": "code",
+   "kind": "handler",
+   "norm_label": "on left click [custom_enchants.sk:1061]",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L1061"
+  },
+  {
+   "id": "on:custom_enchants.sk:1067",
+   "label": "on break [custom_enchants.sk:1067]",
+   "community": 10,
    "event": "break",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on break [custom_enchants.sk:1031]",
+   "norm_label": "on break [custom_enchants.sk:1067]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L1031"
+   "source_location": "L1067"
   },
   {
-   "id": "on:custom_enchants.sk:1049",
-   "label": "on break [custom_enchants.sk:1049]",
+   "id": "on:custom_enchants.sk:1087",
+   "label": "on break [custom_enchants.sk:1087]",
    "community": 0,
    "doc": "АВТОПЛАВИЛЬНЯ — заменяет обычный дроп готовым результатом плавки. Опыт добычи сохраняется: отменяются только предметы-дропы блока.",
    "event": "break",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on break [custom_enchants.sk:1049]",
+   "norm_label": "on break [custom_enchants.sk:1087]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L1049"
+   "source_location": "L1087"
   },
   {
-   "id": "on:custom_enchants.sk:475",
-   "label": "on inventory click [custom_enchants.sk:475]",
-   "community": 10,
+   "id": "on:custom_enchants.sk:476",
+   "label": "on inventory click [custom_enchants.sk:476]",
+   "community": 11,
    "event": "inventory click",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on inventory click [custom_enchants.sk:475]",
+   "norm_label": "on inventory click [custom_enchants.sk:476]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L475"
+   "source_location": "L476"
   },
   {
-   "id": "on:custom_enchants.sk:532",
-   "label": "on inventory drag [custom_enchants.sk:532]",
+   "id": "on:custom_enchants.sk:533",
+   "label": "on inventory drag [custom_enchants.sk:533]",
    "community": 4,
    "doc": "Не даёт перенести декоративные стёкла или другие предметы меню через drag.",
    "event": "inventory drag",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on inventory drag [custom_enchants.sk:532]",
+   "norm_label": "on inventory drag [custom_enchants.sk:533]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L532"
+   "source_location": "L533"
   },
   {
-   "id": "on:custom_enchants.sk:551",
-   "label": "on damage [custom_enchants.sk:551]",
+   "id": "on:custom_enchants.sk:552",
+   "label": "on damage [custom_enchants.sk:552]",
    "community": 1,
    "doc": "СПИРАЛЬ — отражает урон и слегка отталкивает источник атаки.",
    "event": "damage",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on damage [custom_enchants.sk:551]",
+   "norm_label": "on damage [custom_enchants.sk:552]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L551"
+   "source_location": "L552"
   },
   {
-   "id": "on:custom_enchants.sk:583",
-   "label": "on damage [custom_enchants.sk:583]",
+   "id": "on:custom_enchants.sk:584",
+   "label": "on damage [custom_enchants.sk:584]",
    "community": 1,
    "doc": "МЕЧИ: ВАМПИРИЗМ, СОКРУШИМОСТЬ, ИССУШИМОСТЬ И ОТРАВЛЕНИЕ",
    "event": "damage",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on damage [custom_enchants.sk:583]",
+   "norm_label": "on damage [custom_enchants.sk:584]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L583"
+   "source_location": "L584"
   },
   {
-   "id": "on:custom_enchants.sk:628",
-   "label": "on item damage [custom_enchants.sk:628]",
+   "id": "on:custom_enchants.sk:629",
+   "label": "on item damage [custom_enchants.sk:629]",
    "community": 4,
    "doc": "Сокрушимость: меч не теряет прочность.",
    "event": "item damage",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on item damage [custom_enchants.sk:628]",
+   "norm_label": "on item damage [custom_enchants.sk:629]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L628"
+   "source_location": "L629"
   },
   {
-   "id": "on:custom_enchants.sk:654",
-   "label": "on right click using bow [custom_enchants.sk:654]",
+   "id": "on:custom_enchants.sk:655",
+   "label": "on right click using bow [custom_enchants.sk:655]",
    "community": 9,
    "event": "right click using bow",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on right click using bow [custom_enchants.sk:654]",
+   "norm_label": "on right click using bow [custom_enchants.sk:655]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L654"
+   "source_location": "L655"
   },
   {
-   "id": "on:custom_enchants.sk:665",
-   "label": "on player shoot bow [custom_enchants.sk:665]",
+   "id": "on:custom_enchants.sk:666",
+   "label": "on player shoot bow [custom_enchants.sk:666]",
    "community": 9,
    "event": "player shoot bow",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on player shoot bow [custom_enchants.sk:665]",
+   "norm_label": "on player shoot bow [custom_enchants.sk:666]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L665"
+   "source_location": "L666"
   },
   {
-   "id": "on:custom_enchants.sk:701",
-   "label": "on quit [custom_enchants.sk:701]",
+   "id": "on:custom_enchants.sk:702",
+   "label": "on quit [custom_enchants.sk:702]",
    "community": 9,
    "event": "quit",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on quit [custom_enchants.sk:701]",
+   "norm_label": "on quit [custom_enchants.sk:702]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L701"
+   "source_location": "L702"
   },
   {
-   "id": "on:custom_enchants.sk:705",
-   "label": "on death [custom_enchants.sk:705]",
+   "id": "on:custom_enchants.sk:706",
+   "label": "on death [custom_enchants.sk:706]",
    "community": 9,
    "event": "death",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on death [custom_enchants.sk:705]",
+   "norm_label": "on death [custom_enchants.sk:706]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L705"
+   "source_location": "L706"
   },
   {
-   "id": "on:custom_enchants.sk:712",
-   "label": "on damage [custom_enchants.sk:712]",
+   "id": "on:custom_enchants.sk:713",
+   "label": "on damage [custom_enchants.sk:713]",
    "community": 4,
    "doc": "Сама стрела Детонатора урона не наносит — весь урон даёт взрыв (1.5 сердца).",
    "event": "damage",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on damage [custom_enchants.sk:712]",
+   "norm_label": "on damage [custom_enchants.sk:713]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L712"
+   "source_location": "L713"
   },
   {
-   "id": "on:custom_enchants.sk:718",
-   "label": "on projectile hit [custom_enchants.sk:718]",
+   "id": "on:custom_enchants.sk:719",
+   "label": "on projectile hit [custom_enchants.sk:719]",
    "community": 1,
    "event": "projectile hit",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on projectile hit [custom_enchants.sk:718]",
+   "norm_label": "on projectile hit [custom_enchants.sk:719]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L718"
+   "source_location": "L719"
   },
   {
-   "id": "on:custom_enchants.sk:799",
-   "label": "on entity potion effect of blindness added [custom_enchants.sk:799]",
+   "id": "on:custom_enchants.sk:800",
+   "label": "on entity potion effect of blindness added [custom_enchants.sk:800]",
    "community": 4,
    "event": "entity potion effect of blindness added",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on entity potion effect of blindness added [custom_enchants.sk:799]",
+   "norm_label": "on entity potion effect of blindness added [custom_enchants.sk:800]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L799"
+   "source_location": "L800"
   },
   {
-   "id": "on:custom_enchants.sk:804",
-   "label": "on entity potion effect of nausea added [custom_enchants.sk:804]",
+   "id": "on:custom_enchants.sk:805",
+   "label": "on entity potion effect of nausea added [custom_enchants.sk:805]",
    "community": 4,
    "event": "entity potion effect of nausea added",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on entity potion effect of nausea added [custom_enchants.sk:804]",
+   "norm_label": "on entity potion effect of nausea added [custom_enchants.sk:805]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L804"
+   "source_location": "L805"
   },
   {
-   "id": "on:custom_enchants.sk:809",
-   "label": "on helmet change [custom_enchants.sk:809]",
+   "id": "on:custom_enchants.sk:810",
+   "label": "on helmet change [custom_enchants.sk:810]",
    "community": 4,
    "event": "helmet change",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on helmet change [custom_enchants.sk:809]",
+   "norm_label": "on helmet change [custom_enchants.sk:810]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L809"
+   "source_location": "L810"
   },
   {
-   "id": "on:custom_enchants.sk:828",
-   "label": "on leggings change [custom_enchants.sk:828]",
+   "id": "on:custom_enchants.sk:829",
+   "label": "on leggings change [custom_enchants.sk:829]",
    "community": 4,
    "event": "leggings change",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on leggings change [custom_enchants.sk:828]",
+   "norm_label": "on leggings change [custom_enchants.sk:829]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L828"
+   "source_location": "L829"
   },
   {
-   "id": "on:custom_enchants.sk:927",
-   "label": "on break [custom_enchants.sk:927]",
-   "community": 8,
-   "doc": "Платформу нельзя ломать (иначе из неё можно было бы фармить булыжник).",
+   "id": "on:custom_enchants.sk:944",
+   "label": "on break [custom_enchants.sk:944]",
+   "community": 10,
+   "doc": "Плиту нельзя сломать ничем: ни рукой, ни киркой (в т.ч. Буром и Автоплавильней), ни взрывом, ни поршнем. Иначе в платформе остаётся дыра, а из плиты можно было бы фармить булыжник. Priority lowest — этот обработчик идёт раньше всех остальных.",
    "event": "break",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on break [custom_enchants.sk:927]",
+   "norm_label": "on break [custom_enchants.sk:944]",
+   "priority": "lowest",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L927"
+   "source_location": "L944"
   },
   {
-   "id": "on:custom_enchants.sk:933",
-   "label": "on damage of player [custom_enchants.sk:933]",
-   "community": 8,
+   "id": "on:custom_enchants.sk:949",
+   "label": "on explode [custom_enchants.sk:949]",
+   "community": 10,
+   "event": "explode",
+   "file_type": "code",
+   "kind": "handler",
+   "norm_label": "on explode [custom_enchants.sk:949]",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L949"
+  },
+  {
+   "id": "on:custom_enchants.sk:954",
+   "label": "on piston extend [custom_enchants.sk:954]",
+   "community": 10,
+   "event": "piston extend",
+   "file_type": "code",
+   "kind": "handler",
+   "norm_label": "on piston extend [custom_enchants.sk:954]",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L954"
+  },
+  {
+   "id": "on:custom_enchants.sk:959",
+   "label": "on piston retract [custom_enchants.sk:959]",
+   "community": 10,
+   "event": "piston retract",
+   "file_type": "code",
+   "kind": "handler",
+   "norm_label": "on piston retract [custom_enchants.sk:959]",
+   "source_file": "scripts/custom_enchants.sk",
+   "source_location": "L959"
+  },
+  {
+   "id": "on:custom_enchants.sk:965",
+   "label": "on damage of player [custom_enchants.sk:965]",
+   "community": 7,
    "doc": "Владелец Стихии не получает урон от падения на лаву и на свою плиту.",
    "event": "damage of player",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on damage of player [custom_enchants.sk:933]",
+   "norm_label": "on damage of player [custom_enchants.sk:965]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L933"
+   "source_location": "L965"
   },
   {
-   "id": "on:custom_enchants.sk:953",
-   "label": "on boots change [custom_enchants.sk:953]",
+   "id": "on:custom_enchants.sk:985",
+   "label": "on boots change [custom_enchants.sk:985]",
    "community": 4,
    "event": "boots change",
    "file_type": "code",
    "kind": "handler",
-   "norm_label": "on boots change [custom_enchants.sk:953]",
+   "norm_label": "on boots change [custom_enchants.sk:985]",
    "source_file": "scripts/custom_enchants.sk",
-   "source_location": "L953"
+   "source_location": "L985"
   },
   {
    "id": "on:help_rules.sk:236",
    "label": "on inventory click [help_rules.sk:236]",
-   "community": 7,
+   "community": 8,
    "doc": "ОБРАБОТКА КЛИКОВ В МЕНЮ ПОМОЩИ",
    "event": "inventory click",
    "file_type": "code",
@@ -1237,7 +1307,7 @@
   {
    "id": "on:help_rules.sk:260",
    "label": "on inventory drag [help_rules.sk:260]",
-   "community": 7,
+   "community": 8,
    "event": "inventory drag",
    "file_type": "code",
    "kind": "handler",
@@ -1776,16 +1846,6 @@
    "source_location": null
   },
   {
-   "id": "var:ce.bore-running",
-   "label": "{ce.bore-running}",
-   "community": 11,
-   "file_type": "code",
-   "kind": "variable",
-   "norm_label": "{ce.bore-running}",
-   "source_file": "scripts/custom_enchants.sk",
-   "source_location": null
-  },
-  {
    "id": "var:ce.det-draw",
    "label": "{ce.det-draw}",
    "community": 9,
@@ -1798,7 +1858,7 @@
   {
    "id": "var:ce.lava",
    "label": "{ce.lava}",
-   "community": 8,
+   "community": 7,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{ce.lava}",
@@ -1808,7 +1868,7 @@
   {
    "id": "var:ce.lava-exp",
    "label": "{ce.lava-exp}",
-   "community": 8,
+   "community": 7,
    "file_type": "code",
    "kind": "variable",
    "norm_label": "{ce.lava-exp}",
@@ -2251,7 +2311,7 @@
    "source": "cmd:custom_enchants",
    "target": "fn:openMainEnchantMenu",
    "relation": "calls",
-   "source_location": "L462"
+   "source_location": "L463"
   },
   {
    "source": "cmd:help",
@@ -2368,40 +2428,40 @@
    "source_location": "L140"
   },
   {
-   "source": "every:custom_enchants.sk:692",
+   "source": "every:custom_enchants.sk:693",
    "target": "fn:ceClearTempArrows",
    "relation": "calls",
-   "source_location": "L697"
+   "source_location": "L698"
   },
   {
-   "source": "every:custom_enchants.sk:692",
+   "source": "every:custom_enchants.sk:693",
    "target": "var:ce.det-draw",
    "relation": "writes_var",
-   "source_location": "L699"
+   "source_location": "L700"
   },
   {
-   "source": "every:custom_enchants.sk:782",
+   "source": "every:custom_enchants.sk:783",
    "target": "fn:applyInfinityAura",
    "relation": "calls",
-   "source_location": "L785"
+   "source_location": "L786"
   },
   {
-   "source": "every:custom_enchants.sk:907",
+   "source": "every:custom_enchants.sk:915",
    "target": "fn:ceLavaWalk",
    "relation": "calls",
-   "source_location": "L911"
+   "source_location": "L919"
   },
   {
-   "source": "every:custom_enchants.sk:913",
+   "source": "every:custom_enchants.sk:921",
    "target": "var:ce.lava",
    "relation": "writes_var",
-   "source_location": "L918"
+   "source_location": "L927"
   },
   {
-   "source": "every:custom_enchants.sk:913",
+   "source": "every:custom_enchants.sk:921",
    "target": "var:ce.lava-exp",
    "relation": "writes_var",
-   "source_location": "L924"
+   "source_location": "L936"
   },
   {
    "source": "every:pvp_mode.sk:151",
@@ -2527,49 +2587,49 @@
    "source": "file:custom_enchants.sk",
    "target": "cmd:custom_enchants",
    "relation": "contains",
-   "source_location": "L458"
+   "source_location": "L459"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:692",
+   "target": "every:custom_enchants.sk:693",
    "relation": "contains",
-   "source_location": "L692"
+   "source_location": "L693"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:782",
+   "target": "every:custom_enchants.sk:783",
    "relation": "contains",
-   "source_location": "L782"
+   "source_location": "L783"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:791",
+   "target": "every:custom_enchants.sk:792",
    "relation": "contains",
-   "source_location": "L791"
+   "source_location": "L792"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:817",
+   "target": "every:custom_enchants.sk:818",
    "relation": "contains",
-   "source_location": "L817"
+   "source_location": "L818"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:907",
+   "target": "every:custom_enchants.sk:915",
    "relation": "contains",
-   "source_location": "L907"
+   "source_location": "L915"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:913",
+   "target": "every:custom_enchants.sk:921",
    "relation": "contains",
-   "source_location": "L913"
+   "source_location": "L921"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "every:custom_enchants.sk:945",
+   "target": "every:custom_enchants.sk:977",
    "relation": "contains",
-   "source_location": "L945"
+   "source_location": "L977"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -2581,55 +2641,67 @@
    "source": "file:custom_enchants.sk",
    "target": "fn:applyInfinityAura",
    "relation": "contains",
-   "source_location": "L761"
+   "source_location": "L762"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:breakBoreTarget",
    "relation": "contains",
-   "source_location": "L963"
+   "source_location": "L1000"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "fn:ceBlockKey",
+   "relation": "contains",
+   "source_location": "L841"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "fn:ceBoreAxis",
+   "relation": "contains",
+   "source_location": "L1021"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:ceClearTempArrows",
    "relation": "contains",
-   "source_location": "L648"
+   "source_location": "L649"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:ceLavaBlocked",
    "relation": "contains",
-   "source_location": "L850"
-  },
-  {
-   "source": "file:custom_enchants.sk",
-   "target": "fn:ceLavaKey",
-   "relation": "contains",
-   "source_location": "L840"
+   "source_location": "L858"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:ceLavaPlace",
    "relation": "contains",
-   "source_location": "L861"
+   "source_location": "L869"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "fn:ceLavaPlate",
+   "relation": "contains",
+   "source_location": "L845"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:ceLavaSource",
    "relation": "contains",
-   "source_location": "L843"
+   "source_location": "L851"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:ceLavaWalk",
    "relation": "contains",
-   "source_location": "L870"
+   "source_location": "L878"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:ceTempArrow",
    "relation": "contains",
-   "source_location": "L643"
+   "source_location": "L644"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -2641,13 +2713,13 @@
    "source": "file:custom_enchants.sk",
    "target": "fn:handleCategoryMenuClick",
    "relation": "contains",
-   "source_location": "L465"
+   "source_location": "L466"
   },
   {
    "source": "file:custom_enchants.sk",
    "target": "fn:mineBoreArea",
    "relation": "contains",
-   "source_location": "L972"
+   "source_location": "L1042"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -2665,7 +2737,7 @@
    "source": "file:custom_enchants.sk",
    "target": "fn:openEnchantTutorial",
    "relation": "contains",
-   "source_location": "L421"
+   "source_location": "L422"
   },
   {
    "source": "file:custom_enchants.sk",
@@ -2693,123 +2765,147 @@
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:1031",
+   "target": "on:custom_enchants.sk:1061",
    "relation": "contains",
-   "source_location": "L1031"
+   "source_location": "L1061"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:1049",
+   "target": "on:custom_enchants.sk:1067",
    "relation": "contains",
-   "source_location": "L1049"
+   "source_location": "L1067"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:475",
+   "target": "on:custom_enchants.sk:1087",
    "relation": "contains",
-   "source_location": "L475"
+   "source_location": "L1087"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:532",
+   "target": "on:custom_enchants.sk:476",
    "relation": "contains",
-   "source_location": "L532"
+   "source_location": "L476"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:551",
+   "target": "on:custom_enchants.sk:533",
    "relation": "contains",
-   "source_location": "L551"
+   "source_location": "L533"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:583",
+   "target": "on:custom_enchants.sk:552",
    "relation": "contains",
-   "source_location": "L583"
+   "source_location": "L552"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:628",
+   "target": "on:custom_enchants.sk:584",
    "relation": "contains",
-   "source_location": "L628"
+   "source_location": "L584"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:654",
+   "target": "on:custom_enchants.sk:629",
    "relation": "contains",
-   "source_location": "L654"
+   "source_location": "L629"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:665",
+   "target": "on:custom_enchants.sk:655",
    "relation": "contains",
-   "source_location": "L665"
+   "source_location": "L655"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:701",
+   "target": "on:custom_enchants.sk:666",
    "relation": "contains",
-   "source_location": "L701"
+   "source_location": "L666"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:705",
+   "target": "on:custom_enchants.sk:702",
    "relation": "contains",
-   "source_location": "L705"
+   "source_location": "L702"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:712",
+   "target": "on:custom_enchants.sk:706",
    "relation": "contains",
-   "source_location": "L712"
+   "source_location": "L706"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:718",
+   "target": "on:custom_enchants.sk:713",
    "relation": "contains",
-   "source_location": "L718"
+   "source_location": "L713"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:799",
+   "target": "on:custom_enchants.sk:719",
    "relation": "contains",
-   "source_location": "L799"
+   "source_location": "L719"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:804",
+   "target": "on:custom_enchants.sk:800",
    "relation": "contains",
-   "source_location": "L804"
+   "source_location": "L800"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:809",
+   "target": "on:custom_enchants.sk:805",
    "relation": "contains",
-   "source_location": "L809"
+   "source_location": "L805"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:828",
+   "target": "on:custom_enchants.sk:810",
    "relation": "contains",
-   "source_location": "L828"
+   "source_location": "L810"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:927",
+   "target": "on:custom_enchants.sk:829",
    "relation": "contains",
-   "source_location": "L927"
+   "source_location": "L829"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:933",
+   "target": "on:custom_enchants.sk:944",
    "relation": "contains",
-   "source_location": "L933"
+   "source_location": "L944"
   },
   {
    "source": "file:custom_enchants.sk",
-   "target": "on:custom_enchants.sk:953",
+   "target": "on:custom_enchants.sk:949",
    "relation": "contains",
-   "source_location": "L953"
+   "source_location": "L949"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "on:custom_enchants.sk:954",
+   "relation": "contains",
+   "source_location": "L954"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "on:custom_enchants.sk:959",
+   "relation": "contains",
+   "source_location": "L959"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "on:custom_enchants.sk:965",
+   "relation": "contains",
+   "source_location": "L965"
+  },
+  {
+   "source": "file:custom_enchants.sk",
+   "target": "on:custom_enchants.sk:985",
+   "relation": "contains",
+   "source_location": "L985"
   },
   {
    "source": "file:help_rules.sk",
@@ -3331,97 +3427,121 @@
    "source": "fn:applyInfinityAura",
    "target": "fn:clanAreTeammates",
    "relation": "calls",
-   "source_location": "L769"
+   "source_location": "L770"
   },
   {
    "source": "fn:applyInfinityAura",
    "target": "fn:rgIsProtectedPlayer",
    "relation": "calls",
-   "source_location": "L763"
+   "source_location": "L764"
+  },
+  {
+   "source": "fn:breakBoreTarget",
+   "target": "fn:ceLavaPlate",
+   "relation": "calls",
+   "source_location": "L1005"
   },
   {
    "source": "fn:breakBoreTarget",
    "target": "fn:rgCanModifyBlock",
    "relation": "calls",
-   "source_location": "L965"
+   "source_location": "L1015"
+  },
+  {
+   "source": "fn:ceBoreAxis",
+   "target": "fn:ceBlockKey",
+   "relation": "calls",
+   "source_location": "L1023"
   },
   {
    "source": "fn:ceClearTempArrows",
    "target": "fn:ceTempArrow",
    "relation": "calls",
-   "source_location": "L649"
+   "source_location": "L650"
   },
   {
    "source": "fn:ceClearTempArrows",
    "target": "var:ce.det-draw",
    "relation": "writes_var",
-   "source_location": "L652"
+   "source_location": "L653"
   },
   {
    "source": "fn:ceLavaBlocked",
-   "target": "fn:ceLavaKey",
+   "target": "fn:ceBlockKey",
    "relation": "calls",
-   "source_location": "L851"
+   "source_location": "L859"
   },
   {
    "source": "fn:ceLavaPlace",
-   "target": "fn:ceLavaKey",
+   "target": "fn:ceBlockKey",
    "relation": "calls",
-   "source_location": "L862"
+   "source_location": "L870"
   },
   {
    "source": "fn:ceLavaPlace",
    "target": "var:ce.lava",
    "relation": "writes_var",
-   "source_location": "L865"
+   "source_location": "L873"
   },
   {
    "source": "fn:ceLavaPlace",
    "target": "var:ce.lava-exp",
    "relation": "writes_var",
-   "source_location": "L866"
+   "source_location": "L874"
+  },
+  {
+   "source": "fn:ceLavaPlate",
+   "target": "fn:ceBlockKey",
+   "relation": "calls",
+   "source_location": "L846"
+  },
+  {
+   "source": "fn:ceLavaPlate",
+   "target": "var:ce.lava",
+   "relation": "reads_var",
+   "source_location": "L847"
+  },
+  {
+   "source": "fn:ceLavaWalk",
+   "target": "fn:ceBlockKey",
+   "relation": "calls",
+   "source_location": "L906"
   },
   {
    "source": "fn:ceLavaWalk",
    "target": "fn:ceLavaBlocked",
    "relation": "calls",
-   "source_location": "L879"
-  },
-  {
-   "source": "fn:ceLavaWalk",
-   "target": "fn:ceLavaKey",
-   "relation": "calls",
-   "source_location": "L898"
+   "source_location": "L887"
   },
   {
    "source": "fn:ceLavaWalk",
    "target": "fn:ceLavaPlace",
    "relation": "calls",
-   "source_location": "L880"
+   "source_location": "L888"
   },
   {
    "source": "fn:ceLavaWalk",
    "target": "fn:ceLavaSource",
    "relation": "calls",
-   "source_location": "L873"
+   "source_location": "L881"
   },
   {
    "source": "fn:ceLavaWalk",
    "target": "fn:rgCanModifyBlock",
    "relation": "calls",
-   "source_location": "L878"
+   "source_location": "L886"
   },
   {
    "source": "fn:ceLavaWalk",
    "target": "var:ce.lava",
    "relation": "reads_var",
-   "source_location": "L899"
+   "source_location": "L907"
   },
   {
    "source": "fn:ceLavaWalk",
    "target": "var:ce.lava-exp",
    "relation": "writes_var",
-   "source_location": "L900"
+   "source_location": "L908"
   },
   {
    "source": "fn:clanAreTeammates",
@@ -3451,13 +3571,13 @@
    "source": "fn:handleCategoryMenuClick",
    "target": "fn:applyCustomEnchant",
    "relation": "calls",
-   "source_location": "L473"
+   "source_location": "L474"
   },
   {
    "source": "fn:handleCategoryMenuClick",
    "target": "fn:openMainEnchantMenu",
    "relation": "calls",
-   "source_location": "L468"
+   "source_location": "L469"
   },
   {
    "source": "fn:jobsIsUnlocked",
@@ -3529,7 +3649,13 @@
    "source": "fn:mineBoreArea",
    "target": "fn:breakBoreTarget",
    "relation": "calls",
-   "source_location": "L1002"
+   "source_location": "L1058"
+  },
+  {
+   "source": "fn:mineBoreArea",
+   "target": "fn:ceBoreAxis",
+   "relation": "calls",
+   "source_location": "L1043"
   },
   {
    "source": "fn:openArmorEnchantMenu",
@@ -3547,7 +3673,7 @@
    "source": "fn:openEnchantTutorial",
    "target": "fn:decorateEnchantMenu",
    "relation": "calls",
-   "source_location": "L423"
+   "source_location": "L424"
   },
   {
    "source": "fn:openMainEnchantMenu",
@@ -3976,196 +4102,214 @@
    "source_location": "L963"
   },
   {
-   "source": "on:custom_enchants.sk:1031",
+   "source": "on:custom_enchants.sk:1061",
+   "target": "fn:ceBlockKey",
+   "relation": "calls",
+   "source_location": "L1064"
+  },
+  {
+   "source": "on:custom_enchants.sk:1067",
+   "target": "fn:ceLavaPlate",
+   "relation": "calls",
+   "source_location": "L1071"
+  },
+  {
+   "source": "on:custom_enchants.sk:1067",
    "target": "fn:mineBoreArea",
    "relation": "calls",
-   "source_location": "L1042"
+   "source_location": "L1080"
   },
   {
-   "source": "on:custom_enchants.sk:1031",
+   "source": "on:custom_enchants.sk:1067",
    "target": "fn:rgCanModifyBlock",
    "relation": "calls",
-   "source_location": "L1038"
+   "source_location": "L1076"
   },
   {
-   "source": "on:custom_enchants.sk:1031",
-   "target": "var:ce.bore-running",
-   "relation": "writes_var",
-   "source_location": "L1041"
-  },
-  {
-   "source": "on:custom_enchants.sk:1049",
+   "source": "on:custom_enchants.sk:1087",
    "target": "fn:rgCanModifyBlock",
    "relation": "calls",
-   "source_location": "L1054"
+   "source_location": "L1092"
   },
   {
-   "source": "on:custom_enchants.sk:475",
+   "source": "on:custom_enchants.sk:476",
    "target": "fn:handleCategoryMenuClick",
    "relation": "calls",
-   "source_location": "L499"
+   "source_location": "L500"
   },
   {
-   "source": "on:custom_enchants.sk:475",
+   "source": "on:custom_enchants.sk:476",
    "target": "fn:openArmorEnchantMenu",
    "relation": "calls",
-   "source_location": "L485"
+   "source_location": "L486"
   },
   {
-   "source": "on:custom_enchants.sk:475",
+   "source": "on:custom_enchants.sk:476",
    "target": "fn:openBowEnchantMenu",
    "relation": "calls",
-   "source_location": "L487"
+   "source_location": "L488"
   },
   {
-   "source": "on:custom_enchants.sk:475",
+   "source": "on:custom_enchants.sk:476",
    "target": "fn:openEnchantTutorial",
    "relation": "calls",
-   "source_location": "L493"
+   "source_location": "L494"
   },
   {
-   "source": "on:custom_enchants.sk:475",
+   "source": "on:custom_enchants.sk:476",
    "target": "fn:openShieldEnchantMenu",
    "relation": "calls",
-   "source_location": "L489"
+   "source_location": "L490"
   },
   {
-   "source": "on:custom_enchants.sk:475",
+   "source": "on:custom_enchants.sk:476",
    "target": "fn:openSwordEnchantMenu",
    "relation": "calls",
-   "source_location": "L483"
+   "source_location": "L484"
   },
   {
-   "source": "on:custom_enchants.sk:475",
+   "source": "on:custom_enchants.sk:476",
    "target": "fn:openToolsEnchantMenu",
    "relation": "calls",
-   "source_location": "L491"
+   "source_location": "L492"
   },
   {
-   "source": "on:custom_enchants.sk:551",
+   "source": "on:custom_enchants.sk:552",
    "target": "fn:clanAreTeammates",
    "relation": "calls",
-   "source_location": "L559"
+   "source_location": "L560"
   },
   {
-   "source": "on:custom_enchants.sk:551",
+   "source": "on:custom_enchants.sk:552",
    "target": "fn:pvpStart",
    "relation": "calls",
-   "source_location": "L578"
+   "source_location": "L579"
   },
   {
-   "source": "on:custom_enchants.sk:551",
+   "source": "on:custom_enchants.sk:552",
    "target": "fn:rgIsProtectedPlayer",
    "relation": "calls",
-   "source_location": "L564"
+   "source_location": "L565"
   },
   {
-   "source": "on:custom_enchants.sk:583",
+   "source": "on:custom_enchants.sk:584",
    "target": "fn:clanAreTeammates",
    "relation": "calls",
-   "source_location": "L592"
+   "source_location": "L593"
   },
   {
-   "source": "on:custom_enchants.sk:583",
+   "source": "on:custom_enchants.sk:584",
    "target": "fn:rgIsProtectedPlayer",
    "relation": "calls",
-   "source_location": "L586"
+   "source_location": "L587"
   },
   {
-   "source": "on:custom_enchants.sk:654",
+   "source": "on:custom_enchants.sk:655",
    "target": "fn:ceTempArrow",
    "relation": "calls",
-   "source_location": "L660"
+   "source_location": "L661"
   },
   {
-   "source": "on:custom_enchants.sk:654",
+   "source": "on:custom_enchants.sk:655",
    "target": "var:ce.det-draw",
    "relation": "writes_var",
-   "source_location": "L663"
+   "source_location": "L664"
   },
   {
-   "source": "on:custom_enchants.sk:665",
+   "source": "on:custom_enchants.sk:666",
    "target": "fn:ceClearTempArrows",
    "relation": "calls",
-   "source_location": "L689"
+   "source_location": "L690"
   },
   {
-   "source": "on:custom_enchants.sk:701",
+   "source": "on:custom_enchants.sk:702",
    "target": "fn:ceClearTempArrows",
    "relation": "calls",
+   "source_location": "L704"
+  },
+  {
+   "source": "on:custom_enchants.sk:702",
+   "target": "var:ce.det-draw",
+   "relation": "reads_var",
    "source_location": "L703"
   },
   {
-   "source": "on:custom_enchants.sk:701",
-   "target": "var:ce.det-draw",
-   "relation": "reads_var",
-   "source_location": "L702"
-  },
-  {
-   "source": "on:custom_enchants.sk:705",
+   "source": "on:custom_enchants.sk:706",
    "target": "fn:ceTempArrow",
    "relation": "calls",
-   "source_location": "L708"
-  },
-  {
-   "source": "on:custom_enchants.sk:705",
-   "target": "var:ce.det-draw",
-   "relation": "writes_var",
    "source_location": "L709"
   },
   {
-   "source": "on:custom_enchants.sk:718",
+   "source": "on:custom_enchants.sk:706",
+   "target": "var:ce.det-draw",
+   "relation": "writes_var",
+   "source_location": "L710"
+  },
+  {
+   "source": "on:custom_enchants.sk:719",
    "target": "fn:clanAreTeammates",
    "relation": "calls",
-   "source_location": "L744"
+   "source_location": "L745"
   },
   {
-   "source": "on:custom_enchants.sk:718",
+   "source": "on:custom_enchants.sk:719",
    "target": "fn:pvpStart",
    "relation": "calls",
-   "source_location": "L753"
+   "source_location": "L754"
   },
   {
-   "source": "on:custom_enchants.sk:718",
+   "source": "on:custom_enchants.sk:719",
    "target": "fn:rgIsProtectedLocation",
    "relation": "calls",
-   "source_location": "L739"
+   "source_location": "L740"
   },
   {
-   "source": "on:custom_enchants.sk:718",
+   "source": "on:custom_enchants.sk:719",
    "target": "fn:rgIsProtectedPlayer",
    "relation": "calls",
-   "source_location": "L728"
+   "source_location": "L729"
   },
   {
-   "source": "on:custom_enchants.sk:927",
-   "target": "fn:ceLavaKey",
+   "source": "on:custom_enchants.sk:944",
+   "target": "fn:ceLavaPlate",
    "relation": "calls",
-   "source_location": "L928"
+   "source_location": "L946"
   },
   {
-   "source": "on:custom_enchants.sk:927",
-   "target": "var:ce.lava",
-   "relation": "reads_var",
-   "source_location": "L929"
-  },
-  {
-   "source": "on:custom_enchants.sk:933",
-   "target": "fn:ceLavaKey",
+   "source": "on:custom_enchants.sk:949",
+   "target": "fn:ceLavaPlate",
    "relation": "calls",
-   "source_location": "L937"
+   "source_location": "L951"
   },
   {
-   "source": "on:custom_enchants.sk:933",
+   "source": "on:custom_enchants.sk:954",
+   "target": "fn:ceLavaPlate",
+   "relation": "calls",
+   "source_location": "L956"
+  },
+  {
+   "source": "on:custom_enchants.sk:959",
+   "target": "fn:ceLavaPlate",
+   "relation": "calls",
+   "source_location": "L961"
+  },
+  {
+   "source": "on:custom_enchants.sk:965",
+   "target": "fn:ceBlockKey",
+   "relation": "calls",
+   "source_location": "L969"
+  },
+  {
+   "source": "on:custom_enchants.sk:965",
    "target": "fn:ceLavaSource",
    "relation": "calls",
-   "source_location": "L940"
+   "source_location": "L972"
   },
   {
-   "source": "on:custom_enchants.sk:933",
+   "source": "on:custom_enchants.sk:965",
    "target": "var:ce.lava",
    "relation": "reads_var",
-   "source_location": "L938"
+   "source_location": "L970"
   },
   {
    "source": "on:help_rules.sk:236",

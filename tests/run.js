@@ -30,6 +30,7 @@ function startServer() {
   fs.mkdirSync(sdir, { recursive: true })
   for (const f of fs.readdirSync(sdir)) if (f.endsWith('.sk')) fs.rmSync(path.join(sdir, f))
   for (const f of fs.readdirSync(SCRIPTS)) if (f.endsWith('.sk')) fs.copyFileSync(path.join(SCRIPTS, f), path.join(sdir, f))
+  if (fs.existsSync(path.join(ROOT, 'support.sk'))) fs.copyFileSync(path.join(ROOT, 'support.sk'), path.join(sdir, 'zz_support.sk'))
   if (process.env.EXTRA_SK) fs.copyFileSync(process.env.EXTRA_SK, path.join(sdir, path.basename(process.env.EXTRA_SK)))
   fs.writeFileSync(path.join(SRV, 'server.properties'), [
     'online-mode=false', 'enforce-secure-profile=false', `server-port=${PORT}`,
@@ -96,13 +97,14 @@ async function openWin(bot, action, ms = 5000) {
 const click = async (bot, slot) => { try { await bot.clickWindow(slot, 0, 0) } catch {} }
 // Копание сырыми пакетами: bot.dig в mineflayer падает на предметах с чарами 1.21
 // ("enchantments is not iterable"), а нам нужен именно реальный путь BlockBreakEvent.
-async function rawDig(bot, pos, ms = 1500) {
+async function rawDig(bot, pos, ms = 1500, face = 4, between = null, settle = 600) {
   const loc = { x: pos.x, y: pos.y, z: pos.z }
-  const base = { location: loc, face: 4 }
+  const base = { location: loc, face }
   bot._client.write('block_dig', { status: 0, ...base, sequence: 1 })
+  if (between) await between()
   await sleep(ms)
   bot._client.write('block_dig', { status: 2, ...base, sequence: 2 })
-  await sleep(600)
+  await sleep(settle)
 }
 async function heldItem(bot, slot, item) { // выдать предмет в хотбар-слот и взять в руку
   cmd(`item replace entity ${bot.username} hotbar.${slot} with ${item}`)
@@ -202,19 +204,60 @@ async function main() {
     const raw = A.inventory.items().some(i => i.name === 'raw_iron')
     ok(ingots >= 1 && !raw, `слитков: ${ingots}, сырого железа: ${raw}`)
   })
-  await test('Бур: ломает 3×3 в плоскости, перпендикулярной взгляду (восток)', async () => {
+  // Бур: квадрат 3×3 строго перпендикулярен грани, в которую бьёшь. Грань берём у самого
+  // клиента (blockAtCursor) и отправляем в пакете копания, как это делает настоящий клиент.
+  const FACES = [[0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1], [-1, 0, 0], [1, 0, 0]] // нормали граней протокола
+  const FACE_NAME = ['низ', 'верх', 'север', 'юг', 'запад', 'восток']
+  const boreCase = async (label, cube, stand, look, { bedrock = null, between = null } = {}) => {
+    const [x0, y0, z0, x1, y1, z1] = cube
+    cmd(`fill ${x0} ${y0} ${z0} ${x1} ${y1} ${z1} stone`)
+    if (bedrock) cmd(`setblock ${bedrock.join(' ')} bedrock`)
+    cmd(`tp Alpha ${stand.join(' ')}`); await sleep(1500)
+    A.setQuickBarSlot(2)
+    await A.lookAt(new Vec3(...look), true); await sleep(300)
+    const cur = A.blockAtCursor(6)
+    ok(cur && cur.name === 'stone', `${label}: курсор не на камне (${cur && cur.name})`)
+    const o = cur.position, n = FACES[cur.face]
+    const around = () => {
+      const r = {}
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) r[[dx, dy, dz]] = A.blockAt(o.offset(dx, dy, dz)).name
+      return r
+    }
+    const before = around()
+    await rawDig(A, o, 1500, cur.face, between)
+    const after = around()
+    const bad = []; let planeStone = 0
+    for (const k of Object.keys(before)) {
+      const [dx, dy, dz] = k.split(',').map(Number)
+      const along = dx * n[0] + dy * n[1] + dz * n[2]
+      if (along === 0 && before[k] === 'stone') { planeStone++; if (after[k] !== 'air') bad.push(`цел ${k}`) }
+      if (along === -1 && before[k] === 'stone' && after[k] !== 'stone') bad.push(`сломан позади ${k}`)
+      if (before[k] === 'bedrock' && after[k] !== 'bedrock') bad.push(`бедрок сломан ${k}`)
+    }
+    ok(bad.length === 0, `${label} (грань ${FACE_NAME[cur.face]}): ${bad.join('; ')}`)
+    return { planeStone, face: cur.face }
+  }
+  await test('Бур: стена, грань «запад» — вертикальный квадрат YZ, ровно 9 блоков', async () => {
     cmd('experience set Alpha 300 levels'); await sleep(400); await heldItem(A, 2, 'diamond_pickaxe')
     const m = mark('Alpha'); await enchant(A, 16, 15)
     ok(await waitChat('Alpha', /нанесено/, 3000, m), 'чар не нанесён')
-    cmd('fill 38 -60 -2 42 -56 2 stone'); cmd('tp Alpha 36.5 -60 0.5'); await sleep(1500)
-    await A.lookAt(new Vec3(38.5, -58.5, 0.5), true); await sleep(300)
-    const origin = A.blockAt(new Vec3(38, -59, 0)); ok(origin.name === 'stone', 'нет стены')
-    await rawDig(A, origin.position)
-    const at = (x, y, z) => A.blockAt(new Vec3(x, y, z)).name
-    const broken = [], kept = []
-    for (const y of [-60, -59, -58]) for (const z of [-1, 0, 1]) (at(38, y, z) === 'air' ? broken : kept).push(`${y},${z}`)
-    ok(broken.length === 9, `в плоскости YZ сломано ${broken.length}/9 (целы: ${kept.join(' ')})`)
-    ok(at(39, -59, 0) === 'stone', 'сломан блок позади — выбрана не та плоскость (XY)')
+    const r = await boreCase('стена X', [38, -60, -3, 44, -54, 3], [36.5, -60, 0.5], [38.5, -57.5, 0.5])
+    ok(r.planeStone === 9, `в плоскости было ${r.planeStone} блоков, ждали 9`)
+  })
+  await test('Бур: пол, грань «верх» — горизонтальный слой XZ (9 блоков), бедрок цел', async () => {
+    const r = await boreCase('пол', [48, -60, -3, 54, -55, 3], [51.5, -54, 0.5], [51.5, -54, 0.5], { bedrock: [52, -55, 1] })
+    ok(r.face === 1 && r.planeStone === 8, `грань ${r.face}, камня в слое ${r.planeStone} (ждали грань 1 и 8 камней + бедрок)`)
+  })
+  await test('Бур: стена, грань «юг» — вертикальный квадрат XY (9 блоков)', async () => {
+    const r = await boreCase('стена Z', [60, -60, -10, 66, -54, -4], [63.5, -60, -1.5], [63.5, -57.5, -3.5])
+    ok(r.planeStone === 9, `в плоскости было ${r.planeStone} блоков, ждали 9`)
+  })
+  await test('Бур: взгляд под углом на угол стены — плоскость всё равно по реальной грани', async () => {
+    await boreCase('угол', [70, -60, -10, 76, -54, -4], [68.5, -60, -1.5], [70.4, -57.5, -3.8])
+  })
+  await test('Бур: если клик не запомнился, грань считается по положению игрока', async () => {
+    await boreCase('запасной расчёт', [80, -60, -3, 86, -54, 3], [78.5, -60, 0.5], [80.5, -57.5, 0.5],
+      { between: async () => { A.chat('/testclearbore'); await sleep(500) } })
   })
 
   await test('Стихия: 195 уровней, лава под ногами становится камнем и потом возвращается', async () => {
@@ -236,6 +279,35 @@ async function main() {
     ok(A.health >= hp0, `урон от падения на лаву: ${hp0} -> ${A.health}`)
     ok(at(80, -61, 81) === 'stone', 'под приземлившимся нет плиты: ' + at(80, -61, 81))
     ok(Math.abs(A.entity.position.y - (-60)) < 0.3, 'Alpha не стоит на плите: y=' + A.entity.position.y)
+  })
+  await test('Стихия: плиту не сломать ни киркой, ни Буром, ни взрывом', async () => {
+    const at = (x, y, z) => A.blockAt(new Vec3(x, y, z)).name
+    // 1) обычная кирка: бьём плиту под ногами
+    cmd('tp Alpha 80.5 -55 81.5'); await sleep(2500)
+    await heldItem(A, 5, 'iron_pickaxe')
+    await A.lookAt(new Vec3(A.entity.position.x, -60, A.entity.position.z), true); await sleep(300)
+    const cur = A.blockAtCursor(6)
+    ok(cur && cur.name === 'stone', 'под ногами нет плиты: ' + (cur && cur.name))
+    await rawDig(A, cur.position, 1500, cur.face, null, 300)
+    ok(at(cur.position.x, cur.position.y, cur.position.z) === 'stone', 'плиту сломали обычной киркой')
+    // 2) Бур: ломаем траву рядом с плитой, горизонтальный слой 3×3 захватывает плиты x=77
+    cmd('tp Alpha 76.5 -60 81.5'); await sleep(1200)
+    A.setQuickBarSlot(2)
+    await A.lookAt(new Vec3(76.5, -60, 81.5), true); await sleep(300)
+    const floor = A.blockAtCursor(6)
+    ok(floor && floor.position.x === 76 && floor.position.y === -61, 'курсор не на траве у плит: ' + JSON.stringify(floor && floor.position))
+    ok(at(77, -61, 80) === 'stone' && at(77, -61, 82) === 'stone', 'плит рядом нет: ' + at(77, -61, 80))
+    await rawDig(A, floor.position, 1500, floor.face, null, 150)
+    ok(at(75, -61, 81) === 'air', 'Бур не сработал: трава рядом цела (' + at(75, -61, 81) + ')')
+    for (const z of [80, 81, 82]) ok(at(77, -61, z) === 'stone', `Бур сломал плиту (77,-61,${z}): ${at(77, -61, z)}`)
+    // 3) взрыв: плита остаётся, обычные блоки рядом разрушаются
+    cmd('effect give Alpha resistance 20 4 true')
+    cmd('tp Alpha 80.5 -55 81.5'); await sleep(2500)
+    cmd('setblock 80 -60 83 dirt'); cmd('setblock 80 -60 79 dirt'); await sleep(300)
+    ok(at(80, -61, 81) === 'stone', 'перед взрывом нет плиты: ' + at(80, -61, 81))
+    cmd('summon tnt 80.5 -60 81.5 {fuse:0}'); await sleep(250)
+    ok(at(80, -60, 83) !== 'dirt' || at(80, -60, 79) !== 'dirt', 'взрыва не было (грязь цела)')
+    ok(at(80, -61, 81) === 'stone', 'плиту разрушил взрыв: ' + at(80, -61, 81))
   })
 
   console.log('\n== Детонатор')

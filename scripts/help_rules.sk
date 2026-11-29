@@ -190,7 +190,7 @@ function ssHelpOpenEnchants(p: player):
 
     set {_tools} to diamond pickaxe named "<aqua><bold>Инструменты"
     add "<light_purple>Бур <dark_gray>(115 ур)" to lore of {_tools}
-    add "  <gray>Ломает область 3×3." to lore of {_tools}
+    add "  <gray>Ломает квадрат 3×3 по грани, в которую бьёшь." to lore of {_tools}
     add "<aqua>Автоплавильня <dark_gray>(45 ур)" to lore of {_tools}
     add "  <gray>Руды сразу выпадают слитками." to lore of {_tools}
     set slot 16 of {_menu} to {_tools}
