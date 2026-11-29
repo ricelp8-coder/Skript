@@ -46,7 +46,9 @@ function rgContainsBlock(block: block, id: text) :: boolean:
 
 function rgIdAtBlock(block: block) :: text:
     loop {rg.ids::*}:
-        if rgContainsBlock({_block}, loop-value) is true:
+        # ID хранится числом, а параметр функции — text: без "%...%" Skript не
+        # преобразует число в текст, функция возвращает null, и регион не защищает ничего.
+        if rgContainsBlock({_block}, "%loop-value%") is true:
             return "%loop-value%"
     return ""
 
@@ -247,7 +249,10 @@ command /rg [<text>] [<text>]:
                 stop
 
             set {_name} to {rg.name::%{_id}%}
-            remove {_id} from {rg.ids::*}
+            # {_id} — текст из rgFindId, а в списке лежит число: remove по значению не совпал бы.
+            loop {rg.ids::*}:
+                if "%loop-value%" is {_id}:
+                    delete {rg.ids::%loop-index%}
             delete {rg.name::%{_id}%}
             delete {rg.key::%{_id}%}
             delete {rg.world::%{_id}%}

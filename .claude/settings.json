@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl:*)",
+      "Bash(java:*)",
+      "Bash(uv:*)",
+      "Bash(graphify:*)",
+      "Bash(npm:*)",
+      "Bash(node:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash tools/skmap.sh >/dev/null 2>&1 || true",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
+  }
+}

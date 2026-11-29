@@ -170,7 +170,8 @@ function ssHelpOpenEnchants(p: player):
     add "<light_purple>Отравление <dark_gray>(85 ур)" to lore of {_weapons}
     add "  <gray>Яд на 3 сек, 3%% шанс Тошноты." to lore of {_weapons}
     add "<red>Детонатор <dark_gray>(150 ур, лук)" to lore of {_weapons}
-    add "  <gray>Стрелы не нужны. Взрыв в радиусе 3 блоков," to lore of {_weapons}
+    add "  <gray>Стрелы не нужны, стреляет полностью натянутый лук." to lore of {_weapons}
+    add "  <gray>Взрыв в радиусе 3 блоков," to lore of {_weapons}
     add "  <gray>1.5 сердца урона, блоки не ломаются." to lore of {_weapons}
     set slot 12 of {_menu} to {_weapons}
 

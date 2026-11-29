@@ -52,8 +52,9 @@ function jobsName(job: text) :: text:
 
 # XP — это именно обычные очки опыта Minecraft, а не уровни.
 function jobsGiveXP(p: player, amount: number, label: text):
-    # "xp" принимает число/переменную; это сырые очки Minecraft, не уровни.
-    give {_amount} xp to {_p}
+    # Сырые очки опыта Minecraft, не уровни. "give {_amount} xp" с переменной
+    # не парсится (литерал "N xp" работает только с числом в тексте скрипта).
+    add {_amount} to total experience of {_p}
     send action bar "<green><bold>+%{_amount}% XP <dark_gray>• <gray>%{_label}%" to {_p}
 
 function jobsOpenMenu(p: player):
