@@ -4,5 +4,18 @@
       "Bash(curl:*)",
       "Bash(java:*)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash tools/skmap.sh >/dev/null 2>&1 || true",
+            "timeout": 180
+          }
+        ]
+      }
+    ]
   }
 }
