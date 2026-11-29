@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(curl:*)",
-      "Bash(java:*)"
+      "Bash(java:*)",
+      "Bash(uv:*)",
+      "Bash(graphify:*)",
+      "Bash(npm:*)",
+      "Bash(node:*)"
     ]
   },
   "hooks": {
