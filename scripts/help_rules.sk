@@ -30,14 +30,14 @@ function ssHelpOpenMain(p: player):
     # Кланы
     set {_clans} to golden helmet named "<gold><bold>Кланы"
     set text data tag "{@help-tag}" of {_clans} to "open-clans"
-    add "<gray>Создание клана, войны и база." to lore of {_clans}
+    add "<gray>Создание, приглашения, чат и база клана." to lore of {_clans}
     add "<yellow>Клик: открыть команды кланов" to lore of {_clans}
     set slot 10 of {_menu} to {_clans}
 
     # Работы
     set {_jobs} to iron pickaxe named "<aqua><bold>Работы"
     set text data tag "{@help-tag}" of {_jobs} to "open-jobs"
-    add "<gray>Шахтер, Дровосек, Убийца." to lore of {_jobs}
+    add "<gray>Шахтёр, Дровосек, Убийца." to lore of {_jobs}
     add "<gray>Заработок опыта для покупки чар." to lore of {_jobs}
     add "<yellow>Клик: открыть команды работ" to lore of {_jobs}
     set slot 12 of {_menu} to {_jobs}
@@ -45,7 +45,7 @@ function ssHelpOpenMain(p: player):
     # Кастомные зачарования
     set {_enchants} to enchanted book named "<light_purple><bold>Кастомные зачарования"
     set text data tag "{@help-tag}" of {_enchants} to "open-enchants"
-    add "<gray>Бур, Вампиризм, Детонатор и др." to lore of {_enchants}
+    add "<gray>12 чар: мечи, лук, щит, броня, кирки." to lore of {_enchants}
     add "<gray>Покупка за уровни опыта." to lore of {_enchants}
     add "<yellow>Клик: открыть список чар" to lore of {_enchants}
     set slot 14 of {_menu} to {_enchants}
@@ -53,7 +53,7 @@ function ssHelpOpenMain(p: player):
     # Регионы и PvP
     set {_regions} to shield named "<red><bold>Регионы и PvP"
     set text data tag "{@help-tag}" of {_regions} to "open-regions"
-    add "<gray>Приват территории и режим боя." to lore of {_regions}
+    add "<gray>Защищённые зоны (для операторов) и режим боя." to lore of {_regions}
     add "<yellow>Клик: открыть команды привата и PvP" to lore of {_regions}
     set slot 16 of {_menu} to {_regions}
 
@@ -76,21 +76,21 @@ function ssHelpOpenClans(p: player):
 
     set {_manage} to writable book named "<gold><bold>Управление кланом"
     add "<white>/clan create [имя] <gray>- создать клан" to lore of {_manage}
-    add "<white>/clan delete <gray>- удалить свой клан" to lore of {_manage}
-    add "<white>/clan rename [имя] <gray>- сменить название" to lore of {_manage}
-    add "<white>/clan setleader [ник] <gray>- передать главу" to lore of {_manage}
+    add "<white>/clan delete <gray>- расформировать клан (владелец)" to lore of {_manage}
+    add "<white>/clan rename [имя] <gray>- сменить название (владелец)" to lore of {_manage}
+    add "<white>/clan setleader [ник] <gray>- передать лидерство (владелец)" to lore of {_manage}
     set slot 10 of {_menu} to {_manage}
 
     set {_members} to player head named "<green><bold>Участники"
-    add "<white>/clan invite [ник] <gray>- пригласить игрока" to lore of {_members}
-    add "<white>/clan accept [ник] <gray>- принять заявку" to lore of {_members}
-    add "<white>/clan kick [ник] <gray>- выгнать игрока" to lore of {_members}
-    add "<white>/clan setelder [ник] <gray>- выдать старейшину" to lore of {_members}
-    add "<white>/clan delelder [ник] <gray>- снять старейшину" to lore of {_members}
+    add "<white>/clan invite [ник] <gray>- пригласить (владелец/старейшина)" to lore of {_members}
+    add "<white>/clan accept [ник] <gray>- принять заявку (влад./стар.)" to lore of {_members}
+    add "<white>/clan kick [ник] <gray>- исключить игрока (влад./стар.)" to lore of {_members}
+    add "<white>/clan setelder [ник] <gray>- назначить старейшину (владелец)" to lore of {_members}
+    add "<white>/clan delelder [ник] <gray>- разжаловать старейшину (владелец)" to lore of {_members}
     set slot 12 of {_menu} to {_members}
 
     set {_base} to red bed named "<aqua><bold>База и чат"
-    add "<white>/clan sethome <gray>- точка базы (от 3 чел.)" to lore of {_base}
+    add "<white>/clan sethome <gray>- точка базы (владелец, от 3 чел.)" to lore of {_base}
     add "<white>/clan home <gray>- телепорт на базу" to lore of {_base}
     add "<white>/clan msg [текст] <gray>- чат клана" to lore of {_base}
     add "<white>/clan leave <gray>- покинуть клан" to lore of {_base}
@@ -124,14 +124,19 @@ function ssHelpOpenJobs(p: player):
     set slot 11 of {_menu} to {_cmd}
 
     set {_profs} to diamond pickaxe named "<aqua><bold>Профессии"
-    add "<aqua>Шахтер: <gray>копай камень, сланец, туф (+1..2 XP)" to lore of {_profs}
-    add "<green>Дровосек: <gray>руби любые бревна (+1 XP)" to lore of {_profs}
-    add "<red>Убийца: <gray>PvP убийства игроков (+15 XP)" to lore of {_profs}
+    add "<aqua>Шахтёр: <gray>камень, гранит, диорит, андезит (+1 XP)," to lore of {_profs}
+    add "<gray>сланец, туф, кальцит (+2 XP). Руды XP не дают." to lore of {_profs}
+    add "<dark_gray>Открытие: 256 блоков обычного камня." to lore of {_profs}
+    add "<green>Дровосек: <gray>любые брёвна (+1 XP)" to lore of {_profs}
+    add "<dark_gray>Открытие: 64 бревна." to lore of {_profs}
+    add "<red>Убийца: <gray>убийство игрока (+15 XP)" to lore of {_profs}
+    add "<dark_gray>Открытие: 3 убийства игроков." to lore of {_profs}
     set slot 13 of {_menu} to {_profs}
 
     set {_reward} to experience bottle named "<yellow><bold>Награда за работу"
     add "<gray>Работы дают сырые очки опыта (XP)" to lore of {_reward}
     add "<gray>Опыт повышает уровни для покупки чар в /ce" to lore of {_reward}
+    add "<dark_gray>Один игрок засчитывается не чаще раза в 10 минут." to lore of {_reward}
     set slot 15 of {_menu} to {_reward}
 
     set {_back} to arrow named "<yellow><bold>← Назад"
@@ -152,27 +157,41 @@ function ssHelpOpenEnchants(p: player):
     add "<gray>Держи предмет в основной руке" to lore of {_how}
     add "<gray>Цена списывается в уровнях опыта" to lore of {_how}
     add "<gray>Предмет сразу получает Починку и Прочность 3" to lore of {_how}
+    add "<gray>На предмете — только одно кастомное зачарование" to lore of {_how}
     set slot 10 of {_menu} to {_how}
 
-    set {_weapons} to diamond sword named "<red><bold>Оружие"
-    add "<light_purple>Вампиризм (175 ур) <gray>- кража HP при ударе" to lore of {_weapons}
-    add "<gold>Сокрушимость (200 ур) <gray>- крит урон и слепота" to lore of {_weapons}
-    add "<light_purple>Иссушимость (90 ур) <gray>- накладывает визер" to lore of {_weapons}
-    add "<light_purple>Отравление (85 ур) <gray>- накладывает яд" to lore of {_weapons}
-    add "<red>Детонатор (150 ур) <gray>- взрывные стрелы без урона блокам" to lore of {_weapons}
+    set {_weapons} to diamond sword named "<red><bold>Мечи и лук"
+    add "<light_purple>Вампиризм <dark_gray>(175 ур)" to lore of {_weapons}
+    add "  <gray>Лечит на 35%% урона, до 2 сердец за удар." to lore of {_weapons}
+    add "<gold>Сокрушимость <dark_gray>(200 ур)" to lore of {_weapons}
+    add "  <gray>20%% шанс тройного урона. Меч не ломается." to lore of {_weapons}
+    add "<light_purple>Иссушимость <dark_gray>(90 ур)" to lore of {_weapons}
+    add "  <gray>Иссушение на 3 сек, 3%% шанс Слепоты." to lore of {_weapons}
+    add "<light_purple>Отравление <dark_gray>(85 ур)" to lore of {_weapons}
+    add "  <gray>Яд на 3 сек, 3%% шанс Тошноты." to lore of {_weapons}
+    add "<red>Детонатор <dark_gray>(150 ур, лук)" to lore of {_weapons}
+    add "  <gray>Стрелы не нужны. Взрыв в радиусе 3 блоков," to lore of {_weapons}
+    add "  <gray>1.5 сердца урона, блоки не ломаются." to lore of {_weapons}
     set slot 12 of {_menu} to {_weapons}
 
     set {_armor} to diamond chestplate named "<gold><bold>Броня и щит"
-    add "<gold>Бесконечность (200 ур) <gray>- неразрушимый щит" to lore of {_armor}
-    add "<light_purple>Спираль (75 ур) <gray>- расталкивает врагов вокруг" to lore of {_armor}
-    add "<red>Тепловиденье (160 ур) <gray>- подсветка игроков и мобов" to lore of {_armor}
-    add "<light_purple>Адреналин (95 ур) <gray>- скорость при малом HP" to lore of {_armor}
-    add "<red>Стихия (170 ур) <gray>- иммунитет к огню и лаве" to lore of {_armor}
+    add "<red>Тепловиденье <dark_gray>(160 ур, шлем)" to lore of {_armor}
+    add "  <gray>Ночное зрение, иммунитет к Слепоте и Тошноте." to lore of {_armor}
+    add "<gold>Бесконечность <dark_gray>(200 ур, нагрудник)" to lore of {_armor}
+    add "  <gray>Замедляет врагов в радиусе 8 блоков." to lore of {_armor}
+    add "<light_purple>Адреналин <dark_gray>(95 ур, поножи)" to lore of {_armor}
+    add "  <gray>Сила I при половине здоровья, Сила II при 2 сердцах." to lore of {_armor}
+    add "<red>Стихия <dark_gray>(170 ур, ботинки)" to lore of {_armor}
+    add "  <gray>Огнестойкость и Подводное дыхание." to lore of {_armor}
+    add "<light_purple>Спираль <dark_gray>(75 ур, щит)" to lore of {_armor}
+    add "  <gray>Отражает урон атакующему и отталкивает его." to lore of {_armor}
     set slot 14 of {_menu} to {_armor}
 
     set {_tools} to diamond pickaxe named "<aqua><bold>Инструменты"
-    add "<light_purple>Бур (115 ур) <gray>- ломает область 3х3" to lore of {_tools}
-    add "<aqua>Автоплавильня (45 ур) <gray>- плавит руду на лету" to lore of {_tools}
+    add "<light_purple>Бур <dark_gray>(115 ур)" to lore of {_tools}
+    add "  <gray>Ломает область 3×3." to lore of {_tools}
+    add "<aqua>Автоплавильня <dark_gray>(45 ур)" to lore of {_tools}
+    add "  <gray>Руды сразу выпадают слитками." to lore of {_tools}
     set slot 16 of {_menu} to {_tools}
 
     set {_back} to arrow named "<yellow><bold>← Назад"
@@ -188,21 +207,20 @@ function ssHelpOpenRegions(p: player):
     set {_menu} to a chest inventory with 3 rows named "{@gui-regions}"
     ssHelpDecorate({_menu})
 
-    set {_rg} to golden shovel named "<gold><bold>Команды регионов"
-    add "<white>/rg pos1 <gray>- первая точка привата" to lore of {_rg}
-    add "<white>/rg pos2 <gray>- вторая точка привата" to lore of {_rg}
-    add "<white>/rg create [имя] [vert] <gray>- создать регион" to lore of {_rg}
-    add "<white>/rg expand [имя] <gray>- растянуть на всю высоту" to lore of {_rg}
+    set {_rg} to golden shovel named "<gold><bold>Регионы <dark_gray>(только OP)"
+    add "<white>/rg pos1 <gray>- первая точка (где стоишь)" to lore of {_rg}
+    add "<white>/rg pos2 <gray>- вторая точка (где стоишь)" to lore of {_rg}
+    add "<white>/rg create [имя] <gray>- создать регион" to lore of {_rg}
     add "<white>/rg delete [имя] <gray>- удалить регион" to lore of {_rg}
-    add "<white>/rg list <gray>- список всех регионов" to lore of {_rg}
-    add "<gray>Клик палкой по блоку: проверка региона" to lore of {_rg}
+    add "<gray>Высота региона задаётся высотой точек pos1/pos2." to lore of {_rg}
+    add "<gray>Клик палкой по блоку: узнать, чей это регион" to lore of {_rg}
     set slot 11 of {_menu} to {_rg}
 
     set {_pvp} to iron sword named "<red><bold>Режим PvP (боя)"
     add "<gray>Длится 10 сек при ударе игрока" to lore of {_pvp}
-    add "<gray>В бою нельзя: команды, хорус, элитры" to lore of {_pvp}
+    add "<gray>В бою нельзя: команды, хорус, элитры, невидимость" to lore of {_pvp}
     add "<gray>ЛС команды (/msg, /tell, /r) разрешены" to lore of {_pvp}
-    add "<gray>В регионах спавна режим боя не включится" to lore of {_pvp}
+    add "<gray>В защищённых регионах режим боя не включится" to lore of {_pvp}
     set slot 15 of {_menu} to {_pvp}
 
     set {_back} to arrow named "<yellow><bold>← Назад"

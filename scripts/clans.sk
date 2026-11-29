@@ -12,20 +12,12 @@ function clanNameToId(rawName: text) :: text:
     if length of {_rawName} is greater than {@clan-name-max-raw-length}:
         return ""
 
-    set {_lowerRaw} to lowercase {_rawName}
-    if {_lowerRaw} contains "§":
-        return ""
-    if {_lowerRaw} contains "&k":
-        return ""
-    if {_lowerRaw} contains "&l":
-        return ""
-    if {_lowerRaw} contains "&m":
-        return ""
-    if {_lowerRaw} contains "&n":
-        return ""
-    if {_lowerRaw} contains "&o":
-        return ""
-    if {_lowerRaw} contains "&r":
+    # Белый список по СЫРОМУ вводу: буквы/цифры/_, пробел и коды &0–&9, &a–&f.
+    # Литералы вида "&k" Skript превращает в "§k" ещё при загрузке скрипта, поэтому
+    # проверка через contains "&k" ввод игрока никогда не ловила. Здесь "&[" не является
+    # цветовым кодом, так что шаблон остаётся нетронутым. Заодно закрыты <теги>,
+    # &x-хекс и прямой §.
+    if {_rawName} doesn't match "^(&[0-9a-fA-F]|[a-zA-Zа-яА-ЯёЁ0-9_ ])+$":
         return ""
 
     set {_plain} to uncolored {_rawName}
@@ -86,13 +78,15 @@ command /clan [<text>] [<text>] [<text>]:
             send "&eДля Владельцев и Старейшин:"
             send "&6/clan invite [ник] &7- Пригласить игрока"
             send "&6/clan accept [ник] &7- Принять заявку игрока"
-            send "&6/clan kick [ник] &7- Исключить игрока"
+            send "&6/clan kick [ник] &7- Исключить игрока (старейшин — только владелец)"
+            send ""
+            send "&eТолько для Владельца:"
             send "&6/clan sethome &7- Установить точку дома (от 3-х чел.)"
             send "&6/clan rename [новое имя] &7- Сменить название и ID (с цветами)"
             send "&6/clan setleader [ник] &7- Передать лидерство"
             send "&6/clan setelder [ник] &7- Назначить старейшину"
             send "&6/clan delelder [ник] &7- Разжаловать старейшину"
-            send "&6/clan delete &7- Расформировать клан (только владелец)"
+            send "&6/clan delete &7- Расформировать клан"
             send ""
             send "&eДля Игроков:"
             send "&6/clan join [ID] &7- Вступить по приглашению"

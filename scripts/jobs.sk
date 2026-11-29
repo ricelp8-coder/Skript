@@ -12,6 +12,9 @@ options:
     jobs-menu-tag: jobs:menu-job
     job-switch-cooldown: 5 minutes
     killer-repeat-cooldown: 10 minutes
+    # Только для текста в меню (Skript выводит timespan по-английски).
+    job-switch-cooldown-text: 5 минут
+    killer-repeat-cooldown-text: 10 минут
 
     miner-unlock-stone: 256
     lumberjack-unlock-logs: 64
@@ -109,7 +112,7 @@ function jobsOpenMenu(p: player):
         add "<dark_gray>Награда за честные PvP-убийства." to lore of {_killer}
         add "<gray>Убийство игрока: <green>+15 XP" to lore of {_killer}
         add "<dark_gray>Один и тот же игрок засчитывается" to lore of {_killer}
-        add "<dark_gray>не чаще раза в {@killer-repeat-cooldown}." to lore of {_killer}
+        add "<dark_gray>не чаще раза в {@killer-repeat-cooldown-text}." to lore of {_killer}
         add "<green>Работа разблокирована." to lore of {_killer}
     else:
         set {_killer-progress} to jobsProgress({_p}, "killer")
@@ -133,7 +136,7 @@ function jobsOpenMenu(p: player):
     else:
         add "<gray>Текущая работа: <red>не выбрана" to lore of {_info}
     add "<dark_gray>Одновременно можно иметь только одну работу." to lore of {_info}
-    add "<dark_gray>Смена работы доступна раз в {@job-switch-cooldown}." to lore of {_info}
+    add "<dark_gray>Смена работы доступна раз в {@job-switch-cooldown-text}." to lore of {_info}
 
     if {jobs.last-change::%uuid of {_p}%} is set:
         set {_available-at} to {@job-switch-cooldown} after {jobs.last-change::%uuid of {_p}%}

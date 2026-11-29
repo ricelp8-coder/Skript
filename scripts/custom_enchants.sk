@@ -566,6 +566,12 @@ on damage:
                     damage {_source} by {_returned-damage}
                     push {_source} away from location of victim at speed 0.45
 
+                    # Событие выше отменено, поэтому pvp_mode.sk его уже не увидит:
+                    # включаем режим боя вручную, иначе Спираль = бой без PvP-таймера.
+                    if {_source} is a player:
+                        if {_source} is not victim:
+                            pvpStart(victim, {_source})
+
 # -----------------------------------------------------------------------------
 # МЕЧИ: ВАМПИРИЗМ, СОКРУШИМОСТЬ, ИССУШИМОСТЬ И ОТРАВЛЕНИЕ
 # -----------------------------------------------------------------------------
@@ -580,7 +586,13 @@ on damage:
             # Никакие эффекты мечей не применяются к игроку из того же клана.
             if clanAreTeammates(attacker, victim) is true:
                 stop
-        if text data tag "{@enchant-tag}" of attacker's tool is "vampirism":
+        # Стрела, выпущенная до смены предмета в руке, не должна считаться ударом мечом.
+        if damage cause is projectile:
+            stop
+
+        set {_ench} to text data tag "{@enchant-tag}" of attacker's tool
+
+        if {_ench} is "vampirism":
             if final damage is greater than 0:
                 set {_heal} to final damage * 0.35
                 if {_heal} is greater than 2:
@@ -588,19 +600,19 @@ on damage:
                 heal attacker by {_heal}
                 play sound "entity.experience_orb.pickup" at volume 0.35 and pitch 1.4 at attacker
 
-        if text data tag "{@enchant-tag}" of attacker's tool is "crushing":
+        if {_ench} is "crushing":
             chance of 20%:
                 set damage to damage * 3
                 strike lightning effect at victim
 
-        if text data tag "{@enchant-tag}" of attacker's tool is "withering":
+        if {_ench} is "withering":
             if victim is a living entity:
                 if final damage is greater than 0:
                     apply wither to victim for 3 seconds
                     chance of 3%:
                         apply blindness to victim for 5 seconds
 
-        if text data tag "{@enchant-tag}" of attacker's tool is "poisoning":
+        if {_ench} is "poisoning":
             if victim is a living entity:
                 if final damage is greater than 0:
                     apply poison to victim for 3 seconds
@@ -638,15 +650,36 @@ on projectile hit:
         set {_shooter} to shooter of event-projectile
         create explosion effect at {_blast-location}
 
-        # Взрыв не ломает блоки. Соклановцы не получают его урон.
-        loop all living entities in radius 3 around {_blast-location}:
-            set {_can-damage} to true
-            if loop-entity is a player:
-                if {_shooter} is a player:
-                    if clanAreTeammates({_shooter}, loop-entity) is true:
+        # Взрыв не ломает блоки. Стрелок внутри защищённого региона урон не наносит
+        # (этот урон идёт без источника, обычная защита регионов его не поймала бы).
+        set {_blast-allowed} to true
+        if {_shooter} is a player:
+            if rgIsProtectedPlayer({_shooter}) is true:
+                set {_blast-allowed} to false
+
+        if {_blast-allowed} is true:
+            loop all living entities in radius 3 around {_blast-location}:
+                set {_can-damage} to true
+                if loop-entity is an armor stand:
+                    set {_can-damage} to false
+                # Жители, рамки и прочие существа внутри региона неприкосновенны.
+                # Игроков в регионе отсекает сама защита регионов (событие damage).
+                if loop-entity is not a player:
+                    if rgIsProtectedLocation(location of loop-entity) is true:
                         set {_can-damage} to false
-            if {_can-damage} is true:
-                damage loop-entity by 1.5 hearts
+                # Соклановцы не получают урон взрыва.
+                if loop-entity is a player:
+                    if {_shooter} is a player:
+                        if clanAreTeammates({_shooter}, loop-entity) is true:
+                            set {_can-damage} to false
+                if {_can-damage} is true:
+                    damage loop-entity by 1.5 hearts
+                    # Урон без источника не включает PvP-режим сам, делаем это вручную.
+                    if {_shooter} is a player:
+                        if loop-entity is a player:
+                            if loop-entity is not {_shooter}:
+                                if rgIsProtectedPlayer(loop-entity) is false:
+                                    pvpStart({_shooter}, loop-entity)
 
         delete event-projectile
 
@@ -655,6 +688,9 @@ on projectile hit:
 # Для работы нужен только сам надетый нагрудник, полный сет больше не требуется.
 # -----------------------------------------------------------------------------
 function applyInfinityAura(wearer: player):
+    # Из защищённого региона замедлять окружающих нельзя.
+    if rgIsProtectedPlayer({_wearer}) is true:
+        stop
     loop all living entities in radius 8 around {_wearer}:
         if loop-entity is not {_wearer}:
             set {_is-teammate} to false
@@ -766,17 +802,21 @@ function mineBoreArea(p: player, origin: block):
     else if pitch of {_p} is less than -55:
         set {_plane} to "xz"
     else:
-        # Взгляд на север/юг: вертикальная плоскость XY.
+        # Yaw приводим к диапазону 0–360 (Skript может отдавать и отрицательные
+        # значения). Юг ≈ 0/360, север ≈ 180 — смотрим вдоль оси Z, плоскость XY.
+        # Восток ≈ 270 и запад ≈ 90 — смотрим вдоль оси X, плоскость YZ.
         set {_yaw} to yaw of {_p}
-        if {_yaw} is greater than or equal to -45:
-            if {_yaw} is less than or equal to 45:
+        while {_yaw} is less than 0:
+            add 360 to {_yaw}
+        while {_yaw} is greater than or equal to 360:
+            subtract 360 from {_yaw}
+        if {_yaw} is less than 45:
+            set {_plane} to "xy"
+        else if {_yaw} is greater than or equal to 315:
+            set {_plane} to "xy"
+        else if {_yaw} is greater than or equal to 135:
+            if {_yaw} is less than 225:
                 set {_plane} to "xy"
-        if {_yaw} is greater than or equal to 135:
-            set {_plane} to "xy"
-        if {_yaw} is less than or equal to -135:
-            set {_plane} to "xy"
-        if {_yaw} is greater than or equal to 315:
-            set {_plane} to "xy"
 
     if {_plane} is "xz":
         breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z} - 1, world of {_p}), {_origin})
@@ -834,25 +874,47 @@ on break:
     if rgCanModifyBlock(player, event-block) is false:
         stop
     if text data tag "{@enchant-tag}" of player's tool is "autosmelt":
+        # Шёлковое касание: руда выпадает рудой, как в ванили.
+        if player's tool is enchanted with silk touch:
+            stop
+
         delete {_smelted}
+        set {_amount} to 1
+        set {_fortune-ok} to false
 
         if event-block is iron ore:
             set {_smelted} to iron ingot
+            set {_fortune-ok} to true
         else if event-block is deepslate iron ore:
             set {_smelted} to iron ingot
+            set {_fortune-ok} to true
         else if event-block is gold ore:
             set {_smelted} to gold ingot
+            set {_fortune-ok} to true
         else if event-block is deepslate gold ore:
             set {_smelted} to gold ingot
+            set {_fortune-ok} to true
         else if event-block is nether gold ore:
             set {_smelted} to gold ingot
         else if event-block is copper ore:
             set {_smelted} to copper ingot
+            set {_fortune-ok} to true
+            # Медная руда в ванили даёт 2–5 сырой меди, а не одну.
+            set {_amount} to random integer between 2 and 5
         else if event-block is deepslate copper ore:
             set {_smelted} to copper ingot
+            set {_fortune-ok} to true
+            set {_amount} to random integer between 2 and 5
         else if event-block is ancient debris:
             set {_smelted} to netherite scrap
 
         if {_smelted} is set:
+            # Удача работает как у обычной руды: множитель (случайно 0..Удача+1) - 1.
+            if {_fortune-ok} is true:
+                set {_fortune} to level of fortune of player's tool
+                if {_fortune} is greater than 0:
+                    set {_bonus} to (random integer between 0 and ({_fortune} + 1)) - 1
+                    if {_bonus} is greater than 0:
+                        set {_amount} to {_amount} * ({_bonus} + 1)
             cancel drops of items
-            give {_smelted} to player
+            give {_amount} of {_smelted} to player

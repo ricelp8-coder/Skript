@@ -7,6 +7,8 @@
 
 options:
     pvp-duration: 10 seconds
+    # Только для текста в Action Bar (Skript выводит timespan по-английски).
+    pvp-duration-text: 10 секунд
     pvp-bar-prefix: <red><bold>⚔ PvP <dark_gray>• <gray>
 
 # Личные сообщения намеренно разрешены во время PvP.
@@ -37,10 +39,13 @@ function pvpStopGliding(p: player):
 
 # Связи противников нужны, чтобы смерть любого из участников сразу завершала
 # бой у обоих, а не оставляла старый PvP-таймер висеть до конца 10 секунд.
+function pvpClearLinks(uuid: text):
+    loop {pvp.opponents::%{_uuid}%::*}:
+        delete {pvp.opponents::%loop-index%::%{_uuid}%}
+    delete {pvp.opponents::%{_uuid}%::*}
+
 function pvpRemoveOpponentLinks(p: player):
-    loop {pvp.opponents::%uuid of {_p}%::*}:
-        delete {pvp.opponents::%loop-index%::%uuid of {_p}%}
-    delete {pvp.opponents::%uuid of {_p}%::*}
+    pvpClearLinks("%uuid of {_p}%")
 
 function pvpEndAfterDeath(p: player):
     set {_dead-uuid} to uuid of {_p}
@@ -71,8 +76,8 @@ function pvpStart(first: player, second: player):
     pvpStopGliding({_first})
     pvpStopGliding({_second})
 
-    send action bar "{@pvp-bar-prefix}Режим боя активирован на <white>{@pvp-duration}<gray>. Команды, элитры и хорусы заблокированы." to {_first}
-    send action bar "{@pvp-bar-prefix}Режим боя активирован на <white>{@pvp-duration}<gray>. Команды, элитры и хорусы заблокированы." to {_second}
+    send action bar "{@pvp-bar-prefix}Режим боя активирован на <white>{@pvp-duration-text}<gray>. Команды, элитры и хорусы заблокированы." to {_first}
+    send action bar "{@pvp-bar-prefix}Режим боя активирован на <white>{@pvp-duration-text}<gray>. Команды, элитры и хорусы заблокированы." to {_second}
 
 function pvpShowBar(p: player):
     set {_until} to {pvp.until::%uuid of {_p}%}
@@ -156,11 +161,8 @@ every 1 minute:
     loop {pvp.until::*}:
         if loop-value is in the past:
             set {_expired-uuid} to loop-index
-            loop {pvp.opponents::%{_expired-uuid}%::*}:
-                # Вложенный loop: индекс второго цикла — loop-index-2.
-                set {_linked-uuid} to loop-index-2
-                delete {pvp.opponents::%{_linked-uuid}%::%{_expired-uuid}%}
-            delete {pvp.opponents::%{_expired-uuid}%::*}
+            # Без вложенного loop: логика чистки вынесена в функцию.
+            pvpClearLinks({_expired-uuid})
             delete {pvp.until::%{_expired-uuid}%}
 
 # Смерть завершает PvP сразу у погибшего и у его противника: неважно,

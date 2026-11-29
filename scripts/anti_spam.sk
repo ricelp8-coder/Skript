@@ -7,6 +7,8 @@ options:
     antispam-prefix: <dark_gray>[<red>Антиспам<dark_gray>] <reset>
     burst-window: 8 seconds
     duplicate-window: 45 seconds
+    # Если с прошлого мута прошло больше этого времени, счётчик нарушений обнуляется.
+    strike-memory: 2 hours
 
 # Превращает «Куплю алмазы!!!», «куплю-алмазы» и «КУПЛЮ АЛМАЗЫ 123»
 # в близкий отпечаток. Это ловит обход повторов через знаки, регистр и цифры.
@@ -38,6 +40,14 @@ function antiSpamAddHeat(p: player, amount: number):
     add {_amount} to {antispam.heat::%uuid of {_p}%}
 
 function antiSpamMute(p: player):
+    # Без этого счётчик рос вечно и через пару мутов за месяцы игрок навсегда
+    # получал 30 минут за любую мелочь.
+    set {_last-mute} to {antispam.last-mute-at::%uuid of {_p}%}
+    if {_last-mute} is set:
+        if difference between now and {_last-mute} is greater than {@strike-memory}:
+            delete {antispam.strikes::%uuid of {_p}%}
+    set {antispam.last-mute-at::%uuid of {_p}%} to now
+
     add 1 to {antispam.strikes::%uuid of {_p}%}
     set {_strikes} to {antispam.strikes::%uuid of {_p}%}
 
@@ -91,10 +101,13 @@ on chat with priority highest:
     # Повтор с изменёнными цифрами, пробелами или знаками считается тем же флудом.
     set {_last-fingerprint} to {antispam.last-fingerprint::%uuid of player%}
     set {_last-time} to {antispam.last-message-at::%uuid of player%}
-    if {_last-fingerprint} is {_fingerprint}:
-        if {_last-time} is set:
-            if difference between {_now} and {_last-time} is less than {@duplicate-window}:
-                antiSpamAddHeat(player, 4)
+    # Сообщения из одних цифр/знаков («1», «123», «?») дают пустой отпечаток —
+    # их нельзя считать «одинаковыми», иначе «64», «32», «16» в торговле = флуд.
+    if {_fingerprint} is not "":
+        if {_last-fingerprint} is {_fingerprint}:
+            if {_last-time} is set:
+                if difference between {_now} and {_last-time} is less than {@duplicate-window}:
+                    antiSpamAddHeat(player, 4)
 
     # Ссылки и чрезмерно длинные строки сами по себе не мутят, но заметно
     # повышают «тепло» при комбинации с повтором или скоростью сообщений.

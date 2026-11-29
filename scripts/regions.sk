@@ -284,11 +284,18 @@ on right click:
     if player is not op:
         if clicked block is set:
             if rgIsProtectedBlock(clicked block) is true:
+                # Проверяем обе руки: предмет во второй руке раньше обходил защиту.
                 if player's tool is flint and steel:
+                    cancel event
+                else if player's offhand tool is flint and steel:
                     cancel event
                 else if player's tool is bone meal:
                     cancel event
+                else if player's offhand tool is bone meal:
+                    cancel event
                 else if player's tool is an end crystal:
+                    cancel event
+                else if player's offhand tool is an end crystal:
                     cancel event
 
 # -----------------------------------------------------------------------------
