@@ -327,8 +327,9 @@ function openArmorEnchantMenu(p: player):
     add "<dark_gray>Легендарная редкость — незеритовый предмет." to lore of {_elemental}
     add "<gray>Пока ботинки надеты, дают бесконечные" to lore of {_elemental}
     add "<gray>Огнестойкость и Подводное дыхание." to lore of {_elemental}
-    add "<gray>Позволяет ходить по лаве: она на время" to lore of {_elemental}
-    add "<gray>превращается в камень (если не красться)." to lore of {_elemental}
+    add "<gray>Ходьба по лаве: плита камня едет за тобой," to lore of {_elemental}
+    add "<gray>работает и в прыжках. Падение на лаву без урона." to lore of {_elemental}
+    add "<gray>Shift — отключает превращение лавы." to lore of {_elemental}
     add "<dark_gray>Цена: <aqua>{@elemental-cost} уровней" to lore of {_elemental}
     add "<green>Нажми, держа ботинки в основной руке." to lore of {_elemental}
     set slot 16 of {_menu} to {_elemental}
@@ -830,36 +831,86 @@ on leggings change:
 
 # -----------------------------------------------------------------------------
 # СТИХИЯ — легендарные ботинки: бесконечные Огнестойкость и Подводное дыхание,
-# плюс «лавоход»: источники лавы под ногами (радиус ~2 блока) на время становятся камнем.
+# плюс «лавоход»: плита камня под ногами едет за игроком, в том числе при прыжках и падении (урона от падения нет).
 # Эффекты существуют только пока ботинки надеты и сразу снимаются при их смене.
 # -----------------------------------------------------------------------------
 options:
-    lava-walk-seconds: 4
+    lava-walk-ticks: 12
 
+function ceLavaKey(b: block) :: text:
+    return "%location of {_b}%"
+
+function ceLavaSource(b: block) :: boolean:
+    if "%type of {_b}%" is "lava":
+        if "%block data of {_b}%" contains "level=0":
+            return true
+    return false
+
+# Камень нельзя ставить в блок, где стоит чьё-то тело (ноги или голова).
+function ceLavaBlocked(b: block, p: player) :: boolean:
+    set {_k} to ceLavaKey({_b})
+    loop all living entities in radius 2 around {_b}:
+        if loop-entity is not {_p}:
+            set {_f} to block at location of loop-entity
+            if ceLavaKey({_f}) is {_k}:
+                return true
+            if ceLavaKey(block above {_f}) is {_k}:
+                return true
+    return false
+
+function ceLavaPlace(b: block):
+    set {_k} to ceLavaKey({_b})
+    set {_loc} to location of {_b}
+    set block at {_loc} to stone
+    set {ce.lava::%{_k}%} to {_loc}
+    set {ce.lava-exp::%{_k}%} to {@lava-walk-ticks} ticks from now
+
+# Плита едет за игроком: она строится на поверхности лавы под ногами (до 8 блоков вниз,
+# чтобы прыжки и падения тоже работали), а позади быстро тает.
 function ceLavaWalk(p: player):
-    set {_c} to location({_p}'s x-coordinate, ({_p}'s y-coordinate) - 1, {_p}'s z-coordinate, world of {_p})
-    loop blocks in radius 3 around {_c}:
-        if y-coordinate of loop-block is y-coordinate of block at {_c}:
-            set {_k} to "%location of loop-block%"
+    # Провалился в источник лавы (быстрое падение): заменяем его камнем и поднимаем на блок.
+    set {_feet} to block at location of {_p}
+    if ceLavaSource({_feet}) is true:
+        set {_h1} to block above {_feet}
+        set {_h2} to block above {_h1}
+        if {_h1} is air:
+            if {_h2} is air:
+                if rgCanModifyBlock({_p}, {_feet}) is true:
+                    if ceLavaBlocked({_feet}, {_p}) is false:
+                        ceLavaPlace({_feet})
+                        set {_l} to location of {_p}
+                        set y-coordinate of {_l} to (y-coordinate of {_feet}) + 0.5
+                        teleport {_p} to {_l}
+    set {_x} to x-coordinate of {_p}
+    set {_y} to y-coordinate of {_p}
+    set {_z} to z-coordinate of {_p}
+    loop 8 times:
+        set {_s} to block at location({_x}, {_y} - loop-number, {_z}, world of {_p})
+        if {_s} is not air:
+            exit loop
+    if {_s} is air:
+        stop
+    set {_sy} to y-coordinate of {_s}
+    loop blocks in radius 2 around {_s}:
+        if y-coordinate of loop-block is {_sy}:
             if loop-block is stone:
-                # уже наш камень — продлеваем, чтобы не таял под ногами
+                # свой камень — продлеваем
+                set {_k} to ceLavaKey(loop-block)
                 if {ce.lava::%{_k}%} is set:
-                    set {ce.lava-exp::%{_k}%} to 4 seconds from now
-            else if "%type of loop-block%" is "lava":
-                if "%block data of loop-block%" contains "level=0":
-                    if type of block above loop-block is air:
-                        if rgCanModifyBlock({_p}, loop-block) is true:
-                            set loop-block to stone
-                            set {ce.lava::%{_k}%} to location of loop-block
-                            set {ce.lava-exp::%{_k}%} to {@lava-walk-seconds} seconds from now
+                    set {ce.lava-exp::%{_k}%} to {@lava-walk-ticks} ticks from now
+            else if ceLavaSource(loop-block) is true:
+                if block above loop-block is air:
+                    if rgCanModifyBlock({_p}, loop-block) is true:
+                        if ceLavaBlocked(loop-block, {_p}) is false:
+                            ceLavaPlace(loop-block)
 
-every 5 ticks:
+every tick:
     loop all players:
         if text data tag "{@enchant-tag}" of boots of loop-player is "firewalker":
             if loop-player is not sneaking:
                 ceLavaWalk(loop-player)
 
-every 10 ticks:
+every 4 ticks:
     loop {ce.lava::*}:
         set {_k} to loop-index
         set {_exp} to {ce.lava-exp::%{_k}%}
@@ -871,6 +922,25 @@ every 10 ticks:
                 set block at loop-value to ("lava" parsed as itemtype)
             delete {ce.lava::%{_k}%}
             delete {ce.lava-exp::%{_k}%}
+
+# Платформу нельзя ломать (иначе из неё можно было бы фармить булыжник).
+on break:
+    set {_k} to ceLavaKey(event-block)
+    if {ce.lava::%{_k}%} is set:
+        cancel event
+
+# Владелец Стихии не получает урон от падения на лаву и на свою плиту.
+on damage of player:
+    if damage cause is fall:
+        if text data tag "{@enchant-tag}" of boots of victim is "firewalker":
+            set {_b} to block at location(x-coordinate of victim, (y-coordinate of victim) - 0.5, z-coordinate of victim, world of victim)
+            set {_k} to ceLavaKey({_b})
+            if {ce.lava::%{_k}%} is set:
+                cancel event
+            else if ceLavaSource({_b}) is true:
+                cancel event
+            else if ceLavaSource(block at location of victim) is true:
+                cancel event
 
 every 10 ticks:
     loop all players:

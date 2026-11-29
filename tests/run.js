@@ -225,10 +225,17 @@ async function main() {
     cmd('item replace entity Alpha armor.feet from entity Alpha weapon.mainhand'); await sleep(300)
     cmd('fill 77 -61 80 82 -61 83 lava'); cmd('tp Alpha 76.5 -60 81.5'); await sleep(1500)
     const at = (x, y, z) => A.blockAt(new Vec3(x, y, z)).name
-    ok(at(78, -61, 81) === 'stone', 'лава рядом не стала камнем: ' + at(78, -61, 81))
+    ok(at(77, -61, 81) === 'stone', 'лава рядом не стала камнем: ' + at(77, -61, 81))
     ok(at(82, -61, 81) === 'lava', 'далёкая лава изменилась: ' + at(80, -61, 81))
-    cmd('tp Alpha 60.5 -60 40.5'); await sleep(7000)
-    ok(at(78, -61, 81) === 'lava', 'камень не вернулся в лаву: ' + at(78, -61, 81))
+    cmd('tp Alpha 60.5 -60 40.5'); await sleep(2500)
+    ok(at(77, -61, 81) === 'lava', 'камень не вернулся в лаву: ' + at(77, -61, 81))
+    // падение с высоты на лаву: платформа под ногами, урона нет
+    cmd('effect give Alpha instant_health 1 10 true'); await sleep(500)
+    const hp0 = A.health
+    cmd('tp Alpha 80.5 -50 81.5'); await sleep(3000)
+    ok(A.health >= hp0, `урон от падения на лаву: ${hp0} -> ${A.health}`)
+    ok(at(80, -61, 81) === 'stone', 'под приземлившимся нет плиты: ' + at(80, -61, 81))
+    ok(Math.abs(A.entity.position.y - (-60)) < 0.3, 'Alpha не стоит на плите: y=' + A.entity.position.y)
   })
 
   console.log('\n== Детонатор')

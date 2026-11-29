@@ -9,7 +9,7 @@ Graphify не понимает .sk, поэтому этот индексатор
     bash tools/skmap.sh            # карта по scripts/ -> graphify-out/
 
 Узлы:  file, function, command, handler (on …/every …), event, option, variable
-Рёбра: contains, calls, handles, uses_option, reads_var, writes_var, executes
+Рёбра: contains, calls, reads_var, writes_var, executes (event/options не узлы: событие лежит в атрибуте handler.event)
 Плюс отчёт-аудит graphify-out/SKRIPT_AUDIT.md (мёртвые функции, переменные,
 которые только пишутся/только читаются, неиспользуемые options).
 """
@@ -117,9 +117,8 @@ def parse_file(m: Map, path: Path) -> None:
             for (bl, body) in b["body"]:
                 mo = re.match(r"^\s{4}([\w\-]+):\s*(.*)$", body)
                 if mo:
-                    oid = m.node(nid("opt", fname, mo.group(1)), f"{{@{mo.group(1)}}}", rel, bl, "option", value=mo.group(2))
-                    m.opt_defs[nid(fname, mo.group(1))] = oid
-                    m.edge(fid, oid, "contains", rel, line=bl)
+                    # options в граф не попадают (это константы, а не структура): только для аудита
+                    m.opt_defs[nid(fname, mo.group(1))] = nid("opt", fname, mo.group(1))
             continue
         mo = RE_FUNC.match(head)
         if mo:
@@ -142,14 +141,11 @@ def parse_file(m: Map, path: Path) -> None:
         elif RE_ON.match(head):
             ev = RE_PRIORITY.sub("", RE_ON.match(head).group(1))
             sid = m.node(nid("on", fname, str(ln)), f"on {ev} [{fname}:{ln}]", rel, ln, "handler", doc=doc,
-                         priority=(re.search(r"priority\s+(\w+)", head) or [None, "normal"])[1])
-            eid = m.node(nid("event", ev), f"event: {ev}", rel, None, "event")
-            m.edge(sid, eid, "handles", rel, line=ln)
+                         event=ev, priority=(re.search(r"priority\s+(\w+)", head) or [None, "normal"])[1])
         elif RE_EVERY.match(head):
             ev = RE_EVERY.match(head).group(1)
-            sid = m.node(nid("every", fname, str(ln)), f"every {ev} [{fname}:{ln}]", rel, ln, "handler", doc=doc)
-            eid = m.node(nid("event", "every " + ev), f"timer: every {ev}", rel, None, "event")
-            m.edge(sid, eid, "handles", rel, line=ln)
+            sid = m.node(nid("every", fname, str(ln)), f"every {ev} [{fname}:{ln}]", rel, ln, "handler", doc=doc,
+                         event=f"every {ev}")
         else:
             continue
         m.edge(fid, sid, "contains", rel, line=ln)
@@ -161,7 +157,6 @@ def parse_file(m: Map, path: Path) -> None:
                 m.pending_calls.append((sid, name, rel, bl))
             for opt in RE_OPT_USE.findall(code):
                 key = nid(fname, opt)
-                m.edge(sid, nid("opt", fname, opt), "uses_option", rel, line=bl)
                 m.opt_used.add(key)
             wt = RE_WRITE_TARGET.match(code)
             wpos = None
@@ -192,31 +187,33 @@ def resolve(m: Map) -> None:
 
 
 def audit(m: Map) -> str:
-    L = ["# Skript audit", "", "Автоматически из `tools/skmap.py` — это подсказки, а не приговор.", ""]
-    dead = sorted(n for n in m.fn_defs if n not in m.fn_called)
-    L += ["## Функции, которые нигде не вызываются", ""] + ([f"- `{n}` ({m.nodes[m.fn_defs[n]]['source_file']}:{m.nodes[m.fn_defs[n]]['source_location'][1:]})" for n in dead] or ["- нет"]) + [""]
-    wo = sorted(v for v in m.var_w if v not in m.var_r)
-    ro = sorted(v for v in m.var_r if v not in m.var_w)
-    L += ["## Переменные, которые только пишутся (никто не читает)", ""] + ([f"- `{{{v}}}`" for v in wo] or ["- нет"]) + [""]
-    L += ["## Переменные, которые только читаются (никто не пишет) — частая причина опечаток", ""] + ([f"- `{{{v}}}`" for v in ro] or ["- нет"]) + [""]
-    unused = sorted(k for k in m.opt_defs if k not in m.opt_used)
-    L += ["## Options, которые не используются", ""] + ([f"- `{k.replace(':', ' → ')}`" for k in unused] or ["- нет"]) + [""]
-    # переменные, общие для нескольких файлов — скрытая связность между скриптами
-    L += ["## Переменные, которыми пользуются несколько файлов", ""]
+    L = ["# Skript audit", "", "Автоматически из `tools/skmap.py`: подсказки, не приговор. Пустые разделы не выводятся.", ""]
+
+    def section(title: str, items: list[str]) -> None:
+        if items:
+            L.extend([f"## {title}", ""] + [f"- {i}" for i in items] + [""])
+
+    section("Функции, которые нигде не вызываются",
+            [f"`{n}` ({m.nodes[m.fn_defs[n]]['source_file']}:{m.nodes[m.fn_defs[n]]['source_location'][1:]})"
+             for n in sorted(m.fn_defs) if n not in m.fn_called])
+    section("Переменные, которые только пишутся (никто не читает)",
+            [f"`{{{v}}}`" for v in sorted(m.var_w) if v not in m.var_r])
+    section("Переменные, которые только читаются (никто не пишет): частая причина опечаток",
+            [f"`{{{v}}}`" for v in sorted(m.var_r) if v not in m.var_w])
+    section("Options, которые не используются",
+            [f"`{k.replace(':', ' -> ')}`" for k in sorted(m.opt_defs) if k not in m.opt_used])
     byfile: dict[str, set] = defaultdict(set)
     for (s, d, r), e in m.edges.items():
         if r in ("reads_var", "writes_var"):
             byfile[d].add(m.nodes[s]["source_file"].split("/")[-1])
-    shared = sorted((v, f) for v, f in byfile.items() if len(f) > 1)
-    L += [f"- `{m.nodes[v]['label']}`: {', '.join(sorted(f))}" for v, f in shared] or ["- нет"]
-    L += ["", "## Обработчики по событиям (порядок = алфавитный порядок файлов при загрузке Skript)", ""]
+    section("Переменные, которыми пользуются несколько файлов (скрытая связность)",
+            [f"`{m.nodes[v]['label']}`: {', '.join(sorted(f))}" for v, f in sorted(byfile.items()) if len(f) > 1])
     ev: dict[str, list] = defaultdict(list)
-    for (s, d, r), e in m.edges.items():
-        if r == "handles":
-            ev[m.nodes[d]["label"]].append(m.nodes[s]["label"])
-    for k in sorted(ev):
-        if len(ev[k]) > 1:
-            L.append(f"- **{k}**: " + "; ".join(sorted(ev[k], key=lambda x: x.split('[')[-1])))
+    for n in m.nodes.values():
+        if n["kind"] == "handler":
+            ev[n["event"]].append(n["label"])
+    section("Несколько обработчиков одного события (порядок = алфавит файлов при загрузке)",
+            [f"**{k}**: " + "; ".join(sorted(ev[k], key=lambda x: x.split('[')[-1])) for k in sorted(ev) if len(ev[k]) > 1])
     return "\n".join(L) + "\n"
 
 
@@ -267,6 +264,14 @@ def main() -> int:
                     ("links", lambda x: (str(x.get("source")), str(x.get("target")), str(x.get("relation"))))):
         if isinstance(gj.get(key), list):
             gj[key].sort(key=kf)
+    for n in gj.get("nodes", []):
+        for k in ("doc", "norm_label", "priority"):
+            if n.get(k) in ("", "normal"):
+                n.pop(k, None)
+    for l in gj.get("links", []):
+        for k in ("confidence_score", "source_file", "confidence"):
+            l.pop(k, None)
+    gj.pop("hyperedges", None) if not gj.get("hyperedges") else None
     gj.pop("built_at_commit", None)  # меняется с каждым коммитом -> вечный diff
     if isinstance(gj.get("graph"), dict):
         gj["graph"].pop("built_at_commit", None)
@@ -274,6 +279,11 @@ def main() -> int:
     detection = {"total_files": len(files), "total_words": sum(len(f.read_text(encoding="utf-8").split()) for f in files)}
     report = generate(G, communities, cohesion, labels, gods, surprises, detection,
                       {"input": 0, "output": 0}, str(ROOT), suggested_questions=questions)
+    # убираем служебный шум: проверка корпуса, статистика извлечения, пустые разделы
+    report = re.sub(r"## Corpus Check\n.*?(?=\n## )", "", report, flags=re.S)
+    report = re.sub(r"- Extraction:[^\n]*\n- Token cost:[^\n]*\n", "", report)
+    report = re.sub(r"## Import Cycles\n.*?(?=\n## |\Z)", "", report, flags=re.S)
+    report = re.sub(r"\n{3,}", "\n\n", report)
     (OUT / "GRAPH_REPORT.md").write_text(report, encoding="utf-8")
     print(f"skmap: {G.number_of_nodes()} узлов, {G.number_of_edges()} рёбер, {len(communities)} сообществ -> {OUT.relative_to(ROOT)}/")
     return 0
