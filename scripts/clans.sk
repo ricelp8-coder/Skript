@@ -97,6 +97,16 @@ command /clan [<text>] [<text>] [<text>]:
             send "&6/clan info [ID] &7- Информация о клане"
             stop
 
+        # Skript 2.17 разбирает не последние аргументы через Brigadier word(): слова с
+        # & < > ! и кириллицей (первое слово) не попадают в arg-2, а целиком уходят в
+        # «жадный» последний аргумент arg-3. Склеиваем обратно в {_a2}/{_a3}.
+        set {_a2} to arg-2
+        set {_a3} to arg-3
+        if {_a2} is not set:
+            if {_a3} is set:
+                set {_a2} to {_a3}
+                delete {_a3}
+
         set {_cmd} to arg-1
         set {_cmd} to lowercase {_cmd}
 
@@ -114,13 +124,13 @@ command /clan [<text>] [<text>] [<text>]:
             if {player_clan::%player's uuid%} is set:
                 send "{@p} &cВы уже состоите в клане!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cВведите название клана! (Пример: /clan create &cMyClan)"
                 stop
             
-            set {_raw_name} to arg-2
-            if arg-3 is set:
-                set {_raw_name} to "%{_raw_name}% %arg-3%"
+            set {_raw_name} to {_a2}
+            if {_a3} is set:
+                set {_raw_name} to "%{_raw_name}% %{_a3}%"
 
             # Отображаемое имя может состоять из нескольких слов, а ID всегда
             # безопасный: без пробелов, цветов и форматирования.
@@ -191,11 +201,11 @@ command /clan [<text>] [<text>] [<text>]:
                 send "&cУ вас нет прав для использования этой команды!"
                 stop
                 
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите ID клана для удаления! (Например: /clan destroy myclan)"
                 stop
                 
-            set {_id} to lowercase uncolored arg-2
+            set {_id} to lowercase uncolored {_a2}
             
             if {clan_exists::%{_id}%} is not set:
                 send "{@p} &cКлан с таким ID не существует!"
@@ -248,11 +258,11 @@ command /clan [<text>] [<text>] [<text>]:
                 send "{@p} &cТолько владелец или старейшина могут приглашать!"
                 stop
                 
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите ник игрока!"
                 stop
                 
-            set {_target} to arg-2 parsed as player
+            set {_target} to {_a2} parsed as player
             if {_target} is not online:
                 send "{@p} &cИгрок не найден или оффлайн."
                 stop
@@ -271,11 +281,11 @@ command /clan [<text>] [<text>] [<text>]:
             if {player_clan::%player's uuid%} is set:
                 send "{@p} &cВы уже состоите в клане!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cВведите ID (название) клана!"
                 stop
                 
-            set {_id} to lowercase uncolored arg-2
+            set {_id} to lowercase uncolored {_a2}
             if {clan_invite::%player's uuid%} is not {_id}:
                 send "{@p} &cУ вас нет приглашения от этого клана!"
                 stop
@@ -348,11 +358,11 @@ command /clan [<text>] [<text>] [<text>]:
             if {player_clan::%player's uuid%} is set:
                 send "{@p} &cВы уже состоите в клане!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите название (ID) клана!"
                 stop
                 
-            set {_id} to lowercase uncolored arg-2
+            set {_id} to lowercase uncolored {_a2}
             if {clan_exists::%{_id}%} is not set:
                 send "{@p} &cКлан не найден!"
                 stop
@@ -389,11 +399,11 @@ command /clan [<text>] [<text>] [<text>]:
                 send "{@p} &cТолько владелец или старейшина могут принимать заявки!"
                 stop
                 
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите ник игрока!"
                 stop
                 
-            set {_target} to arg-2 parsed as player
+            set {_target} to {_a2} parsed as player
             if {_target} is not online:
                 send "{@p} &cИгрок должен быть в сети для принятия!"
                 stop
@@ -451,13 +461,13 @@ command /clan [<text>] [<text>] [<text>]:
                 send "{@p} &cНет прав для исключения!"
                 stop
                 
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите ник!"
                 stop
                 
             # Безопасный поиск игрока именно в клане (защита от багов UUID)
             set {_target_uuid} to ""
-            set {_arg_lower} to lowercase arg-2
+            set {_arg_lower} to lowercase {_a2}
             loop {clan_members::%{_clan}%::*}:
                 set {_m_uuid} to loop-value
                 set {_m_name} to {clan_player_name::%{_m_uuid}%}
@@ -468,7 +478,7 @@ command /clan [<text>] [<text>] [<text>]:
                     stop loop
                     
             if {_target_uuid} is "":
-                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                send "{@p} &cИгрок &e%{_a2}% &cне найден в вашем клане!"
                 stop
                 
             if {_target_uuid} is player's uuid:
@@ -508,14 +518,14 @@ command /clan [<text>] [<text>] [<text>]:
             loop {clan_members::%{_clan}%::*}:
                 set {_mem} to loop-value parsed as offline player
                 if {_mem} is online:
-                    send "{@p} &cИгрок &b%arg-2% &cбыл исключен из клана." to {_mem}
+                    send "{@p} &cИгрок &b%{_a2}% &cбыл исключен из клана." to {_mem}
             stop
 
         if {_cmd} is "info":
-            if arg-2 is set:
-                set {_target_clan} to lowercase uncolored arg-2
+            if {_a2} is set:
+                set {_target_clan} to lowercase uncolored {_a2}
                 if {clan_exists::%{_target_clan}%} is not set:
-                    send "{@p} &cКлан &e%arg-2% &cне найден!"
+                    send "{@p} &cКлан &e%{_a2}% &cне найден!"
                     stop
                 set {_clan} to {_target_clan}
             else:
@@ -572,13 +582,13 @@ command /clan [<text>] [<text>] [<text>]:
             if {_clan} is not set:
                 send "{@p} &cВы не в клане!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cНапишите сообщение: /clan msg <текст>"
                 stop
                 
-            set {_msg} to arg-2
-            if arg-3 is set:
-                set {_msg} to "%{_msg}% %arg-3%"
+            set {_msg} to {_a2}
+            if {_a3} is set:
+                set {_msg} to "%{_msg}% %{_a3}%"
             # Не даём цветами/форматированием подделывать системные сообщения.
             set {_msg} to uncolored {_msg}
                 
@@ -640,13 +650,13 @@ command /clan [<text>] [<text>] [<text>]:
             if {clan_leader::%{_clan}%} is not player's uuid:
                 send "{@p} &cТолько владелец может передать права!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите ник игрока!"
                 stop
                 
             # Безопасный поиск игрока в клане
             set {_target_uuid} to ""
-            set {_arg_lower} to lowercase arg-2
+            set {_arg_lower} to lowercase {_a2}
             loop {clan_members::%{_clan}%::*}:
                 set {_m_uuid} to loop-value
                 set {_m_name} to {clan_player_name::%{_m_uuid}%}
@@ -657,7 +667,7 @@ command /clan [<text>] [<text>] [<text>]:
                     stop loop
                     
             if {_target_uuid} is "":
-                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                send "{@p} &cИгрок &e%{_a2}% &cне найден в вашем клане!"
                 stop
                 
             if {_target_uuid} is player's uuid:
@@ -670,7 +680,7 @@ command /clan [<text>] [<text>] [<text>]:
             loop {clan_members::%{_clan}%::*}:
                 set {_mem} to loop-value parsed as offline player
                 if {_mem} is online:
-                    send "{@p} &b%arg-2% &aстал новым владельцем клана!" to {_mem}
+                    send "{@p} &b%{_a2}% &aстал новым владельцем клана!" to {_mem}
             stop
 
         if {_cmd} is "setelder":
@@ -681,13 +691,13 @@ command /clan [<text>] [<text>] [<text>]:
             if {clan_leader::%{_clan}%} is not player's uuid:
                 send "{@p} &cТолько владелец может назначать старейшин!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите ник игрока!"
                 stop
                 
             # Безопасный поиск игрока в клане
             set {_target_uuid} to ""
-            set {_arg_lower} to lowercase arg-2
+            set {_arg_lower} to lowercase {_a2}
             loop {clan_members::%{_clan}%::*}:
                 set {_m_uuid} to loop-value
                 set {_m_name} to {clan_player_name::%{_m_uuid}%}
@@ -698,7 +708,7 @@ command /clan [<text>] [<text>] [<text>]:
                     stop loop
                     
             if {_target_uuid} is "":
-                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                send "{@p} &cИгрок &e%{_a2}% &cне найден в вашем клане!"
                 stop
                 
             if {_target_uuid} is player's uuid:
@@ -713,7 +723,7 @@ command /clan [<text>] [<text>] [<text>]:
             loop {clan_members::%{_clan}%::*}:
                 set {_mem} to loop-value parsed as offline player
                 if {_mem} is online:
-                    send "{@p} &b%arg-2% &aназначен старейшиной!" to {_mem}
+                    send "{@p} &b%{_a2}% &aназначен старейшиной!" to {_mem}
             stop
 
         if {_cmd} is "delelder":
@@ -724,13 +734,13 @@ command /clan [<text>] [<text>] [<text>]:
             if {clan_leader::%{_clan}%} is not player's uuid:
                 send "{@p} &cТолько владелец может разжаловать старейшин!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cУкажите ник игрока!"
                 stop
                 
             # Безопасный поиск игрока в клане
             set {_target_uuid} to ""
-            set {_arg_lower} to lowercase arg-2
+            set {_arg_lower} to lowercase {_a2}
             loop {clan_members::%{_clan}%::*}:
                 set {_m_uuid} to loop-value
                 set {_m_name} to {clan_player_name::%{_m_uuid}%}
@@ -741,7 +751,7 @@ command /clan [<text>] [<text>] [<text>]:
                     stop loop
                     
             if {_target_uuid} is "":
-                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                send "{@p} &cИгрок &e%{_a2}% &cне найден в вашем клане!"
                 stop
                 
             if {clan_elders::%{_clan}%::*} does not contain {_target_uuid}:
@@ -752,7 +762,7 @@ command /clan [<text>] [<text>] [<text>]:
             loop {clan_members::%{_clan}%::*}:
                 set {_mem} to loop-value parsed as offline player
                 if {_mem} is online:
-                    send "{@p} &c%arg-2% &eразжалован с поста старейшины." to {_mem}
+                    send "{@p} &c%{_a2}% &eразжалован с поста старейшины." to {_mem}
             stop
 
         if {_cmd} is "rename":
@@ -763,13 +773,13 @@ command /clan [<text>] [<text>] [<text>]:
             if {clan_leader::%{_old_id}%} is not player's uuid:
                 send "{@p} &cТолько владелец может менять название!"
                 stop
-            if arg-2 is not set:
+            if {_a2} is not set:
                 send "{@p} &cВведите новое название (можно с цветами)!"
                 stop
                 
-            set {_raw_name} to arg-2
-            if arg-3 is set:
-                set {_raw_name} to "%{_raw_name}% %arg-3%"
+            set {_raw_name} to {_a2}
+            if {_a3} is set:
+                set {_raw_name} to "%{_raw_name}% %{_a3}%"
 
             set {_new_id} to clanNameToId({_raw_name})
             if {_new_id} is "":
@@ -857,11 +867,11 @@ command /clan [<text>] [<text>] [<text>]:
 
         if {_cmd} is "list":
             set {_page} to 1
-            if arg-2 is set:
-                if arg-2 doesn't match "^[0-9]+$":
+            if {_a2} is set:
+                if {_a2} doesn't match "^[0-9]+$":
                     send "{@p} &cСтраница должна быть положительным числом."
                     stop
-                set {_page} to arg-2 parsed as number
+                set {_page} to {_a2} parsed as number
                 if {_page} is less than 1:
                     send "{@p} &cСтраница должна быть не меньше 1."
                     stop

@@ -1,0 +1,310 @@
+// Интеграционные тесты скриптов из ../scripts на живом Paper + Skript.
+// Запуск: npm i && npm run setup && npm test
+// Поднимает сервер в ./server, подключает двух ботов (Alpha — OP, Bravo — обычный игрок)
+// и прогоняет сценарии. Проверяются реальные сообщения, окна, блоки и здоровье.
+const { spawn } = require('child_process')
+const fs = require('fs')
+const path = require('path')
+const mineflayer = require('mineflayer')
+const { Vec3 } = require('vec3')
+
+const ROOT = __dirname
+const SRV = path.join(ROOT, 'server')
+const SCRIPTS = path.join(ROOT, '..', 'scripts')
+const PORT = 25598
+const VERSION = process.env.MC_VERSION || '1.21.11'
+
+const sleep = ms => new Promise(r => setTimeout(r, ms))
+const strip = s => String(s).replace(/§./g, '')
+
+// ---------------------------------------------------------------- сервер
+let srv
+const srvLog = []
+function startServer() {
+  if (!fs.existsSync(path.join(SRV, 'paper.jar'))) throw new Error('нет tests/server/paper.jar — запусти npm run setup')
+  fs.rmSync(path.join(SRV, 'world'), { recursive: true, force: true })
+  fs.rmSync(path.join(SRV, 'world_nether'), { recursive: true, force: true })
+  fs.rmSync(path.join(SRV, 'world_the_end'), { recursive: true, force: true })
+  fs.rmSync(path.join(SRV, 'plugins', 'Skript', 'variables.csv'), { force: true })
+  const sdir = path.join(SRV, 'plugins', 'Skript', 'scripts')
+  fs.mkdirSync(sdir, { recursive: true })
+  for (const f of fs.readdirSync(sdir)) if (f.endsWith('.sk')) fs.rmSync(path.join(sdir, f))
+  for (const f of fs.readdirSync(SCRIPTS)) if (f.endsWith('.sk')) fs.copyFileSync(path.join(SCRIPTS, f), path.join(sdir, f))
+  if (process.env.EXTRA_SK) fs.copyFileSync(process.env.EXTRA_SK, path.join(sdir, path.basename(process.env.EXTRA_SK)))
+  fs.writeFileSync(path.join(SRV, 'server.properties'), [
+    'online-mode=false', 'enforce-secure-profile=false', `server-port=${PORT}`,
+    'level-type=minecraft\\:flat', 'generate-structures=false', 'spawn-protection=0',
+    'spawn-monsters=false', 'spawn-animals=false', 'difficulty=peaceful', 'gamemode=survival',
+    'view-distance=6', 'max-tick-time=-1'
+  ].join('\n') + '\n')
+  srv = spawn('java', ['-Xmx2G', '-jar', 'paper.jar', '--nogui'], { cwd: SRV })
+  const onData = d => { for (const l of String(d).split('\n')) if (l.trim()) srvLog.push(strip(l.replace(/\x1b\[[0-9;]*m/g, ''))) }
+  srv.stdout.on('data', onData); srv.stderr.on('data', onData)
+}
+const cmd = c => srv.stdin.write(c + '\n')
+async function waitLog(re, ms = 120000) {
+  const t = Date.now()
+  let i = 0
+  while (Date.now() - t < ms) {
+    for (; i < srvLog.length; i++) if (re.test(srvLog[i])) return srvLog[i]
+    await sleep(100)
+  }
+  throw new Error('сервер: не дождался ' + re)
+}
+
+// ---------------------------------------------------------------- боты
+const bots = {}
+const chat = {} // имя -> массив строк (чат + action bar)
+function makeBot(name) {
+  return new Promise((resolve, reject) => {
+    const b = mineflayer.createBot({ host: 'localhost', port: PORT, username: name, version: VERSION, auth: 'offline' })
+    chat[name] = []
+    b.on('messagestr', m => chat[name].push(strip(m)))
+    const nbt = n => { try { return require('prismarine-nbt').simplify(n) } catch { return n } }
+    const text = d => { try { const v = nbt(d); return typeof v === 'string' ? v : JSON.stringify(v) } catch { return '' } }
+    // Action Bar: mineflayer не пробрасывает его в messagestr, ловим сырые пакеты
+    b._client.on('action_bar', p => chat[name].push(strip(text(p.text))))
+    b._client.on('system_chat', p => { if (p.isActionBar) chat[name].push(strip(text(p.content))) })
+    b.on('kicked', r => console.log('KICK', name, JSON.stringify(r)))
+    b.on('error', e => console.log('ERR', name, e.message))
+    b.once('spawn', () => { bots[name] = b; resolve(b) })
+    setTimeout(() => reject(new Error('бот не зашёл ' + name)), 60000)
+  })
+}
+async function waitChat(name, re, ms = 6000, from = 0) {
+  const t = Date.now()
+  while (Date.now() - t < ms) {
+    const hit = chat[name].slice(from).find(l => re.test(l))
+    if (hit) return hit
+    await sleep(100)
+  }
+  return null
+}
+const mark = name => chat[name].length
+function windowTitle(w) { try { return strip(typeof w.title === 'string' ? w.title : JSON.stringify(w.title)) } catch { return '' } }
+// выполняет действие и ждёт открытия нового окна
+async function openWin(bot, action, ms = 5000) {
+  const p = new Promise(res => {
+    const t = setTimeout(() => res(null), ms)
+    bot.once('windowOpen', w => { clearTimeout(t); res(w) })
+  })
+  await action()
+  const w = await p
+  await sleep(250)
+  return w
+}
+const click = async (bot, slot) => { try { await bot.clickWindow(slot, 0, 0) } catch {} }
+// Копание сырыми пакетами: bot.dig в mineflayer падает на предметах с чарами 1.21
+// ("enchantments is not iterable"), а нам нужен именно реальный путь BlockBreakEvent.
+async function rawDig(bot, pos, ms = 1500) {
+  const loc = { x: pos.x, y: pos.y, z: pos.z }
+  const base = { location: loc, face: 4 }
+  bot._client.write('block_dig', { status: 0, ...base, sequence: 1 })
+  await sleep(ms)
+  bot._client.write('block_dig', { status: 2, ...base, sequence: 2 })
+  await sleep(600)
+}
+async function heldItem(bot, slot, item) { // выдать предмет в хотбар-слот и взять в руку
+  cmd(`item replace entity ${bot.username} hotbar.${slot} with ${item}`)
+  await sleep(500)
+  bot.setQuickBarSlot(slot)
+  await sleep(300)
+}
+
+// ---------------------------------------------------------------- тесты
+const results = []
+async function test(name, fn) {
+  const t = Date.now()
+  try { await fn(); results.push([name, true, '']); console.log('  PASS', name) }
+  catch (e) {
+    results.push([name, false, e.message]); console.log('  FAIL', name, '—', e.message)
+    if (process.env.DEBUG) for (const n of Object.keys(chat)) console.log('    [' + n + ']', JSON.stringify(chat[n].slice(-8)))
+  }
+  void t
+}
+function ok(cond, msg) { if (!cond) throw new Error(msg) }
+
+async function main() {
+  startServer()
+  await waitLog(/Done \(/)
+  await waitLog(/Loaded \d+ scripts|All scripts loaded/, 20000).catch(() => {})
+  const skriptErrors = srvLog.filter(l => /\[Skript\].*(Line \d+|error)/i.test(l))
+  const A = await makeBot('Alpha'), B = await makeBot('Bravo')
+  cmd('op Alpha')
+  for (const n of ['Alpha', 'Bravo']) { cmd(`gamemode survival ${n}`); cmd(`tp ${n} 0 -60 0`) }
+  for (const g of ['doMobSpawning', 'spawn_mobs']) cmd(`gamerule ${g} false`); for (const g of ['naturalRegeneration', 'natural_health_regeneration', 'natural_regeneration']) cmd(`gamerule ${g} false`); cmd('time set day')
+  await sleep(2500)
+
+  console.log('\n== загрузка')
+  await test('Skript загрузил все скрипты без ошибок', async () => {
+    ok(srvLog.some(l => /All scripts loaded without errors/.test(l)), 'нет строки "All scripts loaded without errors"; ' + skriptErrors.join(' | '))
+  })
+
+  console.log('\n== меню и команды')
+  await test('/rules печатает правила', async () => {
+    const m = mark('Bravo'); B.chat('/rules')
+    ok(await waitChat('Bravo', /ПРАВИЛА/, 4000, m), 'нет текста правил')
+  })
+  await test('/help открывает меню и вложенные меню', async () => {
+    let w = await openWin(B, () => B.chat('/help'))
+    ok(w && /Sigma Squad/.test(windowTitle(w)), 'главное меню не открылось: ' + (w && windowTitle(w)))
+    w = await openWin(B, () => click(B, 14))
+    ok(w && /Зачарования/.test(windowTitle(w)), 'меню зачарований: ' + (w && windowTitle(w)))
+    w = await openWin(B, () => click(B, 22))
+    ok(w && /Sigma Squad/.test(windowTitle(w)), 'кнопка назад не работает')
+    B.closeWindow(B.currentWindow); await sleep(300)
+  })
+  await test('/jobs открывает меню, заблокированная работа не выбирается', async () => {
+    const w = await openWin(B, () => B.chat('/jobs'))
+    ok(w && /Работы/.test(windowTitle(w)), 'меню работ: ' + (w && windowTitle(w)))
+    const m = mark('Bravo'); await click(B, 10)
+    ok(await waitChat('Bravo', /заблокирована/, 3000, m), 'нет сообщения о блокировке')
+    B.closeWindow(B.currentWindow); await sleep(300)
+  })
+
+  console.log('\n== кастомные зачарования')
+  const enchant = async (bot, catSlot, itemSlot) => {
+    let w = await openWin(bot, () => bot.chat('/ce'))
+    ok(w && /Кастомные зачарования/.test(windowTitle(w)), 'меню /ce: ' + (w && windowTitle(w)))
+    w = await openWin(bot, () => click(bot, catSlot))
+    ok(w, 'категория не открылась')
+    await click(bot, itemSlot)
+    await sleep(600)
+    bot.closeWindow(bot.currentWindow); await sleep(300)
+  }
+  await test('чар на неподходящий предмет отклоняется', async () => {
+    cmd('experience set Alpha 300 levels'); await heldItem(A, 0, 'iron_pickaxe')
+    const m = mark('Alpha'); await enchant(A, 10, 10) // Вампиризм на кирку
+    ok(await waitChat('Alpha', /только на меч/, 3000, m), 'нет отказа')
+  })
+  await test('не хватает уровней — отказ, уровни не списаны', async () => {
+    cmd('experience set Alpha 10 levels'); await sleep(400); await heldItem(A, 0, 'diamond_sword')
+    const m = mark('Alpha'); await enchant(A, 10, 10)
+    ok(await waitChat('Alpha', /Нужно уровней/, 3000, m), 'нет сообщения о нехватке уровней')
+    ok(A.experience.level === 10, 'уровни изменились: ' + A.experience.level)
+  })
+  await test('Вампиризм: наносится, списывает 175 уровней, второй чар отклоняется', async () => {
+    cmd('experience set Alpha 400 levels'); await sleep(400)
+    let m = mark('Alpha'); await enchant(A, 10, 10)
+    ok(await waitChat('Alpha', /нанесено/, 3000, m), 'нет сообщения об успехе')
+    await sleep(500); ok(A.experience.level === 225, 'уровень после покупки: ' + A.experience.level)
+    m = mark('Alpha'); await enchant(A, 10, 12) // Сокрушимость на тот же меч
+    ok(await waitChat('Alpha', /уже есть кастомное/, 3000, m), 'второй чар не отклонён')
+  })
+  await test('Автоплавильня: руда падает слитком', async () => {
+    cmd('experience set Alpha 300 levels'); await sleep(400); await heldItem(A, 1, 'diamond_pickaxe')
+    const m = mark('Alpha'); await enchant(A, 16, 11)
+    ok(await waitChat('Alpha', /нанесено/, 3000, m), 'чар не нанесён')
+    cmd('tp Alpha 20 -60 20'); cmd('setblock 22 -60 20 iron_ore'); await sleep(1200)
+    const b = A.blockAt(new Vec3(22, -60, 20)); ok(b && b.name === 'iron_ore', 'руда не поставилась: ' + (b && b.name))
+    await rawDig(A, b.position)
+    const ingots = A.inventory.items().filter(i => i.name === 'iron_ingot').reduce((s, i) => s + i.count, 0)
+    const raw = A.inventory.items().some(i => i.name === 'raw_iron')
+    ok(ingots >= 1 && !raw, `слитков: ${ingots}, сырого железа: ${raw}`)
+  })
+  await test('Бур: ломает 3×3 в плоскости, перпендикулярной взгляду (восток)', async () => {
+    cmd('experience set Alpha 300 levels'); await sleep(400); await heldItem(A, 2, 'diamond_pickaxe')
+    const m = mark('Alpha'); await enchant(A, 16, 15)
+    ok(await waitChat('Alpha', /нанесено/, 3000, m), 'чар не нанесён')
+    cmd('fill 38 -60 -2 42 -56 2 stone'); cmd('tp Alpha 36.5 -60 0.5'); await sleep(1500)
+    await A.lookAt(new Vec3(38.5, -58.5, 0.5), true); await sleep(300)
+    const origin = A.blockAt(new Vec3(38, -59, 0)); ok(origin.name === 'stone', 'нет стены')
+    await rawDig(A, origin.position)
+    const at = (x, y, z) => A.blockAt(new Vec3(x, y, z)).name
+    const broken = [], kept = []
+    for (const y of [-60, -59, -58]) for (const z of [-1, 0, 1]) (at(38, y, z) === 'air' ? broken : kept).push(`${y},${z}`)
+    ok(broken.length === 9, `в плоскости YZ сломано ${broken.length}/9 (целы: ${kept.join(' ')})`)
+    ok(at(39, -59, 0) === 'stone', 'сломан блок позади — выбрана не та плоскость (XY)')
+  })
+
+  console.log('\n== регионы')
+  await test('Регион защищает блоки от обычного игрока', async () => {
+    cmd('tp Alpha 60 -60 60'); await sleep(800); A.chat('/rg pos1'); await sleep(500)
+    cmd('tp Alpha 70 -40 70'); await sleep(800); A.chat('/rg pos2'); await sleep(500)
+    const m = mark('Alpha'); A.chat('/rg create testzone')
+    ok(await waitChat('Alpha', /создан/, 3000, m), 'регион не создан')
+    cmd('tp Bravo 65 -60 65'); await sleep(1500)
+    if (process.env.EXTRA_SK) { const m0 = mark('Alpha'); A.chat('/dbg'); await sleep(800); console.log('    ' + chat.Alpha.slice(m0).join(' | ')) }
+    cmd('setblock 65 -60 66 dirt'); await sleep(800)
+    const target = B.blockAt(new Vec3(65, -60, 66)); ok(target && target.name === 'dirt', 'нет блока: ' + (target && target.name))
+    try {
+      await rawDig(B, target.position, 1500)
+      ok(B.blockAt(new Vec3(65, -60, 66)).name === 'dirt', 'блок в регионе сломан обычным игроком')
+    } finally { A.chat('/rg delete testzone'); await sleep(600) }
+    // после удаления региона тот же блок ломается
+    await rawDig(B, target.position, 1500)
+    ok(B.blockAt(new Vec3(65, -60, 66)).name === 'air', 'после удаления региона блок не ломается')
+  })
+
+  console.log('\n== кланы')
+  if (process.env.EXTRA_SK) for (const t of ['&lBold', 'a&lBold', '&6Gold', 'Gold', '<red>x']) { const m0 = mark('Bravo'); B.chat('/t ' + t); await sleep(700); console.log('    probe', t, '→', chat.Bravo.slice(m0).join(' | ')) }
+  await test('Название клана: форматирование и <теги> запрещены, цвета разрешены', async () => {
+    for (const bad of ['&lBold', '<obfuscated>abc', '&kMagic', '&x&f&f&0&0&0&0Hex']) {
+      const m = mark('Bravo'); B.chat('/clan create ' + bad)
+      const hit = await waitChat('Bravo', /Название:|успешно создан/, 3000, m)
+      ok(hit && /Название:/.test(hit), 'недопустимое название «' + bad + '» → ' + JSON.stringify(chat.Bravo.slice(m)))
+      await sleep(300)
+    }
+    const m = mark('Bravo'); B.chat('/clan create &6Gold &bName')
+    ok(await waitChat('Bravo', /успешно создан/, 3000, m), 'цветное название отклонено')
+    B.chat('/clan delete'); await sleep(800)
+  })
+  await test('Приглашение, вступление и защита от урона по соклановцам', async () => {
+    A.chat('/clan create TestClan'); await sleep(800)
+    let m = mark('Alpha'); A.chat('/clan invite Bravo')
+    ok(await waitChat('Alpha', /Приглашение отправлено/, 3000, m), 'приглашение не отправлено')
+    m = mark('Bravo'); B.chat('/clan join testclan')
+    await sleep(800); ok(chat.Bravo.slice(m).some(l => /вступил/.test(l)) || await waitChat('Alpha', /вступил/, 3000), 'вступление не прошло')
+    cmd('tp Alpha 100 -60 0'); cmd('tp Bravo 100 -60 2'); await sleep(1500)
+    const e = B.players.Alpha && B.players.Alpha.entity; ok(e, 'Bravo не видит Alpha')
+    m = mark('Bravo'); B.attack(e)
+    ok(await waitChat('Bravo', /Урон по соклановцам отключен/, 3000, m), 'урон по соклановцу не заблокирован')
+    B.chat('/clan leave'); await sleep(800)
+  })
+
+  console.log('\n== бой')
+  await test('Вампиризм лечит, удар включает PvP-режим, команды блокируются', async () => {
+    cmd('effect clear Alpha'); cmd('effect give Alpha instant_health 1 10 true'); await sleep(800); A.setQuickBarSlot(0)
+    cmd('tp Alpha 120 -60 0'); cmd('tp Bravo 120 -60 2'); await sleep(1500)
+    cmd('damage Alpha 6 minecraft:generic'); await sleep(800)
+    cmd('data get entity Alpha Health'); await sleep(500)
+    if (process.env.DEBUG) console.log('    server:', srvLog.filter(l => /Alpha has the following entity data/.test(l)).pop())
+    const before = A.health; if (process.env.DEBUG) console.log('    health before', before); ok(before < 17, 'не удалось снять здоровье: ' + before)
+    const e = A.players.Bravo && A.players.Bravo.entity; ok(e, 'Alpha не видит Bravo')
+    const ma = mark('Alpha'), mb = mark('Bravo')
+    if (process.env.EXTRA_SK) { B.chat('/ab'); await sleep(600); console.log('    ab:', chat.Bravo.slice(mb).join('|')) }
+    A.attack(e)
+    if (process.env.DEBUG) { await sleep(800); cmd('data get entity Bravo Health'); await sleep(400); console.log('    bravo:', srvLog.filter(l => /Bravo has the following/.test(l)).pop(), '| pos', JSON.stringify(e.position), JSON.stringify(A.entity.position), A.heldItem && A.heldItem.name) }
+    ok(await waitChat('Bravo', /Режим боя активирован/, 3000, mb), 'PvP-режим не включился у жертвы')
+    ok(await waitChat('Alpha', /Режим боя активирован/, 3000, ma), 'PvP-режим не включился у атакующего')
+    await sleep(500)
+    if (process.env.EXTRA_SK) { B.chat('/pv'); await sleep(600); console.log('    pv:', chat.Bravo.slice(-3).join('|')) }
+    ok(A.health > before, `здоровье не выросло: ${before} -> ${A.health}`)
+    const mc = mark('Bravo'); B.chat('/clan top')
+    ok(await waitChat('Bravo', /Команды заблокированы/, 3000, mc), 'команда не заблокирована в бою')
+  })
+
+  console.log('\n== антиспам')
+  await test('Быстрый повтор одного сообщения приводит к муту', async () => {
+    cmd('tp Bravo 0 -60 0'); await sleep(1000)
+    const m = mark('Bravo')
+    for (let i = 0; i < 8; i++) { B.chat('куплю алмазы ' + i); await sleep(120) }
+    ok(await waitChat('Bravo', /Чат временно заблокирован/, 4000, m), 'мута нет')
+  })
+
+  await finish()
+}
+
+async function finish() {
+  const bad = results.filter(r => !r[1])
+  console.log(`\nИтого: ${results.length - bad.length}/${results.length} прошло`)
+  const runtimeErrs = srvLog.filter(l => /\[Skript\]/.test(l) && /(Line \d+|exception|error)/i.test(l) && !/Checking for updates/.test(l))
+  if (runtimeErrs.length) console.log('\nОшибки Skript в консоли:\n' + runtimeErrs.join('\n'))
+  fs.writeFileSync(path.join(ROOT, 'last-run.log'), srvLog.join('\n'))
+  for (const b of Object.values(bots)) b.quit()
+  cmd('stop')
+  await sleep(4000)
+  process.exit(bad.length ? 1 : 0)
+}
+
+main().catch(async e => { console.error('FATAL', e); try { fs.writeFileSync(path.join(ROOT, 'last-run.log'), srvLog.join('\n')); cmd('stop') } catch {} ; setTimeout(() => process.exit(2), 3000) })
