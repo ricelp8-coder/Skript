@@ -267,6 +267,9 @@ def main() -> int:
                     ("links", lambda x: (str(x.get("source")), str(x.get("target")), str(x.get("relation"))))):
         if isinstance(gj.get(key), list):
             gj[key].sort(key=kf)
+    gj.pop("built_at_commit", None)  # меняется с каждым коммитом -> вечный diff
+    if isinstance(gj.get("graph"), dict):
+        gj["graph"].pop("built_at_commit", None)
     gp.write_text(json.dumps(gj, ensure_ascii=False, indent=1), encoding="utf-8")
     detection = {"total_files": len(files), "total_words": sum(len(f.read_text(encoding="utf-8").split()) for f in files)}
     report = generate(G, communities, cohesion, labels, gods, surprises, detection,
