@@ -1,0 +1,477 @@
+# ============================================================================
+# Regions — Skript 2.16.2 / Paper 26.2
+# Без аддонов. Кубоидные регионы для защиты спавна и других важных зон.
+#
+# Команды доступны только операторам:
+#   /rg pos1
+#   /rg pos2
+#   /rg create <название>
+#   /rg delete <название>
+# ============================================================================
+
+options:
+    rg-prefix: <dark_gray>[<gold>Регионы<dark_gray>] <reset>
+
+# -----------------------------------------------------------------------------
+# ДАННЫЕ РЕГИОНОВ
+# {rg.ids::*}                     — внутренние ID всех регионов
+# {rg.name::<id>}                 — отображаемое название
+# {rg.key::<id>}                  — название в нижнем регистре для поиска
+# {rg.world::<id>}                — мир
+# {rg.min/max-x/y/z::<id>}        — границы кубоида включительно
+# {rg.select.pos1/pos2::<uuid>}   — временные позиции конкретного оператора
+# -----------------------------------------------------------------------------
+
+function rgContainsBlock(block: block, id: text) :: boolean:
+    if {rg.world::%{_id}%} is not set:
+        return false
+
+    set {_location} to location of {_block}
+    if world of {_location} is not {rg.world::%{_id}%}:
+        return false
+
+    if x-coordinate of {_location} is less than {rg.min-x::%{_id}%}:
+        return false
+    if x-coordinate of {_location} is greater than {rg.max-x::%{_id}%}:
+        return false
+    if y-coordinate of {_location} is less than {rg.min-y::%{_id}%}:
+        return false
+    if y-coordinate of {_location} is greater than {rg.max-y::%{_id}%}:
+        return false
+    if z-coordinate of {_location} is less than {rg.min-z::%{_id}%}:
+        return false
+    if z-coordinate of {_location} is greater than {rg.max-z::%{_id}%}:
+        return false
+    return true
+
+function rgIdAtBlock(block: block) :: text:
+    loop {rg.ids::*}:
+        if rgContainsBlock({_block}, loop-value) is true:
+            return "%loop-value%"
+    return ""
+
+function rgNameAtBlock(block: block) :: text:
+    set {_id} to rgIdAtBlock({_block})
+    if {_id} is "":
+        return ""
+    set {_name} to {rg.name::%{_id}%}
+    return {_name}
+
+function rgIsProtectedBlock(block: block) :: boolean:
+    if rgIdAtBlock({_block}) is not "":
+        return true
+    return false
+
+function rgIsProtectedLocation(location: location) :: boolean:
+    set {_block} to block at {_location}
+    return rgIsProtectedBlock({_block})
+
+# Операторы сознательно обходят защиту. Эта функция также используется
+# custom_enchants.sk, чтобы Бур не ломал блоки региона от имени игрока.
+function rgCanModifyBlock(p: player, block: block) :: boolean:
+    if {_p} is op:
+        return true
+    if rgIsProtectedBlock({_block}) is true:
+        return false
+    return true
+
+# Защищённым считается только обычный игрок внутри региона; оператор не ограничен.
+function rgIsProtectedPlayer(p: player) :: boolean:
+    if {_p} is op:
+        return false
+    return rgIsProtectedLocation(location of {_p})
+
+# Проверяет сам блок и шесть соседних. Применяется к поршням и раздатчикам,
+# чтобы механизмы снаружи не могли протолкнуть блок/жидкость через границу.
+function rgTouchesProtectedBlock(block: block) :: boolean:
+    if rgIsProtectedBlock({_block}) is true:
+        return true
+
+    set {_location} to location of {_block}
+    set {_x} to x-coordinate of {_location}
+    set {_y} to y-coordinate of {_location}
+    set {_z} to z-coordinate of {_location}
+    set {_world} to world of {_location}
+
+    if rgIsProtectedBlock(block at location({_x} + 1, {_y}, {_z}, {_world})) is true:
+        return true
+    if rgIsProtectedBlock(block at location({_x} - 1, {_y}, {_z}, {_world})) is true:
+        return true
+    if rgIsProtectedBlock(block at location({_x}, {_y} + 1, {_z}, {_world})) is true:
+        return true
+    if rgIsProtectedBlock(block at location({_x}, {_y} - 1, {_z}, {_world})) is true:
+        return true
+    if rgIsProtectedBlock(block at location({_x}, {_y}, {_z} + 1, {_world})) is true:
+        return true
+    if rgIsProtectedBlock(block at location({_x}, {_y}, {_z} - 1, {_world})) is true:
+        return true
+    return false
+
+function rgFindId(name: text) :: text:
+    set {_key} to {_name} in lowercase
+    loop {rg.ids::*}:
+        if {rg.key::%loop-value%} is {_key}:
+            return "%loop-value%"
+    return ""
+
+function rgSendInfo(p: player, block: block):
+    set {_name} to rgNameAtBlock({_block})
+    if {_name} is "":
+        send "{@rg-prefix}<gray>Этот блок не находится в регионе." to {_p}
+    else:
+        send "{@rg-prefix}<gray>Этот блок находится в регионе <gold>%{_name}%<gray>." to {_p}
+
+function rgSelectionsOverlap(world: world, minX: number, maxX: number, minY: number, maxY: number, minZ: number, maxZ: number) :: boolean:
+    loop {rg.ids::*}:
+        set {_id} to loop-value
+        if {_world} is {rg.world::%{_id}%}:
+            if {_maxX} is greater than or equal to {rg.min-x::%{_id}%}:
+                if {_minX} is less than or equal to {rg.max-x::%{_id}%}:
+                    if {_maxY} is greater than or equal to {rg.min-y::%{_id}%}:
+                        if {_minY} is less than or equal to {rg.max-y::%{_id}%}:
+                            if {_maxZ} is greater than or equal to {rg.min-z::%{_id}%}:
+                                if {_minZ} is less than or equal to {rg.max-z::%{_id}%}:
+                                    return true
+    return false
+
+# -----------------------------------------------------------------------------
+# УПРАВЛЕНИЕ РЕГИОНАМИ
+# -----------------------------------------------------------------------------
+command /rg [<text>] [<text>]:
+    executable by: players
+    trigger:
+        if player is not op:
+            send "<red>Эта команда доступна только операторам." to player
+            stop
+
+        if arg-1 is not set:
+            send "{@rg-prefix}<gray>/rg pos1 <dark_gray>— первая позиция" to player
+            send "{@rg-prefix}<gray>/rg pos2 <dark_gray>— вторая позиция" to player
+            send "{@rg-prefix}<gray>/rg create <название> <dark_gray>— создать регион" to player
+            send "{@rg-prefix}<gray>/rg delete <название> <dark_gray>— удалить регион" to player
+            stop
+
+        set {_action} to arg-1
+        set {_action} to {_action} in lowercase
+        set {_selector} to uuid of player
+
+        if {_action} is "pos1":
+            set {_selected-block} to block at player
+            set {_selected-location} to location of {_selected-block}
+            set {rg.select.pos1::%{_selector}%} to {_selected-location}
+            send "{@rg-prefix}<green>Первая позиция установлена: <white>%x-coordinate of {_selected-location}%, %y-coordinate of {_selected-location}%, %z-coordinate of {_selected-location}%<green>." to player
+            stop
+
+        if {_action} is "pos2":
+            set {_selected-block} to block at player
+            set {_selected-location} to location of {_selected-block}
+            set {rg.select.pos2::%{_selector}%} to {_selected-location}
+            send "{@rg-prefix}<green>Вторая позиция установлена: <white>%x-coordinate of {_selected-location}%, %y-coordinate of {_selected-location}%, %z-coordinate of {_selected-location}%<green>." to player
+            stop
+
+        if {_action} is "create":
+            if arg-2 is not set:
+                send "<red>Использование: /rg create <название>" to player
+                stop
+            if {rg.select.pos1::%{_selector}%} is not set:
+                send "<red>Сначала установи первую позицию: /rg pos1" to player
+                stop
+            if {rg.select.pos2::%{_selector}%} is not set:
+                send "<red>Сначала установи вторую позицию: /rg pos2" to player
+                stop
+
+            set {_name} to arg-2
+            set {_existing} to rgFindId({_name})
+            if {_existing} is not "":
+                send "<red>Регион с названием <white>%{_name}%<red> уже существует." to player
+                stop
+
+            set {_first} to {rg.select.pos1::%{_selector}%}
+            set {_second} to {rg.select.pos2::%{_selector}%}
+            if world of {_first} is not world of {_second}:
+                send "<red>Обе позиции должны находиться в одном мире." to player
+                stop
+
+            set {_minX} to x-coordinate of {_first}
+            set {_maxX} to x-coordinate of {_second}
+            if {_minX} is greater than {_maxX}:
+                set {_swap} to {_minX}
+                set {_minX} to {_maxX}
+                set {_maxX} to {_swap}
+
+            set {_minY} to y-coordinate of {_first}
+            set {_maxY} to y-coordinate of {_second}
+            if {_minY} is greater than {_maxY}:
+                set {_swap} to {_minY}
+                set {_minY} to {_maxY}
+                set {_maxY} to {_swap}
+
+            set {_minZ} to z-coordinate of {_first}
+            set {_maxZ} to z-coordinate of {_second}
+            if {_minZ} is greater than {_maxZ}:
+                set {_swap} to {_minZ}
+                set {_minZ} to {_maxZ}
+                set {_maxZ} to {_swap}
+
+            if rgSelectionsOverlap(world of {_first}, {_minX}, {_maxX}, {_minY}, {_maxY}, {_minZ}, {_maxZ}) is true:
+                send "<red>Новый регион пересекается с уже существующим. Пересечения запрещены." to player
+                stop
+
+            add 1 to {rg.next-id}
+            set {_id} to {rg.next-id}
+            set {_key} to {_name} in lowercase
+            add {_id} to {rg.ids::*}
+            set {rg.name::%{_id}%} to {_name}
+            set {rg.key::%{_id}%} to {_key}
+            set {rg.world::%{_id}%} to world of {_first}
+            set {rg.min-x::%{_id}%} to {_minX}
+            set {rg.max-x::%{_id}%} to {_maxX}
+            set {rg.min-y::%{_id}%} to {_minY}
+            set {rg.max-y::%{_id}%} to {_maxY}
+            set {rg.min-z::%{_id}%} to {_minZ}
+            set {rg.max-z::%{_id}%} to {_maxZ}
+            delete {rg.select.pos1::%{_selector}%}
+            delete {rg.select.pos2::%{_selector}%}
+
+            send "{@rg-prefix}<green>Регион <gold>%{_name}%<green> создан." to player
+            stop
+
+        if {_action} is "delete":
+            if arg-2 is not set:
+                send "<red>Использование: /rg delete <название>" to player
+                stop
+
+            set {_id} to rgFindId(arg-2)
+            if {_id} is "":
+                send "<red>Региона с таким названием нет." to player
+                stop
+
+            set {_name} to {rg.name::%{_id}%}
+            remove {_id} from {rg.ids::*}
+            delete {rg.name::%{_id}%}
+            delete {rg.key::%{_id}%}
+            delete {rg.world::%{_id}%}
+            delete {rg.min-x::%{_id}%}
+            delete {rg.max-x::%{_id}%}
+            delete {rg.min-y::%{_id}%}
+            delete {rg.max-y::%{_id}%}
+            delete {rg.min-z::%{_id}%}
+            delete {rg.max-z::%{_id}%}
+            send "{@rg-prefix}<green>Регион <gold>%{_name}%<green> удалён." to player
+            stop
+
+        send "<red>Неизвестная подкоманда. Используй /rg" to player
+
+# -----------------------------------------------------------------------------
+# ПРОСМОТР НАЗВАНИЯ РЕГИОНА ПАЛКОЙ
+# -----------------------------------------------------------------------------
+on left click:
+    if player's tool is a stick:
+        if clicked block is set:
+            rgSendInfo(player, clicked block)
+            cancel event
+
+on right click:
+    if player's tool is a stick:
+        if clicked block is set:
+            rgSendInfo(player, clicked block)
+            cancel event
+            stop
+
+    # Не даём ставить/активировать опасные предметы по блоку региона.
+    # Обычные интерактивные блоки (верстак, печь, наковальня, эндер-сундук и т. п.)
+    # не отменяются и остаются доступными.
+    if player is not op:
+        if clicked block is set:
+            if rgIsProtectedBlock(clicked block) is true:
+                if player's tool is flint and steel:
+                    cancel event
+                else if player's tool is bone meal:
+                    cancel event
+                else if player's tool is an end crystal:
+                    cancel event
+
+# -----------------------------------------------------------------------------
+# ЗАЩИТА БЛОКОВ И ТАБЛИЧЕК
+# -----------------------------------------------------------------------------
+on break:
+    # Hanging-сущности обрабатываются отдельным событием ниже и не имеют event-block.
+    if event-block is set:
+        if rgCanModifyBlock(player, event-block) is false:
+            cancel event
+
+on place:
+    # Hanging-сущности обрабатываются отдельным событием ниже и не имеют event-block.
+    if event-block is set:
+        if rgCanModifyBlock(player, event-block) is false:
+            cancel event
+
+on bucket empty:
+    if rgCanModifyBlock(player, event-block) is false:
+        cancel event
+
+on bucket fill:
+    if rgCanModifyBlock(player, event-block) is false:
+        cancel event
+
+on sign change:
+    if rgCanModifyBlock(player, event-block) is false:
+        cancel event
+
+# Механизмы снаружи не могут пересечь границу. Поршень, поставленный
+# оператором внутри региона, разрешён — он не является внешним обходом.
+on piston extend:
+    if rgIsProtectedBlock(event-block) is false:
+        if rgTouchesProtectedBlock(event-block) is true:
+            cancel event
+        loop moved blocks:
+            if rgTouchesProtectedBlock(loop-block) is true:
+                cancel event
+
+on piston retract:
+    if rgIsProtectedBlock(event-block) is false:
+        if rgTouchesProtectedBlock(event-block) is true:
+            cancel event
+        loop moved blocks:
+            if rgTouchesProtectedBlock(loop-block) is true:
+                cancel event
+
+# Взрыв не разрушает блоки региона: TNT, криперы, визеры, кристаллы Кра,
+# кровати и якоря возрождения обрабатываются одним событием.
+on explode:
+    loop exploded blocks:
+        if rgIsProtectedBlock(loop-block) is true:
+            remove loop-block from exploded blocks
+
+# Огонь, растекание, естественное формирование и падение блоков также не могут
+# менять содержимое региона.
+on block flow:
+    # Поток извне не войдёт в регион, но жидкость, которую оператор разместил
+    # уже внутри, может нормально течь внутри своей защищённой зоны.
+    if rgIsProtectedBlock(future event-block) is true:
+        if rgIsProtectedBlock(event-block) is false:
+            cancel event
+
+on spread:
+    if rgIsProtectedBlock(event-block) is true:
+        cancel event
+
+on block form:
+    if rgIsProtectedBlock(event-block) is true:
+        cancel event
+
+on block ignite:
+    if rgIsProtectedBlock(event-block) is true:
+        cancel event
+
+on burn:
+    if rgIsProtectedBlock(event-block) is true:
+        cancel event
+
+on falling block land:
+    if rgIsProtectedBlock(event-block) is true:
+        cancel event
+
+# Закрывает эндэрменов, падающие блоки, серебрянок и другие сущности,
+# которые пытаются изменить блок без действия игрока.
+on entity change block:
+    if rgIsProtectedBlock(event-block) is true:
+        cancel event
+
+# Раздатчик снаружи у границы не сможет выдать жидкость/блок в регион.
+# Раздатчик, установленный оператором уже внутри, работает штатно.
+on dispense:
+    if rgIsProtectedBlock(event-block) is false:
+        if rgTouchesProtectedBlock(event-block) is true:
+            cancel event
+
+# -----------------------------------------------------------------------------
+# ЗАЩИТА ИГРОКОВ И СУЩНОСТЕЙ
+# -----------------------------------------------------------------------------
+# Неоператор в регионе не получает никакой урон: обычные атаки, мобы, падение,
+# огонь, лава, утопление, молнии, визер, TNT и кристаллы Кра приходят через damage.
+# Также такой игрок не может нанести урон цели изнутри региона.
+on damage:
+    set {_source} to causing entity of event-damage source
+
+    # Полная неуязвимость неоператора, находящегося внутри региона.
+    if victim is a player:
+        if rgIsProtectedPlayer(victim) is true:
+            cancel event
+            stop
+
+    if {_source} is a player:
+        # Неоператор снаружи также не может ломать ударами стойки, рамки,
+        # жителей и прочие сущности, стоящие внутри региона.
+        if {_source} is not op:
+            if rgIsProtectedLocation(location of victim) is true:
+                cancel event
+                stop
+
+        # И нельзя наносить урон какой-либо цели из защищённой зоны.
+        if rgIsProtectedPlayer({_source}) is true:
+            cancel event
+
+# Не допускаем наложение эффектов (включая эффекты кастомных зачарований)
+# на неоператора, находящегося в регионе. Эффекты, полученные до входа,
+# регулярно очищаются ниже.
+on entity potion effect added:
+    if event-entity is a player:
+        if rgIsProtectedPlayer(event-entity) is true:
+            cancel event
+
+on entity potion effect changed:
+    if event-entity is a player:
+        if rgIsProtectedPlayer(event-entity) is true:
+            cancel event
+
+on heal:
+    if event-entity is a player:
+        if rgIsProtectedPlayer(event-entity) is true:
+            cancel event
+
+# Удочка не сможет зацепить и потянуть игрока в регионе.
+on entity hooked:
+    if hooked entity is a player:
+        if rgIsProtectedPlayer(hooked entity) is true:
+            cancel event
+            delete fishing hook
+
+# Предметные рамки, картины, стойки для брони, жители и прочие сущности региона
+# защищены от неоператоров, а доступ к обычным блокам остаётся разрешённым.
+on right click on entity:
+    if player is not op:
+        if rgIsProtectedLocation(location of clicked entity) is true:
+            cancel event
+
+# У Skript hanging-сущности проходят через события break/place соответствующего типа.
+on break of item frame:
+    if rgIsProtectedLocation(location of hanging entity) is true:
+        if hanging remover is a player:
+            if hanging remover is op:
+                stop
+        cancel event
+
+on break of painting:
+    if rgIsProtectedLocation(location of hanging entity) is true:
+        if hanging remover is a player:
+            if hanging remover is op:
+                stop
+        cancel event
+
+on place of item frame:
+    if player is not op:
+        if rgIsProtectedLocation(location of hanging entity) is true:
+            cancel event
+
+on place of painting:
+    if player is not op:
+        if rgIsProtectedLocation(location of hanging entity) is true:
+            cancel event
+
+# Очистка уже активных эффектов после входа в регион; одновременно не позволяет
+# эффектам от кастомных предметов сохраниться между короткими интервалами проверки.
+every 10 ticks:
+    loop all players:
+        if rgIsProtectedPlayer(loop-player) is true:
+            clear active potion effects of loop-player
