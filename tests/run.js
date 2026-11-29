@@ -217,6 +217,51 @@ async function main() {
     ok(at(39, -59, 0) === 'stone', 'сломан блок позади — выбрана не та плоскость (XY)')
   })
 
+  console.log('\n== Детонатор')
+  const arrowsLeft = () => A.inventory.items().filter(i => i.name === 'arrow').reduce((n, i) => n + i.count, 0)
+    + (A.inventory.slots[45] && A.inventory.slots[45].name === 'arrow' ? A.inventory.slots[45].count : 0)
+  let spawned = 0
+  A.on('entitySpawn', e => { if (e.name === 'arrow') { spawned++; if (process.env.DEBUG) console.log('    arrow spawn', Date.now() % 100000, JSON.stringify(e.position)) } })
+  await test('Детонатор: натяжение как у обычного лука, без стрел в инвентаре', async () => {
+    cmd('clear Alpha arrow'); cmd('experience set Alpha 300 levels'); await sleep(400); await heldItem(A, 3, 'bow')
+    const m = mark('Alpha'); await enchant(A, 14, 11)
+    ok(await waitChat('Alpha', /нанесено/, 3000, m), 'чар не нанесён')
+    cmd('tp Alpha 200 -60 0'); cmd('tp Bravo 200 -60 6'); cmd('effect clear Bravo'); await sleep(1800)
+    ok(arrowsLeft() === 0, 'у бота уже есть стрелы')
+    const hp0 = B.health, n0 = spawned
+    await A.lookAt(B.entity.position.offset(0, 1.3, 0), true); await sleep(300)
+    A.activateItem(); await sleep(1300)
+    // пока тетива натянута, служебная стрела должна лежать у игрока (иначе натяжения не было бы)
+    ok(arrowsLeft() === 1, 'во время натяжения нет служебной стрелы: ' + arrowsLeft())
+    A.deactivateItem(); await sleep(2800)
+    ok(spawned - n0 === 1, 'выпущено стрел: ' + (spawned - n0))
+    ok(B.health <= hp0 - 2.5, `взрыв не нанёс урон: ${hp0} -> ${B.health}`)
+    ok(B.health >= hp0 - 4, `урон больше 1.5 сердца (обычная стрела?): ${hp0} -> ${B.health}`)
+    ok(arrowsLeft() === 0, 'служебная стрела осталась в инвентаре: ' + arrowsLeft())
+  })
+  // Отменённый выстрел Paper всё равно показывает клиенту спавн стрелы, поэтому считаем стрелы на сервере.
+  const serverArrows = async () => {
+    const n = srvLog.length; cmd('execute if entity @e[type=arrow]'); await sleep(500)
+    const l = srvLog.slice(n).find(x => /Test (passed|failed)/.test(x))
+    return !l ? 0 : /failed/.test(l) ? 0 : Number(/Count: (\d+)/.exec(l)[1])
+  }
+  await test('Детонатор: быстрый клик без натяжения не стреляет и ничего не оставляет', async () => {
+    cmd('kill @e[type=arrow]'); await sleep(300)
+    A.activateItem(); await sleep(150); A.deactivateItem(); await sleep(3000)
+    const nArr = await serverArrows()
+    if (process.env.DEBUG && nArr) { const n = srvLog.length; cmd('data get entity @e[type=arrow,limit=1] Pos'); cmd('data get entity @e[type=arrow,limit=1] Tags'); cmd('data get entity @e[type=arrow,limit=1] inGround'); await sleep(600); console.log('    ', srvLog.slice(n).join(' | ').slice(0, 400)) }
+    ok(nArr === 0, 'слабый выстрел оставил стрелу в мире')
+    ok(arrowsLeft() === 0, 'служебная стрела осталась: ' + arrowsLeft())
+  })
+  await test('Детонатор: слабый выстрел сразу после полного не создаёт стрелы', async () => {
+    cmd('kill @e[type=arrow]'); await sleep(300)
+    A.activateItem(); await sleep(1100); A.deactivateItem(); await sleep(100)
+    A.activateItem(); await sleep(150); A.deactivateItem(); await sleep(3000)
+    ok(await serverArrows() === 0, 'в мире осталась лишняя стрела')
+    ok(arrowsLeft() === 0, 'служебная стрела осталась: ' + arrowsLeft())
+  })
+
+  await sleep(11000) // дождаться конца PvP-режима после попаданий по Bravo
   console.log('\n== регионы')
   await test('Регион защищает блоки от обычного игрока', async () => {
     cmd('tp Alpha 60 -60 60'); await sleep(800); A.chat('/rg pos1'); await sleep(500)

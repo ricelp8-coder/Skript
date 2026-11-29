@@ -345,6 +345,8 @@ function openBowEnchantMenu(p: player):
     set text data tag "{@menu-enchant-tag}" of {_explosive} to "explosivearrow"
     add "<dark_gray>Мифическая редкость." to lore of {_explosive}
     add "<gray>Стрелы не требуются: лук создаёт их сам." to lore of {_explosive}
+    add "<gray>Тетиву натягивают как у обычного лука:" to lore of {_explosive}
+    add "<gray>стреляет только полностью натянутый лук." to lore of {_explosive}
     add "<gray>Попавшая стрела создаёт малый взрыв без ломания блоков." to lore of {_explosive}
     add "<gray>Наносит <white>1.5 сердца <gray>всем живым существам" to lore of {_explosive}
     add "<gray>в радиусе <white>3 блоков<gray>." to lore of {_explosive}
@@ -629,20 +631,86 @@ on item damage:
 # При попадании создаётся визуальный взрыв без разрушения блоков и одинаковый
 # урон 1.5 сердца всем живым существам в радиусе 3 блоков.
 # -----------------------------------------------------------------------------
-on shoot:
-    if shooter is a player:
-        if projectile is an arrow:
-            if text data tag "{@enchant-tag}" of shooter's tool is "explosivearrow":
-                set text data tag "ce:explosive-arrow" of projectile to "yes"
+# Детонатор стреляет по-ванильному: тетива натягивается (с анимацией), скорость и
+# сила выстрела зависят от натяжения, мгновенных «пулемётных» выстрелов нет.
+# Чтобы стрелы в инвентаре не требовались, на время натяжения игроку выдаётся
+# служебная стрела (во вторую руку, иначе в инвентарь) — она и расходуется.
+# Раньше событие отменялось и стрела создавалась вручную: отсюда не было анимации
+# натяжения и не было задержки между выстрелами.
+function ceTempArrow() :: itemtype:
+    set {_a} to arrow named "<gray>Служебная стрела"
+    set text data tag "ce:temp" of {_a} to "yes"
+    return {_a}
 
-# Детонатор сам создаёт стрелу: обычные стрелы в инвентаре не нужны.
-# Дополнительный Skript-cooldown не используется.
+function ceClearTempArrows(p: player):
+    remove ceTempArrow() from {_p}'s inventory
+    if text data tag "ce:temp" of {_p}'s offhand tool is "yes":
+        set {_p}'s offhand tool to air
+    delete {ce.det-draw::%uuid of {_p}%}
+
 on right click using bow:
     if text data tag "{@enchant-tag}" of player's tool is "explosivearrow":
-        cancel event
-        shoot arrow from player at speed 3
-        set text data tag "ce:explosive-arrow" of last shot arrow to "yes"
-        play sound "entity.arrow.shoot" at player
+        # В креативе лук и так стреляет без стрел.
+        if gamemode of player is not creative:
+            if text data tag "ce:temp" of player's offhand tool is not "yes":
+                if player's offhand tool is air:
+                    set player's offhand tool to ceTempArrow()
+                else if player does not have ceTempArrow():
+                    give ceTempArrow() to player
+            set {ce.det-draw::%uuid of player%} to now
+
+on player shoot bow:
+    if projectile is an arrow:
+        if text data tag "{@enchant-tag}" of shooter's tool is "explosivearrow":
+            set {_shooter} to shooter
+            # Урон взрыва не зависит от силы выстрела, поэтому «тычки» слабой тетивой
+            # давали бы скорострельность. Стреляет только почти полностью натянутый лук
+            # (≈1 секунда натяжения = естественный кулдаун).
+            if projectile force is less than 0.9:
+                cancel event
+                # На Paper отменённый выстрел всё равно оставляет стрелу в мире (мгновенный
+                # delete тут не срабатывает — сущность добавляется чуть позже), поэтому
+                # запоминаем её и убираем после паузы.
+                set {_weak-arrow} to projectile
+                send action bar "<gray>Натяни тетиву до конца." to {_shooter}
+            else:
+                set text data tag "ce:explosive-arrow" of projectile to "yes"
+            # Ванильный код списывает стрелу уже после события, поэтому чистим с задержкой.
+            wait 2 ticks
+            if {_weak-arrow} is set:
+                # delete {_weak-arrow} удалил бы лишь переменную, а не сущность.
+                set {_weak-uuid} to uuid of {_weak-arrow}
+                loop all arrows:
+                    if uuid of loop-entity is {_weak-uuid}:
+                        delete loop-entity
+            ceClearTempArrows({_shooter})
+
+# Натяжение отменили или передумали: служебная стрела не должна остаться у игрока.
+every 10 ticks:
+    loop {ce.det-draw::*}:
+        if difference between now and loop-value is greater than 2 seconds:
+            set {_p} to loop-index parsed as player
+            if {_p} is online:
+                ceClearTempArrows({_p})
+            else:
+                delete {ce.det-draw::%loop-index%}
+
+on quit:
+    if {ce.det-draw::%uuid of player%} is set:
+        ceClearTempArrows(player)
+
+on death:
+    if victim is a player:
+        if {ce.det-draw::%uuid of victim%} is set:
+            remove ceTempArrow() from drops
+            delete {ce.det-draw::%uuid of victim%}
+
+# Сама стрела Детонатора урона не наносит — весь урон даёт взрыв (1.5 сердца).
+on damage:
+    set {_arrow} to direct entity of event-damage source
+    if {_arrow} is an arrow:
+        if text data tag "ce:explosive-arrow" of {_arrow} is "yes":
+            cancel event
 
 on projectile hit:
     if text data tag "ce:explosive-arrow" of event-projectile is "yes":
