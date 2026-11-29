@@ -1,0 +1,920 @@
+# ============================================================================
+# CustomEnchants — Skript 2.16.2 / Paper 1.21.4+
+# Без аддонов. Данные зачарований хранятся в Persistent Data Container предмета.
+# ============================================================================
+
+options:
+    prefix: <reset>
+    main-title: <dark_gray>Кастомные зачарования
+    sword-title: <dark_gray>Категория: <red>Мечи
+    armor-title: <dark_gray>Категория: <gold>Броня
+    bow-title: <dark_gray>Категория: <yellow>Лук <dark_gray>и <light_purple>Щит
+    shield-title: <dark_gray>Служебное меню щита
+    tools-title: <dark_gray>Категория: <aqua>✦ Инструменты
+    tutorial-title: <dark_gray>Как зачаровывать?
+
+    enchant-tag: ce:type
+    menu-enchant-tag: ce:menu-enchant
+    menu-action-tag: ce:menu-action
+
+    spiral-cost: 75
+    vampirism-cost: 175
+    crushing-cost: 200
+    infinity-cost: 200
+    withering-cost: 90
+    poisoning-cost: 85
+    thermalvision-cost: 160
+    adrenaline-cost: 95
+    elemental-cost: 170
+    explosive-arrow-cost: 150
+    bore-cost: 115
+    autosmelt-cost: 45
+
+# -----------------------------------------------------------------------------
+# НАЛОЖЕНИЕ ЗАЧАРОВАНИЯ
+# Эта функция вызывается только по клику в меню. Она полностью проверяет предмет,
+# уровни и наличие другого кастомного зачарования.
+# -----------------------------------------------------------------------------
+function applyCustomEnchant(p: player, enchantId: text):
+    if tool of {_p} is air:
+        send "<red>Возьми предмет в основную руку." to {_p}
+        stop
+
+    if {_enchantId} is "spiral":
+        set {_id} to "spiral"
+        set {_display} to "<light_purple><bold>✦ Спираль"
+        set {_rarity} to "<light_purple>Эпическое"
+        set {_cost} to {@spiral-cost}
+    else if {_enchantId} is "vampirism":
+        set {_id} to "vampirism"
+        set {_display} to "<red><bold>♥ Вампиризм"
+        set {_rarity} to "<red>Мифическое"
+        set {_cost} to {@vampirism-cost}
+    else if {_enchantId} is "crushing":
+        set {_id} to "crushing"
+        set {_display} to "<gold><bold>✗ Сокрушимость"
+        set {_rarity} to "<gold>Легендарное"
+        set {_cost} to {@crushing-cost}
+    else if {_enchantId} is "withering":
+        set {_id} to "withering"
+        set {_display} to "<light_purple><bold>☠ Иссушимость"
+        set {_rarity} to "<light_purple>Эпическое"
+        set {_cost} to {@withering-cost}
+    else if {_enchantId} is "poisoning":
+        set {_id} to "poisoning"
+        set {_display} to "<light_purple><bold>☣ Отравление"
+        set {_rarity} to "<light_purple>Эпическое"
+        set {_cost} to {@poisoning-cost}
+    else if {_enchantId} is "explosivearrow":
+        set {_id} to "explosivearrow"
+        set {_display} to "<red><bold>✹ Детонатор"
+        set {_rarity} to "<red>Мифическое"
+        set {_cost} to {@explosive-arrow-cost}
+    else if {_enchantId} is "infinity":
+        set {_id} to "infinity"
+        set {_display} to "<gold><bold>∞ Бесконечность"
+        set {_rarity} to "<gold>Легендарное"
+        set {_cost} to {@infinity-cost}
+    else if {_enchantId} is "thermalvision":
+        set {_id} to "thermalvision"
+        set {_display} to "<red><bold>◉ Тепловиденье"
+        set {_rarity} to "<red>Мифическое"
+        set {_cost} to {@thermalvision-cost}
+    else if {_enchantId} is "adrenaline":
+        set {_id} to "adrenaline"
+        set {_display} to "<light_purple><bold>⚡ Адреналин"
+        set {_rarity} to "<light_purple>Эпическое"
+        set {_cost} to {@adrenaline-cost}
+    else if {_enchantId} is "firewalker":
+        set {_id} to "firewalker"
+        set {_display} to "<red><bold>✦ Стихия"
+        set {_rarity} to "<red>Мифическое"
+        set {_cost} to {@elemental-cost}
+    else if {_enchantId} is "bore":
+        set {_id} to "bore"
+        set {_display} to "<light_purple><bold>✦ Бур"
+        set {_rarity} to "<light_purple>Эпическое"
+        set {_cost} to {@bore-cost}
+    else if {_enchantId} is "autosmelt":
+        set {_id} to "autosmelt"
+        set {_display} to "<aqua><bold>♨ Автоплавильня"
+        set {_rarity} to "<aqua>Редкое"
+        set {_cost} to {@autosmelt-cost}
+    else:
+        send "<red>Такого зачарования нет." to {_p}
+        stop
+
+    # Строгое соответствие предмета категории зачарования.
+    if {_id} is "spiral":
+        if tool of {_p} is not a shield:
+            send "<red>Спираль можно нанести только на щит." to {_p}
+            stop
+
+    if {_id} is "vampirism":
+        if tool of {_p} is not tagged with minecraft tag "swords":
+            send "<red>Вампиризм можно нанести только на меч." to {_p}
+            stop
+
+    if {_id} is "crushing":
+        if tool of {_p} is not tagged with minecraft tag "swords":
+            send "<red>Сокрушимость можно нанести только на меч." to {_p}
+            stop
+
+    if {_id} is "withering":
+        if tool of {_p} is not tagged with minecraft tag "swords":
+            send "<red>Иссушимость можно нанести только на меч." to {_p}
+            stop
+
+    if {_id} is "poisoning":
+        if tool of {_p} is not tagged with minecraft tag "swords":
+            send "<red>Отравление можно нанести только на меч." to {_p}
+            stop
+
+    if {_id} is "explosivearrow":
+        if tool of {_p} is not a bow:
+            send "<red>Детонатор можно нанести только на лук." to {_p}
+            stop
+
+    if {_id} is "infinity":
+        if tool of {_p} is not tagged with minecraft tag "chest_armor":
+            send "<red>Бесконечность можно нанести только на нагрудник." to {_p}
+            stop
+
+    if {_id} is "thermalvision":
+        if tool of {_p} is not tagged with minecraft tag "head_armor":
+            send "<red>Тепловиденье можно нанести только на шлем." to {_p}
+            stop
+
+    if {_id} is "adrenaline":
+        if tool of {_p} is not tagged with minecraft tag "leg_armor":
+            send "<red>Адреналин можно нанести только на поножи." to {_p}
+            stop
+
+    if {_id} is "firewalker":
+        if tool of {_p} is not tagged with minecraft tag "foot_armor":
+            send "<red>Стихию можно нанести только на ботинки." to {_p}
+            stop
+
+    if {_id} is "bore":
+        if tool of {_p} is not tagged with minecraft tag "pickaxes":
+            send "<red>Бур можно нанести только на кирку." to {_p}
+            stop
+
+    if {_id} is "autosmelt":
+        if tool of {_p} is not tagged with minecraft tag "pickaxes":
+            send "<red>Автоплавильню можно нанести только на кирку." to {_p}
+            stop
+
+    # Один предмет = одно кастомное зачарование.
+    if tool of {_p} has persistent data tag "{@enchant-tag}":
+        send "<red>На этом предмете уже есть кастомное зачарование." to {_p}
+        stop
+
+    if level of {_p} is less than {_cost}:
+        send "<red>Нужно уровней опыта: <aqua>%{_cost}%<red>. У тебя: <aqua>%level of {_p}%<red>." to {_p}
+        stop
+
+    remove {_cost} from level of {_p}
+    set text data tag "{@enchant-tag}" of tool of {_p} to {_id}
+
+    # Каждый кастомно зачарованный предмет получает Починку и Прочность III.
+    enchant tool of {_p} with mending
+    enchant tool of {_p} with unbreaking 3
+
+    add "<dark_gray>━━━━━━━━━━━━━━━━━━━━" to lore of tool of {_p}
+    add "<gray>Кастомное зачарование:" to lore of tool of {_p}
+    add "%{_display}%" to lore of tool of {_p}
+    add "<gray>Редкость: %{_rarity}%" to lore of tool of {_p}
+    add "<dark_gray>Цена: <aqua>%{_cost}% уровней" to lore of tool of {_p}
+    add "<dark_gray>Бонус: <light_purple>Починка <gray>и <light_purple>Прочность III" to lore of tool of {_p}
+
+    play sound "block.enchantment_table.use" at {_p}
+    send "<green>Зачарование %{_display}% <green>нанесено. Списано <aqua>%{_cost}% <green>уровней." to {_p}
+
+# -----------------------------------------------------------------------------
+# GUI — КАТЕГОРИИ И ДЕКОР
+# Пустые ячейки во всех меню заполнены чёрными стеклянными панелями.
+# Они и все остальные предметы GUI защищены от кликов и перетаскивания ниже.
+# -----------------------------------------------------------------------------
+function decorateEnchantMenu(inv: inventory):
+    set {_pane} to black stained glass pane named "<black> "
+    loop 27 times:
+        set {_slot} to loop-number - 1
+        set slot {_slot} of {_inv} to {_pane}
+
+function openMainEnchantMenu(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@main-title}"
+    decorateEnchantMenu({_menu})
+
+    set {_swords} to diamond sword named "<red><bold>⚔ Мечи"
+    set text data tag "{@menu-action-tag}" of {_swords} to "open-swords"
+    add "<gray>Вампиризм, Сокрушимость," to lore of {_swords}
+    add "<gray>Иссушимость и Отравление." to lore of {_swords}
+    add "<yellow>Нажми, чтобы открыть категорию." to lore of {_swords}
+    set slot 10 of {_menu} to {_swords}
+
+    set {_armor} to diamond chestplate named "<gold><bold>✦ Броня"
+    set text data tag "{@menu-action-tag}" of {_armor} to "open-armor"
+    add "<gray>Тепловиденье, Бесконечность," to lore of {_armor}
+    add "<gray>Адреналин и Стихия." to lore of {_armor}
+    add "<yellow>Нажми, чтобы открыть категорию." to lore of {_armor}
+    set slot 12 of {_menu} to {_armor}
+
+    set {_bows} to bow named "<yellow><bold>➹ Лук <dark_gray>и <light_purple>Щит"
+    set text data tag "{@menu-action-tag}" of {_bows} to "open-bows"
+    add "<gray>Детонатор и Спираль." to lore of {_bows}
+    add "<yellow>Нажми, чтобы открыть категорию." to lore of {_bows}
+    set slot 14 of {_menu} to {_bows}
+
+    set {_tools} to diamond pickaxe named "<aqua><bold>✦ Инструменты"
+    set text data tag "{@menu-action-tag}" of {_tools} to "open-tools"
+    add "<gray>Бур и Автоплавильня." to lore of {_tools}
+    add "<yellow>Нажми, чтобы открыть категорию." to lore of {_tools}
+    set slot 16 of {_menu} to {_tools}
+
+    set {_tutorial} to book named "<green><bold>📖 Как зачаровывать?"
+    set text data tag "{@menu-action-tag}" of {_tutorial} to "open-tutorial"
+    add "<gray>Короткая инструкция по системе." to lore of {_tutorial}
+    add "<yellow>Нажми, чтобы открыть." to lore of {_tutorial}
+    set slot 22 of {_menu} to {_tutorial}
+
+    open {_menu} to {_p}
+
+# Редкости обозначены материалом предмета прямо в меню:
+# железо — редкое, золото — эпическое, алмаз — мифическое, незерит — легендарное.
+function openSwordEnchantMenu(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@sword-title}"
+    decorateEnchantMenu({_menu})
+
+    set {_vampirism} to diamond sword named "<red><bold>♥ Вампиризм"
+    set text data tag "{@menu-enchant-tag}" of {_vampirism} to "vampirism"
+    add "<dark_gray>Мифическая редкость — алмазный предмет." to lore of {_vampirism}
+    add "<gray>Восстанавливает <white>35%% <gray>нанесённого урона." to lore of {_vampirism}
+    add "<gray>Максимум: <white>2 сердца <gray>за удар." to lore of {_vampirism}
+    add "<dark_gray>Цена: <aqua>{@vampirism-cost} уровней" to lore of {_vampirism}
+    add "<green>Нажми, держа меч в основной руке." to lore of {_vampirism}
+    set slot 10 of {_menu} to {_vampirism}
+
+    set {_crushing} to netherite sword named "<gold><bold>✗ Сокрушимость"
+    set text data tag "{@menu-enchant-tag}" of {_crushing} to "crushing"
+    add "<dark_gray>Легендарная редкость — незеритовый предмет." to lore of {_crushing}
+    add "<gray><white>20%% <gray>шанс нанести тройной урон." to lore of {_crushing}
+    add "<gray>При срабатывании создаёт визуальную молнию." to lore of {_crushing}
+    add "<gray>Меч с этим зачарованием не ломается." to lore of {_crushing}
+    add "<dark_gray>Цена: <aqua>{@crushing-cost} уровней" to lore of {_crushing}
+    add "<green>Нажми, держа меч в основной руке." to lore of {_crushing}
+    set slot 12 of {_menu} to {_crushing}
+
+    set {_withering} to golden sword named "<light_purple><bold>☠ Иссушимость"
+    set text data tag "{@menu-enchant-tag}" of {_withering} to "withering"
+    add "<dark_gray>Эпическая редкость — золотой предмет." to lore of {_withering}
+    add "<gray>Каждый удар накладывает Иссушение на <white>3 секунды<gray>." to lore of {_withering}
+    add "<gray><white>3%% <gray>шанс наложить Слепоту на <white>5 секунд<gray>." to lore of {_withering}
+    add "<dark_gray>Цена: <aqua>{@withering-cost} уровней" to lore of {_withering}
+    add "<green>Нажми, держа меч в основной руке." to lore of {_withering}
+    set slot 14 of {_menu} to {_withering}
+
+    set {_poisoning} to golden sword named "<light_purple><bold>☣ Отравление"
+    set text data tag "{@menu-enchant-tag}" of {_poisoning} to "poisoning"
+    add "<dark_gray>Эпическая редкость — золотой предмет." to lore of {_poisoning}
+    add "<gray>Каждый удар накладывает Отравление на <white>3 секунды<gray>." to lore of {_poisoning}
+    add "<gray><white>3%% <gray>шанс наложить Тошноту на <white>5 секунд<gray>." to lore of {_poisoning}
+    add "<dark_gray>Цена: <aqua>{@poisoning-cost} уровней" to lore of {_poisoning}
+    add "<green>Нажми, держа меч в основной руке." to lore of {_poisoning}
+    set slot 16 of {_menu} to {_poisoning}
+
+    set {_back} to arrow named "<gray>← Назад к категориям"
+    set text data tag "{@menu-action-tag}" of {_back} to "back"
+    set slot 22 of {_menu} to {_back}
+    open {_menu} to {_p}
+
+function openArmorEnchantMenu(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@armor-title}"
+    decorateEnchantMenu({_menu})
+
+    set {_thermalvision} to diamond helmet named "<red><bold>◉ Тепловиденье"
+    set text data tag "{@menu-enchant-tag}" of {_thermalvision} to "thermalvision"
+    add "<dark_gray>Мифическая редкость — алмазный предмет." to lore of {_thermalvision}
+    add "<gray>Постоянное ночное зрение, пока шлем надет." to lore of {_thermalvision}
+    add "<gray>Полный иммунитет к Слепоте и Тошноте." to lore of {_thermalvision}
+    add "<dark_gray>Цена: <aqua>{@thermalvision-cost} уровней" to lore of {_thermalvision}
+    add "<green>Нажми, держа шлем в основной руке." to lore of {_thermalvision}
+    set slot 10 of {_menu} to {_thermalvision}
+
+    set {_infinity} to netherite chestplate named "<gold><bold>∞ Бесконечность"
+    set text data tag "{@menu-enchant-tag}" of {_infinity} to "infinity"
+    add "<dark_gray>Легендарная редкость — незеритовый предмет." to lore of {_infinity}
+    add "<gray>Замедляет мобов и игроков рядом с владельцем:" to lore of {_infinity}
+    add "<gray>до <white>3 блоков<gray> — Замедление III" to lore of {_infinity}
+    add "<gray>до <white>6 блоков<gray> — Замедление II" to lore of {_infinity}
+    add "<gray>до <white>8 блоков<gray> — Замедление I" to lore of {_infinity}
+    add "<gray>Работает только при надетом нагруднике." to lore of {_infinity}
+    add "<dark_gray>Цена: <aqua>{@infinity-cost} уровней" to lore of {_infinity}
+    add "<green>Нажми, держа нагрудник в основной руке." to lore of {_infinity}
+    set slot 12 of {_menu} to {_infinity}
+
+    set {_adrenaline} to golden leggings named "<light_purple><bold>⚡ Адреналин"
+    set text data tag "{@menu-enchant-tag}" of {_adrenaline} to "adrenaline"
+    add "<dark_gray>Эпическая редкость — золотой предмет." to lore of {_adrenaline}
+    add "<gray>При половине здоровья или ниже: <white>Сила I<gray>." to lore of {_adrenaline}
+    add "<gray>При 2 сердцах или ниже: <white>Сила II<gray>." to lore of {_adrenaline}
+    add "<dark_gray>Цена: <aqua>{@adrenaline-cost} уровней" to lore of {_adrenaline}
+    add "<green>Нажми, держа поножи в основной руке." to lore of {_adrenaline}
+    set slot 14 of {_menu} to {_adrenaline}
+
+    set {_elemental} to diamond boots named "<red><bold>✦ Стихия"
+    set text data tag "{@menu-enchant-tag}" of {_elemental} to "firewalker"
+    add "<dark_gray>Мифическая редкость — алмазный предмет." to lore of {_elemental}
+    add "<gray>Пока ботинки надеты, дают бесконечные" to lore of {_elemental}
+    add "<gray>Огнестойкость и Подводное дыхание." to lore of {_elemental}
+    add "<dark_gray>Цена: <aqua>{@elemental-cost} уровней" to lore of {_elemental}
+    add "<green>Нажми, держа ботинки в основной руке." to lore of {_elemental}
+    set slot 16 of {_menu} to {_elemental}
+
+    set {_back} to arrow named "<gray>← Назад к категориям"
+    set text data tag "{@menu-action-tag}" of {_back} to "back"
+    set slot 22 of {_menu} to {_back}
+    open {_menu} to {_p}
+
+function openBowEnchantMenu(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@bow-title}"
+    decorateEnchantMenu({_menu})
+
+    # Лук оставлен базовым, как и щит: у этих предметов нет материальных тиров.
+    set {_explosive} to bow named "<red><bold>✹ Детонатор"
+    set text data tag "{@menu-enchant-tag}" of {_explosive} to "explosivearrow"
+    add "<dark_gray>Мифическая редкость." to lore of {_explosive}
+    add "<gray>Стрелы не требуются: лук создаёт их сам." to lore of {_explosive}
+    add "<gray>Попавшая стрела создаёт малый взрыв без ломания блоков." to lore of {_explosive}
+    add "<gray>Наносит <white>1.5 сердца <gray>всем живым существам" to lore of {_explosive}
+    add "<gray>в радиусе <white>3 блоков<gray>." to lore of {_explosive}
+    add "<dark_gray>Цена: <aqua>{@explosive-arrow-cost} уровней" to lore of {_explosive}
+    add "<green>Нажми, держа лук в основной руке." to lore of {_explosive}
+    set slot 11 of {_menu} to {_explosive}
+
+    set {_spiral} to shield named "<light_purple><bold>✦ Спираль"
+    set text data tag "{@menu-enchant-tag}" of {_spiral} to "spiral"
+    add "<dark_gray>Эпическая редкость." to lore of {_spiral}
+    add "<gray>Полностью отражает урон источнику атаки." to lore of {_spiral}
+    add "<gray>При блокировании слегка отталкивает его." to lore of {_spiral}
+    add "<dark_gray>Цена: <aqua>{@spiral-cost} уровней" to lore of {_spiral}
+    add "<green>Нажми, держа щит в основной руке." to lore of {_spiral}
+    set slot 15 of {_menu} to {_spiral}
+
+    set {_back} to arrow named "<gray>← Назад к категориям"
+    set text data tag "{@menu-action-tag}" of {_back} to "back"
+    set slot 22 of {_menu} to {_back}
+    open {_menu} to {_p}
+
+function openShieldEnchantMenu(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@shield-title}"
+    decorateEnchantMenu({_menu})
+
+    # У щита нет версии из золота, поэтому сохраняем его базовый вид.
+    set {_spiral} to shield named "<light_purple><bold>✦ Спираль"
+    set text data tag "{@menu-enchant-tag}" of {_spiral} to "spiral"
+    add "<dark_gray>Эпическая редкость." to lore of {_spiral}
+    add "<gray>Полностью отражает урон источнику атаки." to lore of {_spiral}
+    add "<gray>При блокировании слегка отталкивает его." to lore of {_spiral}
+    add "<dark_gray>Цена: <aqua>{@spiral-cost} уровней" to lore of {_spiral}
+    add "<green>Нажми, держа щит в основной руке." to lore of {_spiral}
+    set slot 13 of {_menu} to {_spiral}
+
+    set {_back} to arrow named "<gray>← Назад к категориям"
+    set text data tag "{@menu-action-tag}" of {_back} to "back"
+    set slot 22 of {_menu} to {_back}
+    open {_menu} to {_p}
+
+function openToolsEnchantMenu(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@tools-title}"
+    decorateEnchantMenu({_menu})
+
+    set {_autosmelt} to iron pickaxe named "<aqua><bold>♨ Автоплавильня"
+    set text data tag "{@menu-enchant-tag}" of {_autosmelt} to "autosmelt"
+    add "<dark_gray>Редкая редкость — железный предмет." to lore of {_autosmelt}
+    add "<gray>Сразу переплавляет все переплавляемые руды." to lore of {_autosmelt}
+    add "<gray>Железо, золото, медь, незерское золото" to lore of {_autosmelt}
+    add "<gray>и древние обломки." to lore of {_autosmelt}
+    add "<dark_gray>Цена: <aqua>{@autosmelt-cost} уровней" to lore of {_autosmelt}
+    add "<green>Нажми, держа кирку в основной руке." to lore of {_autosmelt}
+    set slot 11 of {_menu} to {_autosmelt}
+
+    set {_bore} to golden pickaxe named "<light_purple><bold>✦ Бур"
+    set text data tag "{@menu-enchant-tag}" of {_bore} to "bore"
+    add "<dark_gray>Эпическая редкость — золотой предмет." to lore of {_bore}
+    add "<gray>Ломает подходящие блоки в области <white>3×3<gray>." to lore of {_bore}
+    add "<gray>Плоскость выбирается по направлению взгляда." to lore of {_bore}
+    add "<dark_gray>Цена: <aqua>{@bore-cost} уровней" to lore of {_bore}
+    add "<green>Нажми, держа кирку в основной руке." to lore of {_bore}
+    set slot 15 of {_menu} to {_bore}
+
+    set {_back} to arrow named "<gray>← Назад к категориям"
+    set text data tag "{@menu-action-tag}" of {_back} to "back"
+    set slot 22 of {_menu} to {_back}
+    open {_menu} to {_p}
+
+function openEnchantTutorial(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@tutorial-title}"
+    decorateEnchantMenu({_menu})
+
+    set {_guide} to book named "<green><bold>📖 Инструкция"
+    add "<gray>1. Возьми нужный предмет в основную руку." to lore of {_guide}
+    add "<gray>2. Открой меню командой <white>/ce<gray>." to lore of {_guide}
+    add "<gray>3. Выбери категорию и нужное зачарование." to lore of {_guide}
+    add "<gray>4. Нажми на предмет зачарования в меню." to lore of {_guide}
+    add "<yellow>Тип предмета и число уровней проверяются автоматически." to lore of {_guide}
+    add "<red>На одном предмете может быть только одно кастомное зачарование." to lore of {_guide}
+    add "<light_purple>Все кастомно зачарованные предметы получают" to lore of {_guide}
+    add "<light_purple>Починку и Прочность III." to lore of {_guide}
+    set slot 4 of {_menu} to {_guide}
+
+    set {_rare} to iron ingot named "<aqua><bold>Редкая"
+    add "<gray>В GUI отображается железным предметом." to lore of {_rare}
+    set slot 10 of {_menu} to {_rare}
+
+    set {_epic} to gold ingot named "<light_purple><bold>Эпическая"
+    add "<gray>В GUI отображается золотым предметом." to lore of {_epic}
+    set slot 12 of {_menu} to {_epic}
+
+    set {_mythic} to diamond named "<red><bold>Мифическая"
+    add "<gray>В GUI отображается алмазным предметом." to lore of {_mythic}
+    set slot 14 of {_menu} to {_mythic}
+
+    set {_legendary} to netherite ingot named "<gold><bold>Легендарная"
+    add "<gray>В GUI отображается незеритовым предметом." to lore of {_legendary}
+    set slot 16 of {_menu} to {_legendary}
+
+    set {_back} to arrow named "<gray>← Назад к категориям"
+    set text data tag "{@menu-action-tag}" of {_back} to "back"
+    set slot 22 of {_menu} to {_back}
+    open {_menu} to {_p}
+
+# Единственная команда открытия GUI. /custom_enchant намеренно удалена.
+command /custom_enchants:
+    aliases: ce, customenchants, ce_list
+    executable by: players
+    trigger:
+        openMainEnchantMenu(player)
+
+# Обработчик нажатий в GUI.
+function handleCategoryMenuClick(p: player, clicked: item type):
+    set {_action} to text data tag "{@menu-action-tag}" of {_clicked}
+    if {_action} is "back":
+        openMainEnchantMenu({_p})
+        stop
+
+    set {_clicked-enchant} to text data tag "{@menu-enchant-tag}" of {_clicked}
+    if {_clicked-enchant} is set:
+        applyCustomEnchant({_p}, {_clicked-enchant})
+
+on inventory click:
+    if name of player's top inventory is "{@main-title}":
+        cancel event
+        if event-item is air:
+            stop
+
+        set {_action} to text data tag "{@menu-action-tag}" of event-item
+        if {_action} is "open-swords":
+            openSwordEnchantMenu(player)
+        else if {_action} is "open-armor":
+            openArmorEnchantMenu(player)
+        else if {_action} is "open-bows":
+            openBowEnchantMenu(player)
+        else if {_action} is "open-shields":
+            openShieldEnchantMenu(player)
+        else if {_action} is "open-tools":
+            openToolsEnchantMenu(player)
+        else if {_action} is "open-tutorial":
+            openEnchantTutorial(player)
+        stop
+
+    if name of player's top inventory is "{@sword-title}":
+        cancel event
+        if event-item is not air:
+            handleCategoryMenuClick(player, event-item)
+        stop
+
+    if name of player's top inventory is "{@armor-title}":
+        cancel event
+        if event-item is not air:
+            handleCategoryMenuClick(player, event-item)
+        stop
+
+    if name of player's top inventory is "{@bow-title}":
+        cancel event
+        if event-item is not air:
+            handleCategoryMenuClick(player, event-item)
+        stop
+
+    if name of player's top inventory is "{@shield-title}":
+        cancel event
+        if event-item is not air:
+            handleCategoryMenuClick(player, event-item)
+        stop
+
+    if name of player's top inventory is "{@tools-title}":
+        cancel event
+        if event-item is not air:
+            handleCategoryMenuClick(player, event-item)
+        stop
+
+    if name of player's top inventory is "{@tutorial-title}":
+        cancel event
+        if event-item is not air:
+            handleCategoryMenuClick(player, event-item)
+
+# Не даёт перенести декоративные стёкла или другие предметы меню через drag.
+on inventory drag:
+    if name of player's top inventory is "{@main-title}":
+        cancel event
+    else if name of player's top inventory is "{@sword-title}":
+        cancel event
+    else if name of player's top inventory is "{@armor-title}":
+        cancel event
+    else if name of player's top inventory is "{@bow-title}":
+        cancel event
+    else if name of player's top inventory is "{@shield-title}":
+        cancel event
+    else if name of player's top inventory is "{@tools-title}":
+        cancel event
+    else if name of player's top inventory is "{@tutorial-title}":
+        cancel event
+
+# -----------------------------------------------------------------------------
+# СПИРАЛЬ — отражает урон и слегка отталкивает источник атаки.
+# -----------------------------------------------------------------------------
+on damage:
+    if victim is a player:
+        if victim is blocking:
+            if text data tag "{@enchant-tag}" of victim's active tool is "spiral":
+                set {_source} to causing entity of event-damage source
+                if {_source} is a living entity:
+                    # Спираль не отражает урон и не отталкивает соклановца.
+                    if {_source} is a player:
+                        if clanAreTeammates(victim, {_source}) is true:
+                            stop
+
+                    # Регионы не допускают урон или принудительное перемещение
+                    # неоператоров внутри защищённой зоны.
+                    if rgIsProtectedPlayer(victim) is true:
+                        stop
+                    if {_source} is a player:
+                        if rgIsProtectedPlayer({_source}) is true:
+                            stop
+                    set {_returned-damage} to damage
+                    cancel event
+                    damage {_source} by {_returned-damage}
+                    push {_source} away from location of victim at speed 0.45
+
+                    # Событие выше отменено, поэтому pvp_mode.sk его уже не увидит:
+                    # включаем режим боя вручную, иначе Спираль = бой без PvP-таймера.
+                    if {_source} is a player:
+                        if {_source} is not victim:
+                            pvpStart(victim, {_source})
+
+# -----------------------------------------------------------------------------
+# МЕЧИ: ВАМПИРИЗМ, СОКРУШИМОСТЬ, ИССУШИМОСТЬ И ОТРАВЛЕНИЕ
+# -----------------------------------------------------------------------------
+on damage:
+    if attacker is a player:
+        # В защищённом регионе не запускаются побочные эффекты мечей.
+        if rgIsProtectedPlayer(attacker) is true:
+            stop
+        if victim is a player:
+            if rgIsProtectedPlayer(victim) is true:
+                stop
+            # Никакие эффекты мечей не применяются к игроку из того же клана.
+            if clanAreTeammates(attacker, victim) is true:
+                stop
+        # Стрела, выпущенная до смены предмета в руке, не должна считаться ударом мечом.
+        if damage cause is projectile:
+            stop
+
+        set {_ench} to text data tag "{@enchant-tag}" of attacker's tool
+
+        if {_ench} is "vampirism":
+            if final damage is greater than 0:
+                set {_heal} to final damage * 0.35
+                if {_heal} is greater than 2:
+                    set {_heal} to 2
+                heal attacker by {_heal}
+                play sound "entity.experience_orb.pickup" at volume 0.35 and pitch 1.4 at attacker
+
+        if {_ench} is "crushing":
+            chance of 20%:
+                set damage to damage * 3
+                strike lightning effect at victim
+
+        if {_ench} is "withering":
+            if victim is a living entity:
+                if final damage is greater than 0:
+                    apply wither to victim for 3 seconds
+                    chance of 3%:
+                        apply blindness to victim for 5 seconds
+
+        if {_ench} is "poisoning":
+            if victim is a living entity:
+                if final damage is greater than 0:
+                    apply poison to victim for 3 seconds
+                    chance of 3%:
+                        apply nausea to victim for 5 seconds
+
+# Сокрушимость: меч не теряет прочность.
+on item damage:
+    if text data tag "{@enchant-tag}" of event-item is "crushing":
+        cancel event
+
+# -----------------------------------------------------------------------------
+# ДЕТОНАТОР — помечаем стрелу при выстреле из зачарованного лука.
+# При попадании создаётся визуальный взрыв без разрушения блоков и одинаковый
+# урон 1.5 сердца всем живым существам в радиусе 3 блоков.
+# -----------------------------------------------------------------------------
+on shoot:
+    if shooter is a player:
+        if projectile is an arrow:
+            if text data tag "{@enchant-tag}" of shooter's tool is "explosivearrow":
+                set text data tag "ce:explosive-arrow" of projectile to "yes"
+
+# Детонатор сам создаёт стрелу: обычные стрелы в инвентаре не нужны.
+# Дополнительный Skript-cooldown не используется.
+on right click using bow:
+    if text data tag "{@enchant-tag}" of player's tool is "explosivearrow":
+        cancel event
+        shoot arrow from player at speed 3
+        set text data tag "ce:explosive-arrow" of last shot arrow to "yes"
+        play sound "entity.arrow.shoot" at player
+
+on projectile hit:
+    if text data tag "ce:explosive-arrow" of event-projectile is "yes":
+        set {_blast-location} to location of event-projectile
+        set {_shooter} to shooter of event-projectile
+        create explosion effect at {_blast-location}
+
+        # Взрыв не ломает блоки. Стрелок внутри защищённого региона урон не наносит
+        # (этот урон идёт без источника, обычная защита регионов его не поймала бы).
+        set {_blast-allowed} to true
+        if {_shooter} is a player:
+            if rgIsProtectedPlayer({_shooter}) is true:
+                set {_blast-allowed} to false
+
+        if {_blast-allowed} is true:
+            loop all living entities in radius 3 around {_blast-location}:
+                set {_can-damage} to true
+                if loop-entity is an armor stand:
+                    set {_can-damage} to false
+                # Жители, рамки и прочие существа внутри региона неприкосновенны.
+                # Игроков в регионе отсекает сама защита регионов (событие damage).
+                if loop-entity is not a player:
+                    if rgIsProtectedLocation(location of loop-entity) is true:
+                        set {_can-damage} to false
+                # Соклановцы не получают урон взрыва.
+                if loop-entity is a player:
+                    if {_shooter} is a player:
+                        if clanAreTeammates({_shooter}, loop-entity) is true:
+                            set {_can-damage} to false
+                if {_can-damage} is true:
+                    damage loop-entity by 1.5 hearts
+                    # Урон без источника не включает PvP-режим сам, делаем это вручную.
+                    if {_shooter} is a player:
+                        if loop-entity is a player:
+                            if loop-entity is not {_shooter}:
+                                if rgIsProtectedPlayer(loop-entity) is false:
+                                    pvpStart({_shooter}, loop-entity)
+
+        delete event-projectile
+
+# -----------------------------------------------------------------------------
+# БЕСКОНЕЧНОСТЬ — замедляет мобов и игроков вокруг владельца нагрудника.
+# Для работы нужен только сам надетый нагрудник, полный сет больше не требуется.
+# -----------------------------------------------------------------------------
+function applyInfinityAura(wearer: player):
+    # Из защищённого региона замедлять окружающих нельзя.
+    if rgIsProtectedPlayer({_wearer}) is true:
+        stop
+    loop all living entities in radius 8 around {_wearer}:
+        if loop-entity is not {_wearer}:
+            set {_is-teammate} to false
+            if loop-entity is a player:
+                if clanAreTeammates({_wearer}, loop-entity) is true:
+                    set {_is-teammate} to true
+
+            # Бесконечность замедляет мобов и чужих игроков, но не соклановцев.
+            if {_is-teammate} is false:
+                set {_distance} to distance between location of {_wearer} and location of loop-entity
+                if {_distance} is less than or equal to 3:
+                    apply slowness 3 to loop-entity for 15 ticks
+                else if {_distance} is less than or equal to 6:
+                    apply slowness 2 to loop-entity for 15 ticks
+                else:
+                    apply slowness 1 to loop-entity for 15 ticks
+
+every 10 ticks:
+    loop all players:
+        if text data tag "{@enchant-tag}" of chestplate of loop-player is "infinity":
+            applyInfinityAura(loop-player)
+
+# -----------------------------------------------------------------------------
+# ТЕПЛОВИДЕНЬЕ — ночное зрение и иммунитет к Слепоте/Тошноте.
+# Ночные эффекты обновляются коротким интервалом, а при снятии шлема удаляются.
+# -----------------------------------------------------------------------------
+every 10 ticks:
+    loop all players:
+        if text data tag "{@enchant-tag}" of helmet of loop-player is "thermalvision":
+            remove blindness from loop-player
+            remove nausea from loop-player
+            if loop-player does not have night vision:
+                apply infinite night vision to loop-player
+
+on entity potion effect of blindness added:
+    if event-entity is a player:
+        if text data tag "{@enchant-tag}" of helmet of event-entity is "thermalvision":
+            cancel event
+
+on entity potion effect of nausea added:
+    if event-entity is a player:
+        if text data tag "{@enchant-tag}" of helmet of event-entity is "thermalvision":
+            cancel event
+
+on helmet change:
+    if text data tag "{@enchant-tag}" of old armor item is "thermalvision":
+        remove night vision from player
+
+# -----------------------------------------------------------------------------
+# АДРЕНАЛИН — эффект силы активен только пока поножи надеты.
+# 1 единица Skript здоровья = одно целое сердце.
+# -----------------------------------------------------------------------------
+every 10 ticks:
+    loop all players:
+        if text data tag "{@enchant-tag}" of leggings of loop-player is "adrenaline":
+            set {_half-health} to max health of loop-player / 2
+            # У стандартного игрока максимум 10 сердец: половина = 5,
+            # а Сила II включается строго на 2 сердцах и ниже.
+            if health of loop-player is less than or equal to 2:
+                apply strength 2 to loop-player for 15 ticks
+            else if health of loop-player is less than or equal to {_half-health}:
+                apply strength 1 to loop-player for 15 ticks
+
+on leggings change:
+    if text data tag "{@enchant-tag}" of old armor item is "adrenaline":
+        remove strength from player
+
+# -----------------------------------------------------------------------------
+# СТИХИЯ — мифические ботинки с бесконечной Огнестойкостью и Подводным дыханием.
+# Эффекты существуют только пока ботинки надеты и сразу снимаются при их смене.
+# -----------------------------------------------------------------------------
+every 10 ticks:
+    loop all players:
+        if text data tag "{@enchant-tag}" of boots of loop-player is "firewalker":
+            if loop-player does not have fire resistance:
+                apply infinite fire resistance to loop-player
+            if loop-player does not have water breathing:
+                apply infinite water breathing to loop-player
+
+on boots change:
+    if text data tag "{@enchant-tag}" of old armor item is "firewalker":
+        remove fire resistance from player
+        remove water breathing from player
+
+# -----------------------------------------------------------------------------
+# БУР — надёжный 3×3 без вложенных Skript-циклов.
+# Сначала определяется плоскость, затем ломаются ровно восемь соседних блоков.
+# Это исключает ситуацию, в которой из-за вложенных циклов ломалось лишь 3 блока.
+# -----------------------------------------------------------------------------
+function breakBoreTarget(p: player, target: block, origin: block):
+    # Бур ломает блоки напрямую, поэтому отдельно спрашиваем защиту региона.
+    if rgCanModifyBlock({_p}, {_target}) is false:
+        stop
+    if {_target} is not {_origin}:
+        if {_target} is not air:
+            if tool of {_p} is the preferred tool for {_target}:
+                break {_target} naturally using tool of {_p}
+
+function mineBoreArea(p: player, origin: block):
+    set {_origin-location} to location of {_origin}
+    set {_x} to x-coordinate of {_origin-location}
+    set {_y} to y-coordinate of {_origin-location}
+    set {_z} to z-coordinate of {_origin-location}
+    set {_plane} to "yz"
+
+    # Взгляд вверх/вниз: горизонтальная плоскость XZ.
+    if pitch of {_p} is greater than 55:
+        set {_plane} to "xz"
+    else if pitch of {_p} is less than -55:
+        set {_plane} to "xz"
+    else:
+        # Yaw приводим к диапазону 0–360 (Skript может отдавать и отрицательные
+        # значения). Юг ≈ 0/360, север ≈ 180 — смотрим вдоль оси Z, плоскость XY.
+        # Восток ≈ 270 и запад ≈ 90 — смотрим вдоль оси X, плоскость YZ.
+        set {_yaw} to yaw of {_p}
+        while {_yaw} is less than 0:
+            add 360 to {_yaw}
+        while {_yaw} is greater than or equal to 360:
+            subtract 360 from {_yaw}
+        if {_yaw} is less than 45:
+            set {_plane} to "xy"
+        else if {_yaw} is greater than or equal to 315:
+            set {_plane} to "xy"
+        else if {_yaw} is greater than or equal to 135:
+            if {_yaw} is less than 225:
+                set {_plane} to "xy"
+
+    if {_plane} is "xz":
+        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z} - 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} - 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z} - 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z} + 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} + 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z} + 1, world of {_p}), {_origin})
+
+    else if {_plane} is "xy":
+        breakBoreTarget({_p}, block at location({_x} - 1, {_y} - 1, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} + 1, {_y} - 1, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} - 1, {_y}, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} + 1, {_y}, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} - 1, {_y} + 1, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x} + 1, {_y} + 1, {_z}, world of {_p}), {_origin})
+
+    else:
+        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z} - 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y} - 1, {_z} + 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} - 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y}, {_z} + 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z} - 1, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z}, world of {_p}), {_origin})
+        breakBoreTarget({_p}, block at location({_x}, {_y} + 1, {_z} + 1, world of {_p}), {_origin})
+
+on break:
+    # У hanging-сущностей нет блока и они не относятся к механике Бура.
+    if event-block is not set:
+        stop
+    if {ce.bore-running::%uuid of player%} is set:
+        stop
+    # Не запускаем 3×3-ломание в защищённом регионе.
+    if rgCanModifyBlock(player, event-block) is false:
+        stop
+    if text data tag "{@enchant-tag}" of player's tool is "bore":
+        set {ce.bore-running::%uuid of player%} to true
+        mineBoreArea(player, event-block)
+        delete {ce.bore-running::%uuid of player%}
+
+# -----------------------------------------------------------------------------
+# АВТОПЛАВИЛЬНЯ — заменяет обычный дроп готовым результатом плавки.
+# Опыт добычи сохраняется: отменяются только предметы-дропы блока.
+# -----------------------------------------------------------------------------
+on break:
+    # У hanging-сущностей нет блока и они не относятся к Автоплавильне.
+    if event-block is not set:
+        stop
+    # Автоплавильня не выдаёт ресурсы за отменённое защищённое разрушение.
+    if rgCanModifyBlock(player, event-block) is false:
+        stop
+    if text data tag "{@enchant-tag}" of player's tool is "autosmelt":
+        # Шёлковое касание: руда выпадает рудой, как в ванили.
+        if player's tool is enchanted with silk touch:
+            stop
+
+        delete {_smelted}
+        set {_amount} to 1
+        set {_fortune-ok} to false
+
+        if event-block is iron ore:
+            set {_smelted} to iron ingot
+            set {_fortune-ok} to true
+        else if event-block is deepslate iron ore:
+            set {_smelted} to iron ingot
+            set {_fortune-ok} to true
+        else if event-block is gold ore:
+            set {_smelted} to gold ingot
+            set {_fortune-ok} to true
+        else if event-block is deepslate gold ore:
+            set {_smelted} to gold ingot
+            set {_fortune-ok} to true
+        else if event-block is nether gold ore:
+            set {_smelted} to gold ingot
+        else if event-block is copper ore:
+            set {_smelted} to copper ingot
+            set {_fortune-ok} to true
+            # Медная руда в ванили даёт 2–5 сырой меди, а не одну.
+            set {_amount} to random integer between 2 and 5
+        else if event-block is deepslate copper ore:
+            set {_smelted} to copper ingot
+            set {_fortune-ok} to true
+            set {_amount} to random integer between 2 and 5
+        else if event-block is ancient debris:
+            set {_smelted} to netherite scrap
+
+        if {_smelted} is set:
+            # Удача работает как у обычной руды: множитель (случайно 0..Удача+1) - 1.
+            if {_fortune-ok} is true:
+                set {_fortune} to level of fortune of player's tool
+                if {_fortune} is greater than 0:
+                    set {_bonus} to (random integer between 0 and ({_fortune} + 1)) - 1
+                    if {_bonus} is greater than 0:
+                        set {_amount} to {_amount} * ({_bonus} + 1)
+            cancel drops of items
+            give {_amount} of {_smelted} to player

@@ -1,0 +1,307 @@
+# ============================================================================
+# Jobs — Skript 2.16.2 / Paper 26.2
+# Без аддонов. Официальный источник уровней для Custom Enchants.
+#
+# Зависимость: regions.sk должен быть загружен, чтобы работа не приносила XP
+# за попытки ломать блоки в защищённых регионах.
+# ============================================================================
+
+options:
+    jobs-title: <dark_gray>Работы
+    jobs-prefix: <dark_gray>[<gold>Работы<dark_gray>] <reset>
+    jobs-menu-tag: jobs:menu-job
+    job-switch-cooldown: 5 minutes
+    killer-repeat-cooldown: 10 minutes
+    # Только для текста в меню (Skript выводит timespan по-английски).
+    job-switch-cooldown-text: 5 минут
+    killer-repeat-cooldown-text: 10 минут
+
+    miner-unlock-stone: 256
+    lumberjack-unlock-logs: 64
+    killer-unlock-kills: 3
+
+# -----------------------------------------------------------------------------
+# ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+# -----------------------------------------------------------------------------
+function jobsProgress(p: player, job: text) :: number:
+    set {_progress} to {jobs.progress::%{_job}%::%uuid of {_p}%}
+    if {_progress} is not set:
+        return 0
+    return {_progress}
+
+function jobsIsUnlocked(p: player, job: text) :: boolean:
+    if {_job} is "miner":
+        if jobsProgress({_p}, "miner") is greater than or equal to {@miner-unlock-stone}:
+            return true
+    else if {_job} is "lumberjack":
+        if jobsProgress({_p}, "lumberjack") is greater than or equal to {@lumberjack-unlock-logs}:
+            return true
+    else if {_job} is "killer":
+        if jobsProgress({_p}, "killer") is greater than or equal to {@killer-unlock-kills}:
+            return true
+    return false
+
+function jobsName(job: text) :: text:
+    if {_job} is "miner":
+        return "<aqua><bold>Шахтёр"
+    if {_job} is "lumberjack":
+        return "<green><bold>Дровосек"
+    if {_job} is "killer":
+        return "<red><bold>Убийца"
+    return "<gray>Без работы"
+
+# XP — это именно обычные очки опыта Minecraft, а не уровни.
+function jobsGiveXP(p: player, amount: number, label: text):
+    # "xp" принимает число/переменную; это сырые очки Minecraft, не уровни.
+    give {_amount} xp to {_p}
+    send action bar "<green><bold>+%{_amount}% XP <dark_gray>• <gray>%{_label}%" to {_p}
+
+function jobsOpenMenu(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@jobs-title}"
+    set {_pane} to black stained glass pane named "<black> "
+    loop 27 times:
+        set {_slot} to loop-number - 1
+        set slot {_slot} of {_menu} to {_pane}
+
+    # ШАХТЁР
+    if jobsIsUnlocked({_p}, "miner") is true:
+        set {_miner} to diamond pickaxe named "<aqua><bold>Шахтёр"
+        add "<dark_gray>Работа с камнем и горными породами." to lore of {_miner}
+        add "<gray>Камень: <green>+1 XP" to lore of {_miner}
+        add "<gray>Сланец, туф и кальцит: <green>+2 XP" to lore of {_miner}
+        add "<dark_gray>Руды не дают награду работы." to lore of {_miner}
+        add "<green>Работа разблокирована." to lore of {_miner}
+    else:
+        set {_miner-progress} to jobsProgress({_p}, "miner")
+        set {_miner} to barrier named "<red><bold>Шахтёр"
+        add "<gray>Камень: <green>+1 XP" to lore of {_miner}
+        add "<gray>Сланец: <green>+2 XP" to lore of {_miner}
+        add "<dark_gray>Открой, добыв обычный камень:" to lore of {_miner}
+        add "<yellow>%{_miner-progress}%<gray>/{@miner-unlock-stone}" to lore of {_miner}
+        add "<red><bold>ЗАБЛОКИРОВАНО" to lore of {_miner}
+    set text data tag "{@jobs-menu-tag}" of {_miner} to "miner"
+    if {jobs.current::%uuid of {_p}%} is "miner":
+        add "<aqua><bold>Вы уже работаете Шахтёром." to lore of {_miner}
+    else:
+        add "<green>Нажми, чтобы выбрать работу." to lore of {_miner}
+    set slot 10 of {_menu} to {_miner}
+
+    # ДРОВОСЕК
+    if jobsIsUnlocked({_p}, "lumberjack") is true:
+        set {_lumberjack} to diamond axe named "<green><bold>Дровосек"
+        add "<dark_gray>Работа со всеми видами брёвен." to lore of {_lumberjack}
+        add "<gray>Любое бревно: <green>+1 XP" to lore of {_lumberjack}
+        add "<green>Работа разблокирована." to lore of {_lumberjack}
+    else:
+        set {_lumberjack-progress} to jobsProgress({_p}, "lumberjack")
+        set {_lumberjack} to barrier named "<red><bold>Дровосек"
+        add "<gray>Любое бревно: <green>+1 XP" to lore of {_lumberjack}
+        add "<dark_gray>Открой, добыв брёвна любых видов:" to lore of {_lumberjack}
+        add "<yellow>%{_lumberjack-progress}%<gray>/{@lumberjack-unlock-logs}" to lore of {_lumberjack}
+        add "<red><bold>ЗАБЛОКИРОВАНО" to lore of {_lumberjack}
+    set text data tag "{@jobs-menu-tag}" of {_lumberjack} to "lumberjack"
+    if {jobs.current::%uuid of {_p}%} is "lumberjack":
+        add "<green><bold>Вы уже работаете Дровосеком." to lore of {_lumberjack}
+    else:
+        add "<green>Нажми, чтобы выбрать работу." to lore of {_lumberjack}
+    set slot 13 of {_menu} to {_lumberjack}
+
+    # УБИЙЦА
+    if jobsIsUnlocked({_p}, "killer") is true:
+        set {_killer} to diamond sword named "<red><bold>Убийца"
+        add "<dark_gray>Награда за честные PvP-убийства." to lore of {_killer}
+        add "<gray>Убийство игрока: <green>+15 XP" to lore of {_killer}
+        add "<dark_gray>Один и тот же игрок засчитывается" to lore of {_killer}
+        add "<dark_gray>не чаще раза в {@killer-repeat-cooldown-text}." to lore of {_killer}
+        add "<green>Работа разблокирована." to lore of {_killer}
+    else:
+        set {_killer-progress} to jobsProgress({_p}, "killer")
+        set {_killer} to barrier named "<red><bold>Убийца"
+        add "<gray>Убийство игрока: <green>+15 XP" to lore of {_killer}
+        add "<dark_gray>Открой, убив игроков:" to lore of {_killer}
+        add "<yellow>%{_killer-progress}%<gray>/{@killer-unlock-kills}" to lore of {_killer}
+        add "<red><bold>ЗАБЛОКИРОВАНО" to lore of {_killer}
+    set text data tag "{@jobs-menu-tag}" of {_killer} to "killer"
+    if {jobs.current::%uuid of {_p}%} is "killer":
+        add "<red><bold>Вы уже работаете Убийцей." to lore of {_killer}
+    else:
+        add "<green>Нажми, чтобы выбрать работу." to lore of {_killer}
+    set slot 16 of {_menu} to {_killer}
+
+    # Информационная карточка внизу.
+    set {_info} to book named "<gold><bold>Информация о работе"
+    set {_current} to {jobs.current::%uuid of {_p}%}
+    if {_current} is set:
+        add "<gray>Текущая работа: %jobsName({_current})%" to lore of {_info}
+    else:
+        add "<gray>Текущая работа: <red>не выбрана" to lore of {_info}
+    add "<dark_gray>Одновременно можно иметь только одну работу." to lore of {_info}
+    add "<dark_gray>Смена работы доступна раз в {@job-switch-cooldown-text}." to lore of {_info}
+
+    if {jobs.last-change::%uuid of {_p}%} is set:
+        set {_available-at} to {@job-switch-cooldown} after {jobs.last-change::%uuid of {_p}%}
+        if {_available-at} is in the future:
+            set {_left} to difference between {_available-at} and now
+            add "<yellow>До смены: %{_left}%" to lore of {_info}
+        else:
+            add "<green>Сменить работу можно сейчас." to lore of {_info}
+    else:
+        add "<green>Выберите первую работу." to lore of {_info}
+    set slot 22 of {_menu} to {_info}
+
+    open {_menu} to {_p}
+
+function jobsSelect(p: player, job: text):
+    if jobsIsUnlocked({_p}, {_job}) is false:
+        send "{@jobs-prefix}<red>Эта работа пока заблокирована. Выполни условие разблокировки." to {_p}
+        stop
+
+    set {_current} to {jobs.current::%uuid of {_p}%}
+    if {_current} is {_job}:
+        send "{@jobs-prefix}<yellow>Эта работа уже выбрана." to {_p}
+        stop
+
+    if {jobs.last-change::%uuid of {_p}%} is set:
+        set {_available-at} to {@job-switch-cooldown} after {jobs.last-change::%uuid of {_p}%}
+        if {_available-at} is in the future:
+            set {_left} to difference between {_available-at} and now
+            send "{@jobs-prefix}<red>Сменить работу можно через <yellow>%{_left}%<red>." to {_p}
+            stop
+
+    set {jobs.current::%uuid of {_p}%} to {_job}
+    set {jobs.last-change::%uuid of {_p}%} to now
+    close {_p}'s inventory
+    play sound "entity.player.levelup" at {_p}
+    send "{@jobs-prefix}<green>Вы выбрали работу %jobsName({_job})%<green>." to {_p}
+
+# -----------------------------------------------------------------------------
+# GUI И КОМАНДА
+# -----------------------------------------------------------------------------
+command /jobs:
+    executable by: players
+    trigger:
+        jobsOpenMenu(player)
+
+on inventory click:
+    if name of player's top inventory is "{@jobs-title}":
+        cancel event
+        if event-item is air:
+            stop
+        set {_job} to text data tag "{@jobs-menu-tag}" of event-item
+        if {_job} is set:
+            jobsSelect(player, {_job})
+
+on inventory drag:
+    if name of player's top inventory is "{@jobs-title}":
+        cancel event
+
+# -----------------------------------------------------------------------------
+# ПРОГРЕСС РАЗБЛОКИРОВКИ И РАБОТА ШАХТЁРА/ДРОВОСЕКА
+# -----------------------------------------------------------------------------
+on break:
+    # Hanging-сущности не имеют event-block и не относятся к работам.
+    if event-block is not set:
+        stop
+    if event is cancelled:
+        stop
+
+    # Внутри регионов нельзя фармить прогресс или XP за отменённое разрушение.
+    if rgIsProtectedBlock(event-block) is true:
+        stop
+
+    # Разблокировка Шахтёра требует только обычный stone — не cobblestone.
+    if event-block is stone:
+        add 1 to {jobs.progress::miner::%uuid of player%}
+        if {jobs.progress::miner::%uuid of player%} is {@miner-unlock-stone}:
+            send action bar "<green><bold>✓ <gray>Работа <aqua>Шахтёр <gray>разблокирована! <yellow>/jobs" to player
+
+    # Тег logs включает все стандартные брёвна, стебли Незера и stripped-варианты.
+    if event-block is tagged with minecraft tag "logs":
+        add 1 to {jobs.progress::lumberjack::%uuid of player%}
+        if {jobs.progress::lumberjack::%uuid of player%} is {@lumberjack-unlock-logs}:
+            send action bar "<green><bold>✓ <gray>Работа <green>Дровосек <gray>разблокирована! <yellow>/jobs" to player
+
+    set {_job} to {jobs.current::%uuid of player%}
+    if {_job} is "lumberjack":
+        if event-block is tagged with minecraft tag "logs":
+            jobsGiveXP(player, 1, "Дровосек")
+        stop
+
+    if {_job} is not "miner":
+        stop
+
+    # Обычные горные породы.
+    if event-block is stone:
+        jobsGiveXP(player, 1, "Шахтёр")
+    else if event-block is deepslate:
+        jobsGiveXP(player, 2, "Шахтёр")
+    else if event-block is granite:
+        jobsGiveXP(player, 1, "Шахтёр")
+    else if event-block is diorite:
+        jobsGiveXP(player, 1, "Шахтёр")
+    else if event-block is andesite:
+        jobsGiveXP(player, 1, "Шахтёр")
+    else if event-block is tuff:
+        jobsGiveXP(player, 2, "Шахтёр")
+    else if event-block is calcite:
+        jobsGiveXP(player, 2, "Шахтёр")
+
+# -----------------------------------------------------------------------------
+# УБИЙЦА — засчитывает реальное PvP, а не смерть от мобов/падения.
+# Один и тот же игрок даёт награду тому же убийце не чаще раза в 10 минут.
+# -----------------------------------------------------------------------------
+on damage:
+    if event is cancelled:
+        stop
+    if victim is not a player:
+        stop
+
+    set {_source} to causing entity of event-damage source
+    if {_source} is not a player:
+        stop
+    if {_source} is victim:
+        stop
+    if clanAreTeammates({_source}, victim) is true:
+        stop
+    if rgIsProtectedLocation(location of {_source}) is true:
+        stop
+    if rgIsProtectedLocation(location of victim) is true:
+        stop
+
+    set {jobs.last-damager::%uuid of victim%} to uuid of {_source}
+    set {jobs.last-damage-at::%uuid of victim%} to now
+
+on death:
+    if victim is not a player:
+        stop
+
+    set {_victim-uuid} to uuid of victim
+    set {_killer-uuid} to {jobs.last-damager::%{_victim-uuid}%}
+    set {_last-hit} to {jobs.last-damage-at::%{_victim-uuid}%}
+    delete {jobs.last-damager::%{_victim-uuid}%}
+    delete {jobs.last-damage-at::%{_victim-uuid}%}
+
+    if {_killer-uuid} is not set:
+        stop
+    if {_last-hit} is not set:
+        stop
+    if difference between now and {_last-hit} is greater than 15 seconds:
+        stop
+
+    # Защита от фарма на одном и том же друге/альт-аккаунте.
+    set {_pair-last-kill} to {jobs.killer-pair::%{_killer-uuid}%::%{_victim-uuid}%}
+    if {_pair-last-kill} is set:
+        if difference between now and {_pair-last-kill} is less than {@killer-repeat-cooldown}:
+            stop
+    set {jobs.killer-pair::%{_killer-uuid}%::%{_victim-uuid}%} to now
+
+    add 1 to {jobs.progress::killer::%{_killer-uuid}%}
+    set {_killer} to {_killer-uuid} parsed as player
+    if {_killer} is not online:
+        stop
+
+    if {jobs.progress::killer::%{_killer-uuid}%} is {@killer-unlock-kills}:
+        send action bar "<green><bold>✓ <gray>Работа <red>Убийца <gray>разблокирована! <yellow>/jobs" to {_killer}
+
+    if {jobs.current::%{_killer-uuid}%} is "killer":
+        jobsGiveXP({_killer}, 15, "Убийца")

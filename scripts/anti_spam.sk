@@ -1,0 +1,142 @@
+# ============================================================================
+# AntiSpam — Skript 2.16.2 / Paper 26.2
+# Без аддонов. Система «тепла» вместо простого счётчика одинаковых сообщений.
+# ============================================================================
+
+options:
+    antispam-prefix: <dark_gray>[<red>Антиспам<dark_gray>] <reset>
+    burst-window: 8 seconds
+    duplicate-window: 45 seconds
+    # Если с прошлого мута прошло больше этого времени, счётчик нарушений обнуляется.
+    strike-memory: 2 hours
+
+# Превращает «Куплю алмазы!!!», «куплю-алмазы» и «КУПЛЮ АЛМАЗЫ 123»
+# в близкий отпечаток. Это ловит обход повторов через знаки, регистр и цифры.
+function antiSpamFingerprint(input: text) :: text:
+    set {_text} to uncolored {_input}
+    set {_text} to lowercase {_text}
+    replace all " " in {_text} with ""
+    replace all "!" in {_text} with ""
+    replace all "?" in {_text} with ""
+    replace all "." in {_text} with ""
+    replace all "," in {_text} with ""
+    replace all ":" in {_text} with ""
+    replace all ";" in {_text} with ""
+    replace all "-" in {_text} with ""
+    replace all "_" in {_text} with ""
+    replace all "0" in {_text} with ""
+    replace all "1" in {_text} with ""
+    replace all "2" in {_text} with ""
+    replace all "3" in {_text} with ""
+    replace all "4" in {_text} with ""
+    replace all "5" in {_text} with ""
+    replace all "6" in {_text} with ""
+    replace all "7" in {_text} with ""
+    replace all "8" in {_text} with ""
+    replace all "9" in {_text} with ""
+    return {_text}
+
+function antiSpamAddHeat(p: player, amount: number):
+    add {_amount} to {antispam.heat::%uuid of {_p}%}
+
+function antiSpamMute(p: player):
+    # Без этого счётчик рос вечно и через пару мутов за месяцы игрок навсегда
+    # получал 30 минут за любую мелочь.
+    set {_last-mute} to {antispam.last-mute-at::%uuid of {_p}%}
+    if {_last-mute} is set:
+        if difference between now and {_last-mute} is greater than {@strike-memory}:
+            delete {antispam.strikes::%uuid of {_p}%}
+    set {antispam.last-mute-at::%uuid of {_p}%} to now
+
+    add 1 to {antispam.strikes::%uuid of {_p}%}
+    set {_strikes} to {antispam.strikes::%uuid of {_p}%}
+
+    # Санкция растёт только при реальном повторном флуде.
+    if {_strikes} is 1:
+        set {_duration} to 30 seconds
+    else if {_strikes} is 2:
+        set {_duration} to 2 minutes
+    else if {_strikes} is 3:
+        set {_duration} to 10 minutes
+    else:
+        set {_duration} to 30 minutes
+
+    set {antispam.muted-until::%uuid of {_p}%} to {_duration} after now
+    delete {antispam.heat::%uuid of {_p}%}
+    delete {antispam.history::%uuid of {_p}%::*}
+    send "{@antispam-prefix}<red>Чат временно заблокирован на <yellow>%{_duration}%<red> за флуд." to {_p}
+
+# Проверка выполняется после обычного форматирования сообщений, но до отправки.
+on chat with priority highest:
+    if event is cancelled:
+        stop
+    if player is op:
+        stop
+
+    # Активный мут блокирует сообщение без наращивания новых наказаний.
+    set {_mute-until} to {antispam.muted-until::%uuid of player%}
+    if {_mute-until} is set:
+        if {_mute-until} is in the future:
+            cancel event
+            set {_left} to difference between {_mute-until} and now
+            send action bar "<red>Чат заблокирован ещё на <white>%{_left}%<red>." to player
+            stop
+        delete {antispam.muted-until::%uuid of player%}
+
+    set {_fingerprint} to antiSpamFingerprint(message)
+    set {_now} to now
+
+    # Окно интенсивности: сообщения старше 8 секунд забываются.
+    add {_now} to {antispam.history::%uuid of player%::*}
+    loop {antispam.history::%uuid of player%::*}:
+        if difference between {_now} and loop-value is greater than {@burst-window}:
+            delete {antispam.history::%uuid of player%::%loop-index%}
+
+    set {_message-count} to size of {antispam.history::%uuid of player%::*}
+    if {_message-count} is greater than or equal to 4:
+        antiSpamAddHeat(player, 2)
+    if {_message-count} is greater than or equal to 6:
+        antiSpamAddHeat(player, 4)
+
+    # Повтор с изменёнными цифрами, пробелами или знаками считается тем же флудом.
+    set {_last-fingerprint} to {antispam.last-fingerprint::%uuid of player%}
+    set {_last-time} to {antispam.last-message-at::%uuid of player%}
+    # Сообщения из одних цифр/знаков («1», «123», «?») дают пустой отпечаток —
+    # их нельзя считать «одинаковыми», иначе «64», «32», «16» в торговле = флуд.
+    if {_fingerprint} is not "":
+        if {_last-fingerprint} is {_fingerprint}:
+            if {_last-time} is set:
+                if difference between {_now} and {_last-time} is less than {@duplicate-window}:
+                    antiSpamAddHeat(player, 4)
+
+    # Ссылки и чрезмерно длинные строки сами по себе не мутят, но заметно
+    # повышают «тепло» при комбинации с повтором или скоростью сообщений.
+    set {_plain-message} to lowercase uncolored message
+    if {_plain-message} contains "http":
+        antiSpamAddHeat(player, 2)
+    else if {_plain-message} contains "www.":
+        antiSpamAddHeat(player, 2)
+    else if {_plain-message} contains "discord.gg":
+        antiSpamAddHeat(player, 2)
+    if length of {_plain-message} is greater than 220:
+        antiSpamAddHeat(player, 2)
+
+    set {antispam.last-fingerprint::%uuid of player%} to {_fingerprint}
+    set {antispam.last-message-at::%uuid of player%} to {_now}
+
+    set {_heat} to {antispam.heat::%uuid of player%}
+    if {_heat} is greater than or equal to 7:
+        cancel event
+        antiSpamMute(player)
+        stop
+
+    # Предупреждение не мешает писать, но показывает, что поведение распознано.
+    if {_heat} is greater than or equal to 4:
+        send action bar "<yellow>Предупреждение: сообщения распознаны как возможный флуд." to player
+
+# Тепло постепенно остывает: редкие нормальные сообщения не приводят к муту.
+every 1 minute:
+    loop {antispam.heat::*}:
+        subtract 1 from {antispam.heat::%loop-index%}
+        if {antispam.heat::%loop-index%} is less than or equal to 0:
+            delete {antispam.heat::%loop-index%}

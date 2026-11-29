@@ -1,0 +1,191 @@
+# ============================================================================
+# PvP Mode — Skript 2.16.2 / Paper 26.2
+# Без аддонов. Режим боя через Action Bar.
+#
+# Зависимости: regions.sk и clans.sk должны быть загружены.
+# ============================================================================
+
+options:
+    pvp-duration: 10 seconds
+    # Только для текста в Action Bar (Skript выводит timespan по-английски).
+    pvp-duration-text: 10 секунд
+    pvp-bar-prefix: <red><bold>⚔ PvP <dark_gray>• <gray>
+
+# Личные сообщения намеренно разрешены во время PvP.
+# Поддерживаются vanilla/Essentials-совместимые алиасы и варианты с namespace.
+function pvpIsPrivateMessageCommand(commandText: text) :: boolean:
+    set {_command} to lowercase {_commandText}
+    if {_command} matches "^/?([a-z0-9_-]+:)?(msg|tell|w|whisper|m|r|reply|pm|message)( .*)?$":
+        return true
+    return false
+
+function pvpIsActive(p: player) :: boolean:
+    set {_until} to {pvp.until::%uuid of {_p}%}
+    if {_until} is not set:
+        return false
+    if {_until} is in the past:
+        delete {pvp.until::%uuid of {_p}%}
+        pvpRemoveOpponentLinks({_p})
+        return false
+    return true
+
+# Отключает уже начатый полёт. Переменная-защёлка не даёт событию отменить
+# собственное принудительное выключение глайдинга.
+function pvpStopGliding(p: player):
+    if {_p} is gliding:
+        set {pvp.glide-reset::%uuid of {_p}%} to true
+        set gliding of {_p} to off
+        delete {pvp.glide-reset::%uuid of {_p}%}
+
+# Связи противников нужны, чтобы смерть любого из участников сразу завершала
+# бой у обоих, а не оставляла старый PvP-таймер висеть до конца 10 секунд.
+function pvpClearLinks(uuid: text):
+    loop {pvp.opponents::%{_uuid}%::*}:
+        delete {pvp.opponents::%loop-index%::%{_uuid}%}
+    delete {pvp.opponents::%{_uuid}%::*}
+
+function pvpRemoveOpponentLinks(p: player):
+    pvpClearLinks("%uuid of {_p}%")
+
+function pvpEndAfterDeath(p: player):
+    set {_dead-uuid} to uuid of {_p}
+    loop {pvp.opponents::%{_dead-uuid}%::*}:
+        set {_opponent-uuid} to loop-index
+        delete {pvp.until::%{_opponent-uuid}%}
+        delete {pvp.glide-reset::%{_opponent-uuid}%}
+        delete {pvp.opponents::%{_opponent-uuid}%::%{_dead-uuid}%}
+
+        set {_opponent} to {_opponent-uuid} parsed as player
+        if {_opponent} is online:
+            send action bar "<green><bold>✓ <gray>Противник погиб — режим PvP завершён." to {_opponent}
+
+    delete {pvp.opponents::%{_dead-uuid}%::*}
+    delete {pvp.until::%{_dead-uuid}%}
+    delete {pvp.glide-reset::%{_dead-uuid}%}
+
+function pvpStart(first: player, second: player):
+    set {_until} to {@pvp-duration} after now
+    set {pvp.until::%uuid of {_first}%} to {_until}
+    set {pvp.until::%uuid of {_second}%} to {_until}
+    set {pvp.opponents::%uuid of {_first}%::%uuid of {_second}%} to true
+    set {pvp.opponents::%uuid of {_second}%::%uuid of {_first}%} to true
+
+    # В бою нельзя оставаться невидимым или продолжать полёт на элитрах.
+    remove invisibility from {_first}
+    remove invisibility from {_second}
+    pvpStopGliding({_first})
+    pvpStopGliding({_second})
+
+    send action bar "{@pvp-bar-prefix}Режим боя активирован на <white>{@pvp-duration-text}<gray>. Команды, элитры и хорусы заблокированы." to {_first}
+    send action bar "{@pvp-bar-prefix}Режим боя активирован на <white>{@pvp-duration-text}<gray>. Команды, элитры и хорусы заблокированы." to {_second}
+
+function pvpShowBar(p: player):
+    set {_until} to {pvp.until::%uuid of {_p}%}
+    if {_until} is not set:
+        stop
+
+    if {_until} is in the past:
+        delete {pvp.until::%uuid of {_p}%}
+        pvpRemoveOpponentLinks({_p})
+        send action bar "<green><bold>✓ <gray>Режим PvP завершён — команды снова доступны." to {_p}
+        stop
+
+    set {_remaining} to difference between {_until} and now
+    send action bar "{@pvp-bar-prefix}До окончания: <white>%{_remaining}% <dark_gray>• <gray>ЛС разрешены, элитры/хорусы запрещены." to {_p}
+
+# Невидимость нельзя получить повторно зельем, стрелой или иной механикой.
+on entity potion effect of invisibility added:
+    if event-entity is a player:
+        if pvpIsActive(event-entity) is true:
+            cancel event
+
+on entity potion effect of invisibility changed:
+    if event-entity is a player:
+        if pvpIsActive(event-entity) is true:
+            cancel event
+
+# Хорус отменяется до телепортации и не расходуется.
+on consume of chorus fruit:
+    if pvpIsActive(player) is true:
+        cancel event
+        send action bar "{@pvp-bar-prefix}Хорус нельзя использовать во время боя." to player
+
+# Запрещаем начать полёт на элитрах; уже начатый полёт принудительно выключается
+# в pvpStart и при каждом обновлении Action Bar.
+on toggling gliding:
+    if event-entity is a player:
+        if {pvp.glide-reset::%uuid of event-entity%} is set:
+            stop
+        if pvpIsActive(event-entity) is true:
+            cancel event
+            send action bar "{@pvp-bar-prefix}Полёт на элитрах запрещён во время боя." to event-entity
+
+# Режим включается от любого урона игрока по игроку: ближний бой, стрелы,
+# трезубцы и другие источники, где игрок указан causing entity.
+on damage:
+    if event is cancelled:
+        stop
+    if victim is not a player:
+        stop
+
+    set {_source} to causing entity of event-damage source
+    if {_source} is not a player:
+        stop
+    if {_source} is victim:
+        stop
+
+    # Соклановцы не запускают PvP: они и так защищены clans.sk.
+    if clanAreTeammates({_source}, victim) is true:
+        stop
+
+    # В защищённых регионах PvP-режим не включается даже при действиях OP.
+    if rgIsProtectedLocation(location of {_source}) is true:
+        stop
+    if rgIsProtectedLocation(location of victim) is true:
+        stop
+
+    pvpStart({_source}, victim)
+
+# Каждую секунду оба участника получают обратный отсчёт в Action Bar,
+# а также принудительно остаются видимыми и не в полёте.
+every 1 second:
+    loop all players:
+        if {pvp.until::%uuid of loop-player%} is set:
+            pvpShowBar(loop-player)
+            if pvpIsActive(loop-player) is true:
+                remove invisibility from loop-player
+                pvpStopGliding(loop-player)
+
+# Убирает старые таймеры игроков, которые вышли с сервера до конца боя.
+every 1 minute:
+    loop {pvp.until::*}:
+        if loop-value is in the past:
+            set {_expired-uuid} to loop-index
+            # Без вложенного loop: логика чистки вынесена в функцию.
+            pvpClearLinks({_expired-uuid})
+            delete {pvp.until::%{_expired-uuid}%}
+
+# Смерть завершает PvP сразу у погибшего и у его противника: неважно,
+# кто нанёс последний удар — игрок, моб, лава или падение.
+on death:
+    if victim is a player:
+        if {pvp.until::%uuid of victim%} is set:
+            pvpEndAfterDeath(victim)
+
+# Пока таймер активен, блокируются все команды, кроме личных сообщений.
+on command:
+    if {pvp.until::%uuid of player%} is not set:
+        stop
+
+    set {_until} to {pvp.until::%uuid of player%}
+    if {_until} is in the past:
+        delete {pvp.until::%uuid of player%}
+        pvpRemoveOpponentLinks(player)
+        stop
+
+    if pvpIsPrivateMessageCommand(full command) is true:
+        stop
+
+    cancel event
+    set {_remaining} to difference between {_until} and now
+    send action bar "{@pvp-bar-prefix}Команды заблокированы ещё <white>%{_remaining}%<gray>. Разрешены только ЛС." to player

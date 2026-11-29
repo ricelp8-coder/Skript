@@ -1,0 +1,959 @@
+options:
+    p: &8[&6Кланы&8]&r
+    invite-lifetime: 15 minutes
+    request-lifetime: 15 minutes
+    list-page-size: 10
+    clan-name-max-visible-length: 16
+    clan-name-max-raw-length: 64
+
+# Возвращает внутренний ID клана или пустой текст при недопустимом названии.
+# Цвета &0–&9 и &a–&f разрешены; нечитаемые/форматирующие коды запрещены.
+function clanNameToId(rawName: text) :: text:
+    if length of {_rawName} is greater than {@clan-name-max-raw-length}:
+        return ""
+
+    # Белый список по СЫРОМУ вводу: буквы/цифры/_, пробел и коды &0–&9, &a–&f.
+    # Литералы вида "&k" Skript превращает в "§k" ещё при загрузке скрипта, поэтому
+    # проверка через contains "&k" ввод игрока никогда не ловила. Здесь "&[" не является
+    # цветовым кодом, так что шаблон остаётся нетронутым. Заодно закрыты <теги>,
+    # &x-хекс и прямой §.
+    if {_rawName} doesn't match "^(&[0-9a-fA-F]|[a-zA-Zа-яА-ЯёЁ0-9_ ])+$":
+        return ""
+
+    set {_plain} to uncolored {_rawName}
+    if length of {_plain} is less than 3:
+        return ""
+    if length of {_plain} is greater than {@clan-name-max-visible-length}:
+        return ""
+
+    # Разрешаем слова из букв, цифр и _, разделённые ровно одним пробелом.
+    if {_plain} doesn't match "^[a-zA-Zа-яА-ЯёЁ0-9_]+( [a-zA-Zа-яА-ЯёЁ0-9_]+)*$":
+        return ""
+
+    set {_id} to lowercase {_plain}
+    replace all " " in {_id} with ""
+    return {_id}
+
+# Проверка нужна не только для PvP, но и для кастомных зачарований.
+# Функция глобальная: custom_enchants.sk может безопасно вызывать её.
+function clanAreTeammates(first: player, second: player) :: boolean:
+    set {_firstClan} to {player_clan::%{_first}'s uuid%}
+    set {_secondClan} to {player_clan::%{_second}'s uuid%}
+    if {_firstClan} is not set:
+        return false
+    if {_secondClan} is not set:
+        return false
+    if {clan_exists::%{_firstClan}%} is not set:
+        return false
+    if {clan_exists::%{_secondClan}%} is not set:
+        return false
+    if {_firstClan} is {_secondClan}:
+        return true
+    return false
+
+function getElders(clan: text) :: text:
+    set {_res} to ""
+    loop {clan_elders::%{_clan}%::*}:
+        set {_uuid} to loop-value
+        set {_e} to {clan_player_name::%{_uuid}%}
+        if {_e} is not set:
+            set {_e} to ({_uuid} parsed as offline player)'s name
+        if {_res} is "":
+            set {_res} to {_e}
+        else:
+            set {_res} to "%{_res}%, %{_e}%"
+    if {_res} is "":
+        return "Нет"
+    return {_res}
+
+command /clan [<text>] [<text>] [<text>]:
+    aliases: clans, c
+    trigger:
+        if arg-1 is not set:
+            send "&e&l--- Система Кланов ---"
+            send "&6/clan create [имя] &7- Создать клан (можно с цветами)"
+            send "&6/clan top &7- Топ 5 кланов"
+            send "&6/clan list [страница] &7- Список кланов постранично"
+            send ""
+            send "&eДля Владельцев и Старейшин:"
+            send "&6/clan invite [ник] &7- Пригласить игрока"
+            send "&6/clan accept [ник] &7- Принять заявку игрока"
+            send "&6/clan kick [ник] &7- Исключить игрока (старейшин — только владелец)"
+            send ""
+            send "&eТолько для Владельца:"
+            send "&6/clan sethome &7- Установить точку дома (от 3-х чел.)"
+            send "&6/clan rename [новое имя] &7- Сменить название и ID (с цветами)"
+            send "&6/clan setleader [ник] &7- Передать лидерство"
+            send "&6/clan setelder [ник] &7- Назначить старейшину"
+            send "&6/clan delelder [ник] &7- Разжаловать старейшину"
+            send "&6/clan delete &7- Расформировать клан"
+            send ""
+            send "&eДля Игроков:"
+            send "&6/clan join [ID] &7- Вступить по приглашению"
+            send "&6/clan request [ID] &7- Подать заявку в клан"
+            send "&6/clan leave &7- Выйти из клана"
+            send "&6/clan home &7- Телепорт на базу"
+            send "&6/clan msg [текст] &7- Чат клана"
+            send "&6/clan info [ID] &7- Информация о клане"
+            stop
+
+        set {_cmd} to arg-1
+        set {_cmd} to lowercase {_cmd}
+
+        # Самовосстановление старых/битых привязок к уже удалённым кланам.
+        set {_storedClan} to {player_clan::%player's uuid%}
+        if {_storedClan} is set:
+            if {clan_exists::%{_storedClan}%} is not set:
+                delete {player_clan::%player's uuid%}
+                delete {clan_invite::%player's uuid%}
+                delete {clan_invite-created::%player's uuid%}
+                delete {clan_request::%player's uuid%}
+                delete {clan_request-created::%player's uuid%}
+
+        if {_cmd} is "create":
+            if {player_clan::%player's uuid%} is set:
+                send "{@p} &cВы уже состоите в клане!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cВведите название клана! (Пример: /clan create &cMyClan)"
+                stop
+            
+            set {_raw_name} to arg-2
+            if arg-3 is set:
+                set {_raw_name} to "%{_raw_name}% %arg-3%"
+
+            # Отображаемое имя может состоять из нескольких слов, а ID всегда
+            # безопасный: без пробелов, цветов и форматирования.
+            set {_id} to clanNameToId({_raw_name})
+            if {_id} is "":
+                send "{@p} &cНазвание: 3–{@clan-name-max-visible-length} символов, буквы/цифры/_ и одиночные пробелы."
+                send "{@p} &cРазрешены только обычные цвета &0–&9 и &a–&f; форматирование (&k, &l и т. п.) запрещено."
+                stop
+                
+            if {clan_exists::%{_id}%} is set:
+                send "{@p} &cКлан с таким названием уже существует!"
+                stop
+                
+            # Создание клана отменяет любые старые приглашения и заявки игрока.
+            delete {clan_invite::%player's uuid%}
+            delete {clan_invite-created::%player's uuid%}
+            delete {clan_request::%player's uuid%}
+            delete {clan_request-created::%player's uuid%}
+            set {player_clan::%player's uuid%} to {_id}
+            set {clan_display_name::%{_id}%} to {_raw_name}
+            set {clan_leader::%{_id}%} to player's uuid
+            set {clan_exists::%{_id}%} to true
+            set {clan_player_name::%player's uuid%} to player's name
+            add player's uuid to {clan_members::%{_id}%::*}
+            
+            send "{@p} &aКлан &r%colored {_raw_name}% &aуспешно создан! Его ID: &e%{_id}%&a."
+            broadcast "{@p} &eИгрок &b%player% &eсоздал новый клан &r%colored {_raw_name}%&e!"
+            stop
+
+        if {_cmd} is "delete":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_leader::%{_clan}%} is not player's uuid:
+                send "{@p} &cТолько владелец может расформировать клан!"
+                stop
+                
+            set {_name} to {clan_display_name::%{_clan}%}
+            
+            loop {clan_members::%{_clan}%::*}:
+                delete {player_clan::%loop-value%}
+                set {_p} to loop-value parsed as offline player
+                if {_p} is online:
+                    send "{@p} &cВаш клан был расформирован владельцем!" to {_p}
+            
+            delete {clan_members::%{_clan}%::*}
+            delete {clan_elders::%{_clan}%::*}
+            delete {clan_leader::%{_clan}%}
+            delete {clan_display_name::%{_clan}%}
+            delete {clan_home::%{_clan}%}
+            delete {clan_exists::%{_clan}%}
+            
+            loop {clan_request::*}:
+                if {clan_request::%loop-index%} is {_clan}:
+                    delete {clan_request::%loop-index%}
+                    delete {clan_request-created::%loop-index%}
+            loop {clan_invite::*}:
+                if {clan_invite::%loop-index%} is {_clan}:
+                    delete {clan_invite::%loop-index%}
+                    delete {clan_invite-created::%loop-index%}
+            
+            broadcast "{@p} &eКлан &r%colored {_name}% &eбыл расформирован!"
+            stop
+
+        if {_cmd} is "destroy":
+            if player is not op:
+                send "&cУ вас нет прав для использования этой команды!"
+                stop
+                
+            if arg-2 is not set:
+                send "{@p} &cУкажите ID клана для удаления! (Например: /clan destroy myclan)"
+                stop
+                
+            set {_id} to lowercase uncolored arg-2
+            
+            if {clan_exists::%{_id}%} is not set:
+                send "{@p} &cКлан с таким ID не существует!"
+                stop
+                
+            set {_name} to {clan_display_name::%{_id}%}
+            
+            # Удаляем клан у всех участников
+            loop {clan_members::%{_id}%::*}:
+                delete {player_clan::%loop-value%}
+                set {_p} to loop-value parsed as offline player
+                if {_p} is online:
+                    send "{@p} &cВаш клан был принудительно расформирован администратором!" to {_p}
+            
+            # Очищаем все данные клана
+            delete {clan_members::%{_id}%::*}
+            delete {clan_elders::%{_id}%::*}
+            delete {clan_leader::%{_id}%}
+            delete {clan_display_name::%{_id}%}
+            delete {clan_home::%{_id}%}
+            delete {clan_exists::%{_id}%}
+            
+            # Очищаем все зависшие заявки
+            loop {clan_request::*}:
+                if {clan_request::%loop-index%} is {_id}:
+                    delete {clan_request::%loop-index%}
+                    delete {clan_request-created::%loop-index%}
+            loop {clan_invite::*}:
+                if {clan_invite::%loop-index%} is {_id}:
+                    delete {clan_invite::%loop-index%}
+                    delete {clan_invite-created::%loop-index%}
+            
+            send "{@p} &aВы успешно удалили клан &r%colored {_name}%&a."
+            broadcast "{@p} &eКлан &r%colored {_name}% &eбыл принудительно расформирован администратором!"
+            stop
+
+        if {_cmd} is "invite":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            
+            set {_is_staff} to false
+            if {clan_leader::%{_clan}%} is player's uuid:
+                set {_is_staff} to true
+            if {clan_elders::%{_clan}%::*} contains player's uuid:
+                set {_is_staff} to true
+                
+            if {_is_staff} is false:
+                send "{@p} &cТолько владелец или старейшина могут приглашать!"
+                stop
+                
+            if arg-2 is not set:
+                send "{@p} &cУкажите ник игрока!"
+                stop
+                
+            set {_target} to arg-2 parsed as player
+            if {_target} is not online:
+                send "{@p} &cИгрок не найден или оффлайн."
+                stop
+            if {player_clan::%{_target}'s uuid%} is set:
+                send "{@p} &cЭтот игрок уже в другом клане!"
+                stop
+                
+            set {clan_invite::%{_target}'s uuid%} to {_clan}
+            set {clan_invite-created::%{_target}'s uuid%} to now
+            send "{@p} &aПриглашение отправлено игроку &b%{_target}%."
+            send "{@p} &eВас пригласили в клан &r%colored {clan_display_name::%{_clan}%}%&e!" to {_target}
+            send "{@p} &eВведите &a/clan join %{_clan}% &eчтобы вступить в течение {@invite-lifetime}." to {_target}
+            stop
+
+        if {_cmd} is "join":
+            if {player_clan::%player's uuid%} is set:
+                send "{@p} &cВы уже состоите в клане!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cВведите ID (название) клана!"
+                stop
+                
+            set {_id} to lowercase uncolored arg-2
+            if {clan_invite::%player's uuid%} is not {_id}:
+                send "{@p} &cУ вас нет приглашения от этого клана!"
+                stop
+            if {clan_exists::%{_id}%} is not set:
+                delete {clan_invite::%player's uuid%}
+                delete {clan_invite-created::%player's uuid%}
+                send "{@p} &cЭтот клан больше не существует. Приглашение удалено."
+                stop
+
+            set {_inviteCreated} to {clan_invite-created::%player's uuid%}
+            if {_inviteCreated} is not set:
+                delete {clan_invite::%player's uuid%}
+                send "{@p} &cПриглашение устарело. Попросите новое."
+                stop
+            if difference between now and {_inviteCreated} is greater than {@invite-lifetime}:
+                delete {clan_invite::%player's uuid%}
+                delete {clan_invite-created::%player's uuid%}
+                send "{@p} &cСрок действия приглашения истёк. Попросите новое."
+                stop
+                
+            set {player_clan::%player's uuid%} to {_id}
+            set {clan_player_name::%player's uuid%} to player's name
+            if {clan_members::%{_id}%::*} does not contain player's uuid:
+                add player's uuid to {clan_members::%{_id}%::*}
+            delete {clan_invite::%player's uuid%}
+            delete {clan_invite-created::%player's uuid%}
+            delete {clan_request::%player's uuid%}
+            delete {clan_request-created::%player's uuid%}
+            
+            loop {clan_members::%{_id}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "{@p} &aИгрок &b%player% &aвступил в клан!" to {_mem}
+            stop
+
+        if {_cmd} is "leave":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_leader::%{_clan}%} is player's uuid:
+                send "{@p} &cВладелец не может выйти! Сначала передайте лидерство (/clan setleader) или удалите клан (/clan delete)."
+                stop
+                
+            remove player's uuid from {clan_members::%{_clan}%::*}
+            remove player's uuid from {clan_elders::%{_clan}%::*}
+            delete {player_clan::%player's uuid%}
+            delete {clan_invite::%player's uuid%}
+            delete {clan_invite-created::%player's uuid%}
+            delete {clan_request::%player's uuid%}
+            delete {clan_request-created::%player's uuid%}
+            
+            set {_members_count} to size of {clan_members::%{_clan}%::*}
+            if {_members_count} < 3:
+                if {clan_home::%{_clan}%} is set:
+                    delete {clan_home::%{_clan}%}
+                    loop {clan_members::%{_clan}%::*}:
+                        set {_mem} to loop-value parsed as offline player
+                        if {_mem} is online:
+                            send "{@p} &cВ клане осталось меньше 3 человек! Точка дома удалена." to {_mem}
+            
+            send "{@p} &eВы покинули клан."
+            loop {clan_members::%{_clan}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "{@p} &eИгрок &c%player% &eпокинул клан." to {_mem}
+            stop
+
+        if {_cmd} is "request":
+            if {player_clan::%player's uuid%} is set:
+                send "{@p} &cВы уже состоите в клане!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cУкажите название (ID) клана!"
+                stop
+                
+            set {_id} to lowercase uncolored arg-2
+            if {clan_exists::%{_id}%} is not set:
+                send "{@p} &cКлан не найден!"
+                stop
+                
+            set {clan_request::%player's uuid%} to {_id}
+            set {clan_request-created::%player's uuid%} to now
+            send "{@p} &aЗаявка в клан &r%colored {clan_display_name::%{_id}%}% &aотправлена!"
+            
+            loop {clan_members::%{_id}%::*}:
+                set {_uuid} to loop-value
+                if {clan_leader::%{_id}%} is {_uuid}:
+                    set {_p} to {_uuid} parsed as offline player
+                    if {_p} is online:
+                        send "{@p} &b%player% &eподал заявку в клан! &a/clan accept %player%" to {_p}
+                else if {clan_elders::%{_id}%::*} contains {_uuid}:
+                    set {_p} to {_uuid} parsed as offline player
+                    if {_p} is online:
+                        send "{@p} &b%player% &eподал заявку в клан! &a/clan accept %player%" to {_p}
+            stop
+
+        if {_cmd} is "accept":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            
+            set {_is_staff} to false
+            if {clan_leader::%{_clan}%} is player's uuid:
+                set {_is_staff} to true
+            if {clan_elders::%{_clan}%::*} contains player's uuid:
+                set {_is_staff} to true
+                
+            if {_is_staff} is false:
+                send "{@p} &cТолько владелец или старейшина могут принимать заявки!"
+                stop
+                
+            if arg-2 is not set:
+                send "{@p} &cУкажите ник игрока!"
+                stop
+                
+            set {_target} to arg-2 parsed as player
+            if {_target} is not online:
+                send "{@p} &cИгрок должен быть в сети для принятия!"
+                stop
+                
+            if {clan_request::%{_target}'s uuid%} is not {_clan}:
+                send "{@p} &cИгрок не подавал заявку в ваш клан!"
+                stop
+
+            set {_requestCreated} to {clan_request-created::%{_target}'s uuid%}
+            if {_requestCreated} is not set:
+                delete {clan_request::%{_target}'s uuid%}
+                send "{@p} &cЗаявка игрока устарела. Пусть он отправит новую."
+                stop
+            if difference between now and {_requestCreated} is greater than {@request-lifetime}:
+                delete {clan_request::%{_target}'s uuid%}
+                delete {clan_request-created::%{_target}'s uuid%}
+                send "{@p} &cСрок действия заявки истёк."
+                stop
+                
+            if {player_clan::%{_target}'s uuid%} is set:
+                send "{@p} &cИгрок уже вступил в другой клан."
+                delete {clan_request::%{_target}'s uuid%}
+                delete {clan_request-created::%{_target}'s uuid%}
+                stop
+                
+            set {player_clan::%{_target}'s uuid%} to {_clan}
+            set {clan_player_name::%{_target}'s uuid%} to {_target}'s name
+            if {clan_members::%{_clan}%::*} does not contain {_target}'s uuid:
+                add {_target}'s uuid to {clan_members::%{_clan}%::*}
+            delete {clan_request::%{_target}'s uuid%}
+            delete {clan_request-created::%{_target}'s uuid%}
+            delete {clan_invite::%{_target}'s uuid%}
+            delete {clan_invite-created::%{_target}'s uuid%}
+            
+            send "{@p} &aВы были приняты в клан!" to {_target}
+            loop {clan_members::%{_clan}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "{@p} &aЗаявка &b%{_target}% &aодобрена игроком &e%player%&a." to {_mem}
+            stop
+
+        if {_cmd} is "kick":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+                
+            set {_is_staff} to false
+            if {clan_leader::%{_clan}%} is player's uuid:
+                set {_is_staff} to true
+            if {clan_elders::%{_clan}%::*} contains player's uuid:
+                set {_is_staff} to true
+                
+            if {_is_staff} is false:
+                send "{@p} &cНет прав для исключения!"
+                stop
+                
+            if arg-2 is not set:
+                send "{@p} &cУкажите ник!"
+                stop
+                
+            # Безопасный поиск игрока именно в клане (защита от багов UUID)
+            set {_target_uuid} to ""
+            set {_arg_lower} to lowercase arg-2
+            loop {clan_members::%{_clan}%::*}:
+                set {_m_uuid} to loop-value
+                set {_m_name} to {clan_player_name::%{_m_uuid}%}
+                if {_m_name} is not set:
+                    set {_m_name} to ({_m_uuid} parsed as offline player)'s name
+                if lowercase {_m_name} is {_arg_lower}:
+                    set {_target_uuid} to {_m_uuid}
+                    stop loop
+                    
+            if {_target_uuid} is "":
+                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                stop
+                
+            if {_target_uuid} is player's uuid:
+                send "{@p} &cНельзя кикнуть самого себя!"
+                stop
+                
+            if {clan_leader::%{_clan}%} is {_target_uuid}:
+                send "{@p} &cНельзя кикнуть владельца!"
+                stop
+                
+            if {clan_elders::%{_clan}%::*} contains {_target_uuid}:
+                if {clan_leader::%{_clan}%} is not player's uuid:
+                    send "{@p} &cТолько владелец может кикать старейшин!"
+                    stop
+                    
+            remove {_target_uuid} from {clan_members::%{_clan}%::*}
+            remove {_target_uuid} from {clan_elders::%{_clan}%::*}
+            delete {player_clan::%{_target_uuid}%}
+            delete {clan_invite::%{_target_uuid}%}
+            delete {clan_invite-created::%{_target_uuid}%}
+            delete {clan_request::%{_target_uuid}%}
+            delete {clan_request-created::%{_target_uuid}%}
+            
+            set {_members_count} to size of {clan_members::%{_clan}%::*}
+            if {_members_count} < 3:
+                if {clan_home::%{_clan}%} is set:
+                    delete {clan_home::%{_clan}%}
+                    loop {clan_members::%{_clan}%::*}:
+                        set {_mem} to loop-value parsed as offline player
+                        if {_mem} is online:
+                            send "{@p} &cВ клане осталось меньше 3 человек! Точка дома удалена." to {_mem}
+            
+            set {_t_p} to {_target_uuid} parsed as offline player
+            if {_t_p} is online:
+                send "{@p} &cВас исключили из клана." to {_t_p}
+                
+            loop {clan_members::%{_clan}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "{@p} &cИгрок &b%arg-2% &cбыл исключен из клана." to {_mem}
+            stop
+
+        if {_cmd} is "info":
+            if arg-2 is set:
+                set {_target_clan} to lowercase uncolored arg-2
+                if {clan_exists::%{_target_clan}%} is not set:
+                    send "{@p} &cКлан &e%arg-2% &cне найден!"
+                    stop
+                set {_clan} to {_target_clan}
+            else:
+                set {_clan} to {player_clan::%player's uuid%}
+                if {_clan} is not set:
+                    send "{@p} &cВы не в клане! Используйте: /clan info [ID]"
+                    stop
+                    
+            send "&e&m-------------------------------"
+            send "&6Клан: &f%colored {clan_display_name::%{_clan}%}% &7(ID: %{_clan}%)"
+            
+            set {_leader_uuid} to {clan_leader::%{_clan}%}
+            set {_leader} to {clan_player_name::%{_leader_uuid}%}
+            if {_leader} is not set:
+                set {_leader} to ({_leader_uuid} parsed as offline player)'s name
+            send "&6Владелец: &c%{_leader}%"
+            
+            set {_elders_text} to getElders({_clan})
+            send "&6Старейшины: &d%{_elders_text}%"
+                
+            set {_online} to 0
+            set {_total} to 0
+            set {_all_players_text} to ""
+            
+            loop {clan_members::%{_clan}%::*}:
+                add 1 to {_total}
+                set {_p_uuid} to loop-value
+                set {_p} to {_p_uuid} parsed as offline player
+                set {_p_name} to {clan_player_name::%{_p_uuid}%}
+                if {_p_name} is not set:
+                    set {_p_name} to {_p}'s name
+                
+                if {_all_players_text} is "":
+                    set {_all_players_text} to {_p_name}
+                else:
+                    set {_all_players_text} to "%{_all_players_text}%, %{_p_name}%"
+                    
+                if {_p} is online:
+                    add 1 to {_online}
+                    
+            send ""
+            send "&6В сети: &a%{_online}%&8/&7%{_total}%"
+            send "&6Все игроки: &f%{_all_players_text}%"
+            
+            if {clan_home::%{_clan}%} is set:
+                send "&6Точка дома: &aУстановлена"
+            else:
+                send "&6Точка дома: &cНе установлена"
+            send "&e&m-------------------------------"
+            stop
+
+        if {_cmd} is "msg":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cНапишите сообщение: /clan msg <текст>"
+                stop
+                
+            set {_msg} to arg-2
+            if arg-3 is set:
+                set {_msg} to "%{_msg}% %arg-3%"
+            # Не даём цветами/форматированием подделывать системные сообщения.
+            set {_msg} to uncolored {_msg}
+                
+            loop {clan_members::%{_clan}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "&8[&aЧат Клана&8] &f%player%: &e%{_msg}%" to {_mem}
+            stop
+
+        if {_cmd} is "sethome":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_leader::%{_clan}%} is not player's uuid:
+                send "{@p} &cТолько владелец может устанавливать дом!"
+                stop
+                
+            set {_members_count} to size of {clan_members::%{_clan}%::*}
+            if {_members_count} < 3:
+                send "{@p} &cДля установки дома в клане должно быть минимум 3 участника! (Сейчас: %{_members_count}%)"
+                stop
+
+            # Обычные игроки не могут использовать защищённый регион как clan home.
+            # Операторы сохраняют полный обход защиты регионов.
+            if player is not op:
+                if rgIsProtectedLocation(player's location) is true:
+                    send "{@p} &cНельзя установить дом клана в защищённом регионе."
+                    stop
+                
+            set {clan_home::%{_clan}%} to player's location
+            send "{@p} &aТочка дома успешно установлена!"
+            stop
+
+        if {_cmd} is "home":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_home::%{_clan}%} is not set:
+                send "{@p} &cТочка дома не установлена!"
+                stop
+
+            # Защищённые регионы не используются как обходной путь на спавн.
+            if player is not op:
+                if rgIsProtectedLocation({clan_home::%{_clan}%}) is true:
+                    send "{@p} &cДом клана находится в защищённом регионе и недоступен. Попросите лидера установить новую точку."
+                    stop
+                
+            send "{@p} &aТелепортация на базу..."
+            teleport player to {clan_home::%{_clan}%}
+            stop
+
+        if {_cmd} is "setleader":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_leader::%{_clan}%} is not player's uuid:
+                send "{@p} &cТолько владелец может передать права!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cУкажите ник игрока!"
+                stop
+                
+            # Безопасный поиск игрока в клане
+            set {_target_uuid} to ""
+            set {_arg_lower} to lowercase arg-2
+            loop {clan_members::%{_clan}%::*}:
+                set {_m_uuid} to loop-value
+                set {_m_name} to {clan_player_name::%{_m_uuid}%}
+                if {_m_name} is not set:
+                    set {_m_name} to ({_m_uuid} parsed as offline player)'s name
+                if lowercase {_m_name} is {_arg_lower}:
+                    set {_target_uuid} to {_m_uuid}
+                    stop loop
+                    
+            if {_target_uuid} is "":
+                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                stop
+                
+            if {_target_uuid} is player's uuid:
+                send "{@p} &cВы и так владелец!"
+                stop
+                
+            set {clan_leader::%{_clan}%} to {_target_uuid}
+            remove {_target_uuid} from {clan_elders::%{_clan}%::*}
+            
+            loop {clan_members::%{_clan}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "{@p} &b%arg-2% &aстал новым владельцем клана!" to {_mem}
+            stop
+
+        if {_cmd} is "setelder":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_leader::%{_clan}%} is not player's uuid:
+                send "{@p} &cТолько владелец может назначать старейшин!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cУкажите ник игрока!"
+                stop
+                
+            # Безопасный поиск игрока в клане
+            set {_target_uuid} to ""
+            set {_arg_lower} to lowercase arg-2
+            loop {clan_members::%{_clan}%::*}:
+                set {_m_uuid} to loop-value
+                set {_m_name} to {clan_player_name::%{_m_uuid}%}
+                if {_m_name} is not set:
+                    set {_m_name} to ({_m_uuid} parsed as offline player)'s name
+                if lowercase {_m_name} is {_arg_lower}:
+                    set {_target_uuid} to {_m_uuid}
+                    stop loop
+                    
+            if {_target_uuid} is "":
+                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                stop
+                
+            if {_target_uuid} is player's uuid:
+                send "{@p} &cНельзя назначить себя!"
+                stop
+                
+            if {clan_elders::%{_clan}%::*} contains {_target_uuid}:
+                send "{@p} &cЭтот игрок уже старейшина!"
+                stop
+                
+            add {_target_uuid} to {clan_elders::%{_clan}%::*}
+            loop {clan_members::%{_clan}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "{@p} &b%arg-2% &aназначен старейшиной!" to {_mem}
+            stop
+
+        if {_cmd} is "delelder":
+            set {_clan} to {player_clan::%player's uuid%}
+            if {_clan} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_leader::%{_clan}%} is not player's uuid:
+                send "{@p} &cТолько владелец может разжаловать старейшин!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cУкажите ник игрока!"
+                stop
+                
+            # Безопасный поиск игрока в клане
+            set {_target_uuid} to ""
+            set {_arg_lower} to lowercase arg-2
+            loop {clan_members::%{_clan}%::*}:
+                set {_m_uuid} to loop-value
+                set {_m_name} to {clan_player_name::%{_m_uuid}%}
+                if {_m_name} is not set:
+                    set {_m_name} to ({_m_uuid} parsed as offline player)'s name
+                if lowercase {_m_name} is {_arg_lower}:
+                    set {_target_uuid} to {_m_uuid}
+                    stop loop
+                    
+            if {_target_uuid} is "":
+                send "{@p} &cИгрок &e%arg-2% &cне найден в вашем клане!"
+                stop
+                
+            if {clan_elders::%{_clan}%::*} does not contain {_target_uuid}:
+                send "{@p} &cЭтот игрок не является старейшиной!"
+                stop
+                
+            remove {_target_uuid} from {clan_elders::%{_clan}%::*}
+            loop {clan_members::%{_clan}%::*}:
+                set {_mem} to loop-value parsed as offline player
+                if {_mem} is online:
+                    send "{@p} &c%arg-2% &eразжалован с поста старейшины." to {_mem}
+            stop
+
+        if {_cmd} is "rename":
+            set {_old_id} to {player_clan::%player's uuid%}
+            if {_old_id} is not set:
+                send "{@p} &cВы не в клане!"
+                stop
+            if {clan_leader::%{_old_id}%} is not player's uuid:
+                send "{@p} &cТолько владелец может менять название!"
+                stop
+            if arg-2 is not set:
+                send "{@p} &cВведите новое название (можно с цветами)!"
+                stop
+                
+            set {_raw_name} to arg-2
+            if arg-3 is set:
+                set {_raw_name} to "%{_raw_name}% %arg-3%"
+
+            set {_new_id} to clanNameToId({_raw_name})
+            if {_new_id} is "":
+                send "{@p} &cНазвание: 3–{@clan-name-max-visible-length} символов, буквы/цифры/_ и одиночные пробелы."
+                send "{@p} &cРазрешены только обычные цвета &0–&9 и &a–&f; форматирование (&k, &l и т. п.) запрещено."
+                stop
+            
+            if {_new_id} is not {_old_id}:
+                if {clan_exists::%{_new_id}%} is set:
+                    send "{@p} &cКлан с таким названием уже существует!"
+                    stop
+                    
+                set {clan_exists::%{_new_id}%} to true
+                set {clan_leader::%{_new_id}%} to {clan_leader::%{_old_id}%}
+                if {clan_home::%{_old_id}%} is set:
+                    set {clan_home::%{_new_id}%} to {clan_home::%{_old_id}%}
+                
+                loop {clan_members::%{_old_id}%::*}:
+                    add loop-value to {clan_members::%{_new_id}%::*}
+                    set {player_clan::%loop-value%} to {_new_id}
+                
+                loop {clan_elders::%{_old_id}%::*}:
+                    add loop-value to {clan_elders::%{_new_id}%::*}
+                    
+                delete {clan_members::%{_old_id}%::*}
+                delete {clan_elders::%{_old_id}%::*}
+                delete {clan_leader::%{_old_id}%}
+                delete {clan_display_name::%{_old_id}%}
+                delete {clan_home::%{_old_id}%}
+                delete {clan_exists::%{_old_id}%}
+                
+                loop {clan_request::*}:
+                    if {clan_request::%loop-index%} is {_old_id}:
+                        set {clan_request::%loop-index%} to {_new_id}
+                loop {clan_invite::*}:
+                    if {clan_invite::%loop-index%} is {_old_id}:
+                        set {clan_invite::%loop-index%} to {_new_id}
+                
+                set {_clan} to {_new_id}
+            else:
+                set {_clan} to {_old_id}
+                
+            set {clan_display_name::%{_clan}%} to {_raw_name}
+            send "{@p} &aКлан переименован! Имя: &r%colored {_raw_name}% &a| Новый ID: &e%{_clan}%"
+            stop
+
+        if {_cmd} is "top":
+            send "&e&l--- Топ Кланов по участникам ---"
+            
+            delete {_temp_clans::*}
+            loop {clan_exists::*}:
+                set {_id} to loop-index
+                set {_count} to size of {clan_members::%{_id}%::*}
+                if {_count} > 0:
+                    set {_temp_clans::%{_id}%} to {_count}
+                    
+            set {_place} to 1
+            loop 5 times:
+                set {_max} to 0
+                set {_max_id} to ""
+                loop {_temp_clans::*}:
+                    if {_temp_clans::%loop-index%} > {_max}:
+                        set {_max} to {_temp_clans::%loop-index%}
+                        set {_max_id} to loop-index
+                
+                if {_max_id} is not "":
+                    set {_leader_uuid} to {clan_leader::%{_max_id}%}
+                    set {_leader} to {clan_player_name::%{_leader_uuid}%}
+                    if {_leader} is not set:
+                        set {_leader} to ({_leader_uuid} parsed as offline player)'s name
+                    
+                    set {_elders_text} to getElders({_max_id})
+                    
+                    send "&6%{_place}%. &r%colored {clan_display_name::%{_max_id}%}%"
+                    send "   &8| &7Владелец: &c%{_leader}% &8| &7Старейшины: &d%{_elders_text}% &8| &a%{_max}% игроков"
+                    
+                    delete {_temp_clans::%{_max_id}%}
+                    add 1 to {_place}
+                else:
+                    stop loop
+            
+            if {_place} is 1:
+                send "&7Пока нет созданных кланов."
+            stop
+
+        if {_cmd} is "list":
+            set {_page} to 1
+            if arg-2 is set:
+                if arg-2 doesn't match "^[0-9]+$":
+                    send "{@p} &cСтраница должна быть положительным числом."
+                    stop
+                set {_page} to arg-2 parsed as number
+                if {_page} is less than 1:
+                    send "{@p} &cСтраница должна быть не меньше 1."
+                    stop
+
+            set {_totalClans} to 0
+            loop {clan_exists::*}:
+                add 1 to {_totalClans}
+            if {_totalClans} is 0:
+                send "&7Пока нет созданных кланов."
+                stop
+
+            # Считаем число страниц без округлений, чтобы не зависеть от аддонов.
+            set {_totalPages} to 1
+            set {_remaining} to {_totalClans}
+            while {_remaining} is greater than {@list-page-size}:
+                subtract {@list-page-size} from {_remaining}
+                add 1 to {_totalPages}
+
+            if {_page} is greater than {_totalPages}:
+                send "{@p} &cТакой страницы нет. Всего страниц: &e%{_totalPages}%&c."
+                stop
+
+            set {_start} to ({_page} - 1) * {@list-page-size} + 1
+            set {_end} to {_start} + {@list-page-size} - 1
+            send "&e&l--- Список кланов: страница %{_page}%/%{_totalPages}% ---"
+
+            set {_index} to 0
+            loop {clan_exists::*}:
+                add 1 to {_index}
+                if {_index} is greater than or equal to {_start}:
+                    if {_index} is less than or equal to {_end}:
+                        set {_id} to loop-index
+                        set {_count} to size of {clan_members::%{_id}%::*}
+                        
+                        set {_leader_uuid} to {clan_leader::%{_id}%}
+                        set {_leader} to {clan_player_name::%{_leader_uuid}%}
+                        if {_leader} is not set:
+                            set {_leader} to ({_leader_uuid} parsed as offline player)'s name
+                        
+                        set {_elders_text} to getElders({_id})
+                        
+                        send "&8- &r%colored {clan_display_name::%{_id}%}% &7(ID: %{_id}%)"
+                        send "   &8| &7Владелец: &c%{_leader}% &8| &7Старейшины: &d%{_elders_text}% &8| &a%{_count}% игроков"
+            stop
+
+# Защита учитывает не только удар рукой, но и стрелы, трезубцы, TNT и другие
+# источники, у которых игрок указан как causing entity источника урона.
+on damage:
+    if victim is a player:
+        set {_source} to causing entity of event-damage source
+        if {_source} is a player:
+            if clanAreTeammates({_source}, victim) is true:
+                cancel event
+                send "{@p} &cУрон по соклановцам отключен!" to {_source}
+
+on chat:
+    if event is cancelled:
+        stop
+    if {player_clan::%player's uuid%} is set:
+        set {_clan} to {player_clan::%player's uuid%}
+        if {clan_exists::%{_clan}%} is set:
+            set {_c_name} to colored {clan_display_name::%{_clan}%}
+            set message format to "&8[&r%{_c_name}%&8] &7%player% &8» &f%message%"
+        else:
+            delete {player_clan::%player's uuid%}
+
+# Уведомления о входе/выходе и сохранение ников
+on join:
+    if {player_clan::%player's uuid%} is set:
+        set {_clan} to {player_clan::%player's uuid%}
+        if {clan_exists::%{_clan}%} is not set:
+            delete {player_clan::%player's uuid%}
+            delete {clan_invite::%player's uuid%}
+            delete {clan_invite-created::%player's uuid%}
+            delete {clan_request::%player's uuid%}
+            delete {clan_request-created::%player's uuid%}
+            stop
+
+        set {clan_player_name::%player's uuid%} to player's name
+        if {clan_members::%{_clan}%::*} does not contain player's uuid:
+            add player's uuid to {clan_members::%{_clan}%::*}
+        loop {clan_members::%{_clan}%::*}:
+            set {_mem} to loop-value parsed as offline player
+            if {_mem} is online:
+                if {_mem} is not player:
+                    send "{@p} &aУчастник клана &b%player% &aвошел в игру!" to {_mem}
+
+on quit:
+    if {player_clan::%player's uuid%} is set:
+        set {_clan} to {player_clan::%player's uuid%}
+        loop {clan_members::%{_clan}%::*}:
+            set {_mem} to loop-value parsed as offline player
+            if {_mem} is online:
+                if {_mem} is not player:
+                    send "{@p} &cУчастник клана &b%player% &cвышел из игры." to {_mem}

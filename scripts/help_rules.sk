@@ -1,0 +1,295 @@
+# ============================================================================
+# Rules & Help - Skript 2.16.2 / Paper 26.2
+# Без аддонов. Команды /rules и /help ss с удобным GUI сундука.
+# ============================================================================
+
+options:
+    help-tag: sshelp:action
+    gui-main: <dark_gray>Помощь: <gold><bold>Sigma Squad
+    gui-clans: <dark_gray>Помощь: <gold><bold>Кланы
+    gui-jobs: <dark_gray>Помощь: <aqua><bold>Работы
+    gui-enchants: <dark_gray>Помощь: <light_purple><bold>Зачарования
+    gui-regions: <dark_gray>Помощь: <red><bold>Регионы и PvP
+
+# -----------------------------------------------------------------------------
+# ЗАПОЛНЕНИЕ ПУСТЫХ СЛОТОВ ЧЕРНЫМ СТЕКЛОМ
+# -----------------------------------------------------------------------------
+function ssHelpDecorate(inv: inventory):
+    set {_pane} to black stained glass pane named "<black> "
+    loop 27 times:
+        set {_slot} to loop-number - 1
+        set slot {_slot} of {_inv} to {_pane}
+
+# -----------------------------------------------------------------------------
+# ГЛАВНОЕ МЕНЮ ПОМОЩИ
+# -----------------------------------------------------------------------------
+function ssHelpOpenMain(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@gui-main}"
+    ssHelpDecorate({_menu})
+
+    # Кланы
+    set {_clans} to golden helmet named "<gold><bold>Кланы"
+    set text data tag "{@help-tag}" of {_clans} to "open-clans"
+    add "<gray>Создание, приглашения, чат и база клана." to lore of {_clans}
+    add "<yellow>Клик: открыть команды кланов" to lore of {_clans}
+    set slot 10 of {_menu} to {_clans}
+
+    # Работы
+    set {_jobs} to iron pickaxe named "<aqua><bold>Работы"
+    set text data tag "{@help-tag}" of {_jobs} to "open-jobs"
+    add "<gray>Шахтёр, Дровосек, Убийца." to lore of {_jobs}
+    add "<gray>Заработок опыта для покупки чар." to lore of {_jobs}
+    add "<yellow>Клик: открыть команды работ" to lore of {_jobs}
+    set slot 12 of {_menu} to {_jobs}
+
+    # Кастомные зачарования
+    set {_enchants} to enchanted book named "<light_purple><bold>Кастомные зачарования"
+    set text data tag "{@help-tag}" of {_enchants} to "open-enchants"
+    add "<gray>12 чар: мечи, лук, щит, броня, кирки." to lore of {_enchants}
+    add "<gray>Покупка за уровни опыта." to lore of {_enchants}
+    add "<yellow>Клик: открыть список чар" to lore of {_enchants}
+    set slot 14 of {_menu} to {_enchants}
+
+    # Регионы и PvP
+    set {_regions} to shield named "<red><bold>Регионы и PvP"
+    set text data tag "{@help-tag}" of {_regions} to "open-regions"
+    add "<gray>Защищённые зоны (для операторов) и режим боя." to lore of {_regions}
+    add "<yellow>Клик: открыть команды привата и PvP" to lore of {_regions}
+    set slot 16 of {_menu} to {_regions}
+
+    # Правила сервера
+    set {_rules} to book named "<yellow><bold>Правила сервера"
+    set text data tag "{@help-tag}" of {_rules} to "open-rules"
+    add "<gray>Свод правил Sigma Squad." to lore of {_rules}
+    add "<gray>Команда: /rules" to lore of {_rules}
+    add "<yellow>Клик: показать правила в чат" to lore of {_rules}
+    set slot 22 of {_menu} to {_rules}
+
+    open {_menu} to {_p}
+
+# -----------------------------------------------------------------------------
+# МЕНЮ: КЛАНЫ
+# -----------------------------------------------------------------------------
+function ssHelpOpenClans(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@gui-clans}"
+    ssHelpDecorate({_menu})
+
+    set {_manage} to writable book named "<gold><bold>Управление кланом"
+    add "<white>/clan create [имя] <gray>- создать клан" to lore of {_manage}
+    add "<white>/clan delete <gray>- расформировать клан (владелец)" to lore of {_manage}
+    add "<white>/clan rename [имя] <gray>- сменить название (владелец)" to lore of {_manage}
+    add "<white>/clan setleader [ник] <gray>- передать лидерство (владелец)" to lore of {_manage}
+    set slot 10 of {_menu} to {_manage}
+
+    set {_members} to player head named "<green><bold>Участники"
+    add "<white>/clan invite [ник] <gray>- пригласить (владелец/старейшина)" to lore of {_members}
+    add "<white>/clan accept [ник] <gray>- принять заявку (влад./стар.)" to lore of {_members}
+    add "<white>/clan kick [ник] <gray>- исключить игрока (влад./стар.)" to lore of {_members}
+    add "<white>/clan setelder [ник] <gray>- назначить старейшину (владелец)" to lore of {_members}
+    add "<white>/clan delelder [ник] <gray>- разжаловать старейшину (владелец)" to lore of {_members}
+    set slot 12 of {_menu} to {_members}
+
+    set {_base} to red bed named "<aqua><bold>База и чат"
+    add "<white>/clan sethome <gray>- точка базы (владелец, от 3 чел.)" to lore of {_base}
+    add "<white>/clan home <gray>- телепорт на базу" to lore of {_base}
+    add "<white>/clan msg [текст] <gray>- чат клана" to lore of {_base}
+    add "<white>/clan leave <gray>- покинуть клан" to lore of {_base}
+    set slot 14 of {_menu} to {_base}
+
+    set {_info} to compass named "<yellow><bold>Списки и инфо"
+    add "<white>/clan top <gray>- топ 5 кланов сервера" to lore of {_info}
+    add "<white>/clan list [стр] <gray>- список всех кланов" to lore of {_info}
+    add "<white>/clan info [ID] <gray>- инфо о клане" to lore of {_info}
+    add "<white>/clan join [ID] <gray>- войти по приглашению" to lore of {_info}
+    add "<white>/clan request [ID] <gray>- подать заявку" to lore of {_info}
+    set slot 16 of {_menu} to {_info}
+
+    set {_back} to arrow named "<yellow><bold>← Назад"
+    set text data tag "{@help-tag}" of {_back} to "back-main"
+    set slot 22 of {_menu} to {_back}
+
+    open {_menu} to {_p}
+
+# -----------------------------------------------------------------------------
+# МЕНЮ: РАБОТЫ
+# -----------------------------------------------------------------------------
+function ssHelpOpenJobs(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@gui-jobs}"
+    ssHelpDecorate({_menu})
+
+    set {_cmd} to nether star named "<gold><bold>Команда работ"
+    add "<white>/jobs <gray>- меню выбора и прокачки работ" to lore of {_cmd}
+    add "<gray>Смена работы доступна раз в 5 минут" to lore of {_cmd}
+    add "<gray>Одновременно активна только одна работа" to lore of {_cmd}
+    set slot 11 of {_menu} to {_cmd}
+
+    set {_profs} to diamond pickaxe named "<aqua><bold>Профессии"
+    add "<aqua>Шахтёр: <gray>камень, гранит, диорит, андезит (+1 XP)," to lore of {_profs}
+    add "<gray>сланец, туф, кальцит (+2 XP). Руды XP не дают." to lore of {_profs}
+    add "<dark_gray>Открытие: 256 блоков обычного камня." to lore of {_profs}
+    add "<green>Дровосек: <gray>любые брёвна (+1 XP)" to lore of {_profs}
+    add "<dark_gray>Открытие: 64 бревна." to lore of {_profs}
+    add "<red>Убийца: <gray>убийство игрока (+15 XP)" to lore of {_profs}
+    add "<dark_gray>Открытие: 3 убийства игроков." to lore of {_profs}
+    set slot 13 of {_menu} to {_profs}
+
+    set {_reward} to experience bottle named "<yellow><bold>Награда за работу"
+    add "<gray>Работы дают сырые очки опыта (XP)" to lore of {_reward}
+    add "<gray>Опыт повышает уровни для покупки чар в /ce" to lore of {_reward}
+    add "<dark_gray>Один игрок засчитывается не чаще раза в 10 минут." to lore of {_reward}
+    set slot 15 of {_menu} to {_reward}
+
+    set {_back} to arrow named "<yellow><bold>← Назад"
+    set text data tag "{@help-tag}" of {_back} to "back-main"
+    set slot 22 of {_menu} to {_back}
+
+    open {_menu} to {_p}
+
+# -----------------------------------------------------------------------------
+# МЕНЮ: КАСТОМНЫЕ ЗАЧАРОВАНИЯ
+# -----------------------------------------------------------------------------
+function ssHelpOpenEnchants(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@gui-enchants}"
+    ssHelpDecorate({_menu})
+
+    set {_how} to enchanted book named "<light_purple><bold>Как зачаровать"
+    add "<white>/ce <gray>- меню кастомных чар" to lore of {_how}
+    add "<gray>Держи предмет в основной руке" to lore of {_how}
+    add "<gray>Цена списывается в уровнях опыта" to lore of {_how}
+    add "<gray>Предмет сразу получает Починку и Прочность 3" to lore of {_how}
+    add "<gray>На предмете — только одно кастомное зачарование" to lore of {_how}
+    set slot 10 of {_menu} to {_how}
+
+    set {_weapons} to diamond sword named "<red><bold>Мечи и лук"
+    add "<light_purple>Вампиризм <dark_gray>(175 ур)" to lore of {_weapons}
+    add "  <gray>Лечит на 35%% урона, до 2 сердец за удар." to lore of {_weapons}
+    add "<gold>Сокрушимость <dark_gray>(200 ур)" to lore of {_weapons}
+    add "  <gray>20%% шанс тройного урона. Меч не ломается." to lore of {_weapons}
+    add "<light_purple>Иссушимость <dark_gray>(90 ур)" to lore of {_weapons}
+    add "  <gray>Иссушение на 3 сек, 3%% шанс Слепоты." to lore of {_weapons}
+    add "<light_purple>Отравление <dark_gray>(85 ур)" to lore of {_weapons}
+    add "  <gray>Яд на 3 сек, 3%% шанс Тошноты." to lore of {_weapons}
+    add "<red>Детонатор <dark_gray>(150 ур, лук)" to lore of {_weapons}
+    add "  <gray>Стрелы не нужны. Взрыв в радиусе 3 блоков," to lore of {_weapons}
+    add "  <gray>1.5 сердца урона, блоки не ломаются." to lore of {_weapons}
+    set slot 12 of {_menu} to {_weapons}
+
+    set {_armor} to diamond chestplate named "<gold><bold>Броня и щит"
+    add "<red>Тепловиденье <dark_gray>(160 ур, шлем)" to lore of {_armor}
+    add "  <gray>Ночное зрение, иммунитет к Слепоте и Тошноте." to lore of {_armor}
+    add "<gold>Бесконечность <dark_gray>(200 ур, нагрудник)" to lore of {_armor}
+    add "  <gray>Замедляет врагов в радиусе 8 блоков." to lore of {_armor}
+    add "<light_purple>Адреналин <dark_gray>(95 ур, поножи)" to lore of {_armor}
+    add "  <gray>Сила I при половине здоровья, Сила II при 2 сердцах." to lore of {_armor}
+    add "<red>Стихия <dark_gray>(170 ур, ботинки)" to lore of {_armor}
+    add "  <gray>Огнестойкость и Подводное дыхание." to lore of {_armor}
+    add "<light_purple>Спираль <dark_gray>(75 ур, щит)" to lore of {_armor}
+    add "  <gray>Отражает урон атакующему и отталкивает его." to lore of {_armor}
+    set slot 14 of {_menu} to {_armor}
+
+    set {_tools} to diamond pickaxe named "<aqua><bold>Инструменты"
+    add "<light_purple>Бур <dark_gray>(115 ур)" to lore of {_tools}
+    add "  <gray>Ломает область 3×3." to lore of {_tools}
+    add "<aqua>Автоплавильня <dark_gray>(45 ур)" to lore of {_tools}
+    add "  <gray>Руды сразу выпадают слитками." to lore of {_tools}
+    set slot 16 of {_menu} to {_tools}
+
+    set {_back} to arrow named "<yellow><bold>← Назад"
+    set text data tag "{@help-tag}" of {_back} to "back-main"
+    set slot 22 of {_menu} to {_back}
+
+    open {_menu} to {_p}
+
+# -----------------------------------------------------------------------------
+# МЕНЮ: РЕГИОНЫ И PVP
+# -----------------------------------------------------------------------------
+function ssHelpOpenRegions(p: player):
+    set {_menu} to a chest inventory with 3 rows named "{@gui-regions}"
+    ssHelpDecorate({_menu})
+
+    set {_rg} to golden shovel named "<gold><bold>Регионы <dark_gray>(только OP)"
+    add "<white>/rg pos1 <gray>- первая точка (где стоишь)" to lore of {_rg}
+    add "<white>/rg pos2 <gray>- вторая точка (где стоишь)" to lore of {_rg}
+    add "<white>/rg create [имя] <gray>- создать регион" to lore of {_rg}
+    add "<white>/rg delete [имя] <gray>- удалить регион" to lore of {_rg}
+    add "<gray>Высота региона задаётся высотой точек pos1/pos2." to lore of {_rg}
+    add "<gray>Клик палкой по блоку: узнать, чей это регион" to lore of {_rg}
+    set slot 11 of {_menu} to {_rg}
+
+    set {_pvp} to iron sword named "<red><bold>Режим PvP (боя)"
+    add "<gray>Длится 10 сек при ударе игрока" to lore of {_pvp}
+    add "<gray>В бою нельзя: команды, хорус, элитры, невидимость" to lore of {_pvp}
+    add "<gray>ЛС команды (/msg, /tell, /r) разрешены" to lore of {_pvp}
+    add "<gray>В защищённых регионах режим боя не включится" to lore of {_pvp}
+    set slot 15 of {_menu} to {_pvp}
+
+    set {_back} to arrow named "<yellow><bold>← Назад"
+    set text data tag "{@help-tag}" of {_back} to "back-main"
+    set slot 22 of {_menu} to {_back}
+
+    open {_menu} to {_p}
+
+# -----------------------------------------------------------------------------
+# ОБРАБОТКА КЛИКОВ В МЕНЮ ПОМОЩИ
+# -----------------------------------------------------------------------------
+on inventory click:
+    set {_name} to name of player's top inventory
+    if {_name} is "{@gui-main}" or "{@gui-clans}" or "{@gui-jobs}" or "{@gui-enchants}" or "{@gui-regions}":
+        cancel event
+        if event-item is air:
+            stop
+        set {_action} to text data tag "{@help-tag}" of event-item
+        if {_action} is not set:
+            stop
+
+        if {_action} is "open-clans":
+            ssHelpOpenClans(player)
+        else if {_action} is "open-jobs":
+            ssHelpOpenJobs(player)
+        else if {_action} is "open-enchants":
+            ssHelpOpenEnchants(player)
+        else if {_action} is "open-regions":
+            ssHelpOpenRegions(player)
+        else if {_action} is "back-main":
+            ssHelpOpenMain(player)
+        else if {_action} is "open-rules":
+            close player's inventory
+            execute player command "rules"
+
+on inventory drag:
+    set {_name} to name of player's top inventory
+    if {_name} is "{@gui-main}" or "{@gui-clans}" or "{@gui-jobs}" or "{@gui-enchants}" or "{@gui-regions}":
+        cancel event
+
+# -----------------------------------------------------------------------------
+# КОМАНДА /rules
+# -----------------------------------------------------------------------------
+command /rules:
+    trigger:
+        send "<dark_gray>-----------------------------------------------------"
+        send "            <gold><bold>ПРАВИЛА <aqua><bold>SIGMA SQUAD"
+        send ""
+        send "<gold>1.0 <white>Без читов и стороннего ПО (вкл. FreeCam) <dark_gray>| <red>Бан 3 дня"
+        send "<gold>1.1 <white>Без дюпов и багов, облегчающих игру <dark_gray>| <red>Бан 7 дней"
+        send "<gold>1.2 <white>Гриф только с причиной. Рейд просто так <red>запрещен <dark_gray>| <red>Бан 3 дня"
+        send "<gold>1.3 <white>Не заходить на чужие аккаунты (TLauncher) <dark_gray>| <red>Предупреждение"
+        send "<gold>1.4 <white>Оскорбление модерации или владельца <dark_gray>| <red>Мут 1 час"
+        send "<gold>1.5 <white>ДДОС/Бот атаки и любой вред ТПС сервера <dark_gray>| <red>Бан 7 дней"
+        send "<gold>1.6 <white>Запрещены прозрачные скины <dark_gray>| <red>Бан 1 день"
+        send "<dark_gray>-----------------------------------------------------"
+
+# -----------------------------------------------------------------------------
+# КОМАНДА /help ss
+# -----------------------------------------------------------------------------
+command /help [<text>]:
+    aliases: sshelp, ss
+    trigger:
+        if arg-1 is "rules":
+            execute player command "rules"
+            stop
+
+        if player is not set:
+            send "Команда /help доступна игрокам в игре."
+            stop
+
+        ssHelpOpenMain(player)
