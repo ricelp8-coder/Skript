@@ -182,8 +182,8 @@ function ssHelpOpenEnchants(p: player):
     add "  <gray>Замедляет врагов в радиусе 8 блоков." to lore of {_armor}
     add "<light_purple>Адреналин <dark_gray>(95 ур, поножи)" to lore of {_armor}
     add "  <gray>Сила I при половине здоровья, Сила II при 2 сердцах." to lore of {_armor}
-    add "<red>Стихия <dark_gray>(170 ур, ботинки)" to lore of {_armor}
-    add "  <gray>Огнестойкость и Подводное дыхание." to lore of {_armor}
+    add "<gold>Стихия <dark_gray>(195 ур, ботинки)" to lore of {_armor}
+    add "  <gray>Огнестойкость, Подводное дыхание и ходьба по лаве." to lore of {_armor}
     add "<light_purple>Спираль <dark_gray>(75 ур, щит)" to lore of {_armor}
     add "  <gray>Отражает урон атакующему и отталкивает его." to lore of {_armor}
     set slot 14 of {_menu} to {_armor}

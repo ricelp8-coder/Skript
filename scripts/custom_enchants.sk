@@ -25,7 +25,7 @@ options:
     poisoning-cost: 85
     thermalvision-cost: 160
     adrenaline-cost: 95
-    elemental-cost: 170
+    elemental-cost: 195
     explosive-arrow-cost: 150
     bore-cost: 115
     autosmelt-cost: 45
@@ -88,7 +88,7 @@ function applyCustomEnchant(p: player, enchantId: text):
     else if {_enchantId} is "firewalker":
         set {_id} to "firewalker"
         set {_display} to "<red><bold>✦ Стихия"
-        set {_rarity} to "<red>Мифическое"
+        set {_rarity} to "<gold>Легендарное"
         set {_cost} to {@elemental-cost}
     else if {_enchantId} is "bore":
         set {_id} to "bore"
@@ -322,11 +322,13 @@ function openArmorEnchantMenu(p: player):
     add "<green>Нажми, держа поножи в основной руке." to lore of {_adrenaline}
     set slot 14 of {_menu} to {_adrenaline}
 
-    set {_elemental} to diamond boots named "<red><bold>✦ Стихия"
+    set {_elemental} to netherite boots named "<gold><bold>✦ Стихия"
     set text data tag "{@menu-enchant-tag}" of {_elemental} to "firewalker"
-    add "<dark_gray>Мифическая редкость — алмазный предмет." to lore of {_elemental}
+    add "<dark_gray>Легендарная редкость — незеритовый предмет." to lore of {_elemental}
     add "<gray>Пока ботинки надеты, дают бесконечные" to lore of {_elemental}
     add "<gray>Огнестойкость и Подводное дыхание." to lore of {_elemental}
+    add "<gray>Позволяет ходить по лаве: она на время" to lore of {_elemental}
+    add "<gray>превращается в камень (если не красться)." to lore of {_elemental}
     add "<dark_gray>Цена: <aqua>{@elemental-cost} уровней" to lore of {_elemental}
     add "<green>Нажми, держа ботинки в основной руке." to lore of {_elemental}
     set slot 16 of {_menu} to {_elemental}
@@ -672,7 +674,7 @@ on player shoot bow:
                 # delete тут не срабатывает — сущность добавляется чуть позже), поэтому
                 # запоминаем её и убираем после паузы.
                 set {_weak-arrow} to projectile
-                send action bar "<gray>Натяни тетиву до конца." to {_shooter}
+                send action bar "<gray>Натяните стрелу полностью." to {_shooter}
             else:
                 set text data tag "ce:explosive-arrow" of projectile to "yes"
             # Ванильный код списывает стрелу уже после события, поэтому чистим с задержкой.
@@ -827,9 +829,49 @@ on leggings change:
         remove strength from player
 
 # -----------------------------------------------------------------------------
-# СТИХИЯ — мифические ботинки с бесконечной Огнестойкостью и Подводным дыханием.
+# СТИХИЯ — легендарные ботинки: бесконечные Огнестойкость и Подводное дыхание,
+# плюс «лавоход»: источники лавы под ногами (радиус ~2 блока) на время становятся камнем.
 # Эффекты существуют только пока ботинки надеты и сразу снимаются при их смене.
 # -----------------------------------------------------------------------------
+options:
+    lava-walk-seconds: 4
+
+function ceLavaWalk(p: player):
+    set {_c} to location({_p}'s x-coordinate, ({_p}'s y-coordinate) - 1, {_p}'s z-coordinate, world of {_p})
+    loop blocks in radius 3 around {_c}:
+        if y-coordinate of loop-block is y-coordinate of block at {_c}:
+            set {_k} to "%location of loop-block%"
+            if loop-block is stone:
+                # уже наш камень — продлеваем, чтобы не таял под ногами
+                if {ce.lava::%{_k}%} is set:
+                    set {ce.lava-exp::%{_k}%} to 4 seconds from now
+            else if "%type of loop-block%" is "lava":
+                if "%block data of loop-block%" contains "level=0":
+                    if type of block above loop-block is air:
+                        if rgCanModifyBlock({_p}, loop-block) is true:
+                            set loop-block to stone
+                            set {ce.lava::%{_k}%} to location of loop-block
+                            set {ce.lava-exp::%{_k}%} to {@lava-walk-seconds} seconds from now
+
+every 5 ticks:
+    loop all players:
+        if text data tag "{@enchant-tag}" of boots of loop-player is "firewalker":
+            if loop-player is not sneaking:
+                ceLavaWalk(loop-player)
+
+every 10 ticks:
+    loop {ce.lava::*}:
+        set {_k} to loop-index
+        set {_exp} to {ce.lava-exp::%{_k}%}
+        if {_exp} is not set:
+            delete {ce.lava::%{_k}%}
+        else if {_exp} is in the past:
+            set {_b} to block at loop-value
+            if {_b} is stone:
+                set block at loop-value to ("lava" parsed as itemtype)
+            delete {ce.lava::%{_k}%}
+            delete {ce.lava-exp::%{_k}%}
+
 every 10 ticks:
     loop all players:
         if text data tag "{@enchant-tag}" of boots of loop-player is "firewalker":
